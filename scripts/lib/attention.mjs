@@ -204,8 +204,9 @@ export async function attentionReport({ meetings, reviews, linkStatus = loadLink
   }))
   const leads = openLeads()
   const sources = sourcesNeedingAttention(watchedIssues()).map((s) => {
-    const diff = s.status === "changed" ? textDiff(s.md5, s.current) : null
-    return { ...s, diff }
+    // Counts only: the sentences themselves are the full diff's to draw.
+    const diff = s.status === "changed" ? textDiff(s.md5, s.current, Infinity) : null
+    return { ...s, diff: diff && { removed: diff.removed.length, added: diff.added.length } }
   })
   return { groups, leads, sources, linkStatus }
 }

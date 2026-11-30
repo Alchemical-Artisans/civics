@@ -329,9 +329,9 @@ async function fetchHash(url) {
       if (res.status === 404 || res.status === 410) return { gone: res.status }
       if (!res.ok) return { error: `HTTP ${res.status}` }
       const body = Buffer.from(await res.arrayBuffer())
-      const { hash, text } = hashBody(res.headers.get("content-type"), body)
+      const { hash, text, reader } = hashBody(res.headers.get("content-type"), body)
       saveText(hash, text)
-      return { hash }
+      return reader ? { hash, reader } : { hash }
     } catch (err) {
       last = err
     }

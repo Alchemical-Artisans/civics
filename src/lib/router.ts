@@ -87,6 +87,16 @@ export class Router {
     return path(`/issues/${slug}`)
   }
 
+  /** The dev-only attention page, or one of its sections by fragment. */
+  static attention(section?: string): string {
+    return path(`/attention${section ? `#${section}` : ""}`)
+  }
+
+  /** The full diff of a cited page the issue watch reports changed, on the dev-only attention page. */
+  static attentionSource(id: string): string {
+    return path(`/attention/source/${id}`)
+  }
+
   /**
    * A stored URL, made to open on whatever server is serving this page.
    *

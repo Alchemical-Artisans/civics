@@ -47,8 +47,12 @@ class name, since a fifth of the cited pages have no semantic element and
 hashing their bytes would report every news site changed every run. A new
 hash must hold for two runs before it is `changed`, because several sites
 serve slightly different copies from one fetch to the next; each version's
-text is kept in `.cache/issue-sources/` so the report prints the sentences
-that changed. A 404 is `gone`; a 403 or timeout is `unreachable`, listed in
+text is kept in `.cache/issue-sources/` so the report counts the sentences
+that changed and `/attention/source/<id>` draws all of them -- in the same
+`Diff` box an amended ordinance is drawn in, a sentence to a line, from
+`fromTexts` in `redline.ts`. Changing what `readableText` keeps means raising
+`READER`, which re-baselines every page not already reported instead of
+reporting each one the new rule reads differently. A 404 is `gone`; a 403 or timeout is `unreachable`, listed in
 the report file but not counted on the console. `issues:mark -- <id>`
 accepts the new version as the baseline, `--ignore` stops watching one, and
 `--no-sources` skips the step.

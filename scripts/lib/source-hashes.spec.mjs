@@ -4,6 +4,7 @@ import {
   hashBody,
   linkedUrls,
   mergeSources,
+  READER,
   nameWords,
   readableText,
   sourceId,
@@ -41,6 +42,14 @@ describe("readableText", () => {
         <img class="ad-slot" src="x.png"><p>And more.</p></div>
       <footer>© 2026</footer></body>`
     expect(readableText(html)).toBe("What the page says. And more.")
+  })
+
+  it("drops a rotating strip of other stories' headlines", () => {
+    const html = `<body><article><p>The story itself.</p>
+      <div class="recirc-module"><a href="/x">Another story</a></div>
+      <div class="PhotoGalleryBar_container__NbpZN"><a href="/y">7 NEW A gallery</a></div>
+      </article></body>`
+    expect(readableText(html)).toBe("The story itself.")
   })
 
   it("keeps a wrapper that only names itself after furniture", () => {
@@ -105,6 +114,25 @@ describe("mergeSources", () => {
     const accepted = acceptSource(changed[id])
     expect(accepted).toMatchObject({ status: "ok", md5: "b" })
     expect(accepted.current).toBeUndefined()
+  })
+
+  it("re-baselines a web page whose reading rule changed, rather than reporting it", () => {
+    const old = { [id]: { url, status: "ok", md5: "a", pending: "b" } }
+    expect(run(old, { hash: "c", reader: READER })[id]).toMatchObject({
+      status: "ok",
+      md5: "c",
+      reader: READER,
+    })
+    expect(run(old, { hash: "c", reader: READER })[id].pending).toBeUndefined()
+  })
+
+  it("keeps a change already reported when the reading rule changes", () => {
+    const old = { [id]: { url, status: "changed", md5: "a", current: "b" } }
+    expect(run(old, { hash: "c", reader: READER })[id]).toMatchObject({
+      status: "changed",
+      md5: "a",
+      current: "c",
+    })
   })
 
   it("does not fetch or touch an ignored source", () => {

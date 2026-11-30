@@ -1,5 +1,14 @@
 import { describe, it, expect } from "vitest"
-import { after, before, diff, diffLines, fromComparison, splitRows, type Redline } from "./redline"
+import {
+  after,
+  before,
+  diff,
+  diffLines,
+  fromComparison,
+  fromTexts,
+  splitRows,
+  type Redline,
+} from "./redline"
 
 const text = (runs: { text: string }[]) => runs.map((r) => r.text).join("")
 const marked = (runs: { text: string; changed: boolean }[]) =>
@@ -157,5 +166,26 @@ describe("splitRows", () => {
       ["Old definition.", "New definition."],
       [undefined, "And one more."],
     ])
+  })
+})
+
+describe("fromTexts", () => {
+  const was = ["The judge ruled.", "Trending: a fire.", "The city will appeal."]
+  const is = ["The judge ruled.", "The city will appeal on Monday.", "A new closing line."]
+  const redline = fromTexts(was, is)
+
+  it("gives back both versions exactly", () => {
+    expect(redline.map(before).filter(Boolean)).toEqual(was)
+    expect(redline.map(after).filter(Boolean)).toEqual(is)
+  })
+
+  it("marks an edited sentence word by word and a replaced one whole", () => {
+    const lines = diffLines(redline)
+    const edited = lines.find((l) => l.type === "added" && text(l.runs).includes("Monday"))
+    expect(marked(edited!.runs)).toEqual(["appeal on Monday."])
+    expect(lines.filter((l) => l.type === "context")).toHaveLength(1)
+    expect(lines.some((l) => l.type === "removed" && text(l.runs) === "Trending: a fire.")).toBe(
+      true,
+    )
   })
 })

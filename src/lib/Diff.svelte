@@ -44,13 +44,16 @@
     parts,
     name,
     strikeThrough,
+    unit: named,
   }: {
     /** The document, in the order it prints: a run of paragraphs, a table, or both. */
     parts: DiffPart[]
     /** What the diff is of, as a file header names its file. */
     name: string
     /** The strike-through: `external` where it is the city's PDF, else one generated here, which the button says. */
-    strikeThrough: { href: string; external: boolean }
+    strikeThrough?: { href: string; external: boolean }
+    /** What a line is, where it is not a paragraph or a row -- a sentence of a cited web page. */
+    unit?: { one: string; many: string }
   } = $props()
 
   const view = $derived(diffView.current)
@@ -91,11 +94,12 @@
 
   /** What a line is in this document, for the count a screen reader hears. */
   const unit = $derived(
-    parts.every((p) => p.kind === "text")
-      ? { one: "paragraph", many: "paragraphs" }
-      : parts.every((p) => p.kind === "table")
-        ? { one: "row", many: "rows" }
-        : { one: "line", many: "lines" },
+    named ??
+      (parts.every((p) => p.kind === "text")
+        ? { one: "paragraph", many: "paragraphs" }
+        : parts.every((p) => p.kind === "table")
+          ? { one: "row", many: "rows" }
+          : { one: "line", many: "lines" }),
   )
 </script>
 
@@ -114,7 +118,7 @@
          it: one box, because it is one document. -->
     <div class={i > 0 ? `border-t ${DIFF_BORDER} pt-1` : ""}>
       {#if d.kind === "text"}
-        <DiffText shown={d.hunks} {view} {open} offset={offsets[i]} />
+        <DiffText shown={d.hunks} {view} {open} offset={offsets[i]} {unit} />
       {:else}
         <DiffTable
           lines={d.table.lines}

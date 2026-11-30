@@ -1,4 +1,4 @@
-import { wordEdits, type Run } from "$lib/word-diff"
+import { similarity, wordEdits, type Run } from "$lib/word-diff"
 
 /**
  * An amended text as a strike-through copy prints it: one run of paragraphs,
@@ -412,5 +412,80 @@ export const fromComparison = (parts: Part[]): Redline => {
       }
     }
   }
+  return out
+}
+
+/** Below this share of words in common, two sentences are different sentences rather than one edited. */
+const SAME_SENTENCE = 0.5
+
+/**
+ * The redline between two versions of a text that nobody marked up: a page
+ * an issue guide cites, fetched on two days.
+ *
+ * A sentence is a paragraph here -- the cached text of a web page has lost
+ * its paragraph breaks, and a sentence is the grain a reader notices a change
+ * at. The sentences both versions print are matched first, as a line diff
+ * matches lines; what is left between two matches is paired where a removed
+ * sentence and an added one share most of their words, and marked word by
+ * word, so an edited sentence reads as the few words that moved. The rest is
+ * struck or added whole.
+ */
+export const fromTexts = (was: string[], is: string[]): Redline => {
+  // The common head and tail first: most of a page has not moved, and the
+  // table below is built over what is left.
+  let head = 0
+  while (head < was.length && head < is.length && was[head] === is[head]) head++
+  let tail = 0
+  while (
+    tail < was.length - head &&
+    tail < is.length - head &&
+    was[was.length - 1 - tail] === is[is.length - 1 - tail]
+  )
+    tail++
+  const a = was.slice(head, was.length - tail)
+  const b = is.slice(head, is.length - tail)
+
+  const lengths = Array.from({ length: a.length + 1 }, () =>
+    new Array<number>(b.length + 1).fill(0),
+  )
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--)
+      lengths[i][j] =
+        a[i] === b[j] ? lengths[i + 1][j + 1] + 1 : Math.max(lengths[i + 1][j], lengths[i][j + 1])
+
+  const out: Redline = was.slice(0, head).map((t) => ({ text: [t] }))
+  let gone: string[] = []
+  let come: string[] = []
+  const flush = () => {
+    let j = 0
+    for (const r of gone) {
+      const k = come.findIndex((c, at) => at >= j && similarity(r, c) >= SAME_SENTENCE)
+      if (k < 0) {
+        out.push({ text: [{ struck: r }] })
+        continue
+      }
+      for (; j < k; j++) out.push({ text: [{ added: come[j] }] })
+      out.push({ text: marked(r, come[k]) })
+      j = k + 1
+    }
+    for (; j < come.length; j++) out.push({ text: [{ added: come[j] }] })
+    gone = []
+    come = []
+  }
+  let i = 0
+  let j = 0
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      flush()
+      out.push({ text: [a[i]] })
+      i++
+      j++
+    } else if (lengths[i + 1][j] >= lengths[i][j + 1]) gone.push(a[i++])
+    else come.push(b[j++])
+  }
+  gone.push(...a.slice(i))
+  come.push(...b.slice(j))
+  flush()
+  out.push(...was.slice(was.length - tail).map((t) => ({ text: [t] })))
   return out
 }

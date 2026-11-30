@@ -43,5 +43,6 @@ export type AttentionSource = {
   status: "changed" | "gone" | "unreachable"
   changed?: string
   error?: string
-  diff: { removed: string[]; added: string[]; more: number } | null
+  /** How many sentences went and arrived; the sentences are on the source's own diff page. */
+  diff: { removed: number; added: number } | null
 }

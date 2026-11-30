@@ -31,8 +31,12 @@
     removed: number
     /** What a line is here, for the count a screen reader hears. */
     unit?: { one: string; many: string }
-    /** The strike-through: `external` where it is the city's PDF, else one generated here, which the button says. */
-    strikeThrough: { href: string; external: boolean }
+    /**
+     * The strike-through: `external` where it is the city's PDF, else one
+     * generated here, which the button says. Left out where there is none --
+     * a cited web page fetched on two days has no marked-up copy to offer.
+     */
+    strikeThrough?: { href: string; external: boolean }
     /** The drawing's own controls -- a layout choice, an "Expand all" -- if it has any. */
     controls?: Snippet
     children: Snippet
@@ -83,7 +87,9 @@
 
     <span class="ml-auto inline-flex flex-wrap items-center gap-2 sm:order-3">
       {@render controls?.()}
-      {#if strikeThrough.external}
+      {#if !strikeThrough}
+        <!-- No strike-through for this diff. -->
+      {:else if strikeThrough.external}
         <a href={strikeThrough.href} target="_blank" rel="noopener" class={DIFF_BUTTON}>
           View strike-through<span class="sr-only">
             , the packet's own marked-up copy, PDF, opens in a new tab</span

@@ -237,22 +237,17 @@
                         No earlier text kept to compare -- a file, or a fresh <code>.cache/</code>.
                       </div>
                     {:else}
-                      <ul class="mt-1 space-y-1 text-xs">
-                        {#each src.diff.removed as t (t)}
-                          <li class="rounded bg-red-50 px-1 text-red-900">− {t.slice(0, 220)}</li>
-                        {/each}
-                        {#each src.diff.added as t (t)}
-                          <li class="rounded bg-emerald-50 px-1 text-emerald-900">
-                            + {t.slice(0, 220)}
-                          </li>
-                        {/each}
-                        {#if src.diff.more}
-                          <li class="text-slate-500">…and {src.diff.more} more sentence(s)</li>
+                      <div class="mt-1 text-xs">
+                        <span class="font-mono text-emerald-800">+{src.diff.added}</span>
+                        <span class="font-mono text-red-800">&minus;{src.diff.removed}</span>
+                        sentences --
+                        <a href={Router.attentionSource(src.id)}>View full diff</a>
+                        {#if !src.diff.removed && !src.diff.added}
+                          <span class="text-slate-500"
+                            >(same sentences, reordered or re-spaced)</span
+                          >
                         {/if}
-                        {#if !src.diff.removed.length && !src.diff.added.length}
-                          <li class="text-slate-500">Same sentences, reordered or re-spaced.</li>
-                        {/if}
-                      </ul>
+                      </div>
                     {/if}
                   {/if}
                 </div>

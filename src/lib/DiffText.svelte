@@ -18,6 +18,7 @@
     view = "unified",
     open,
     offset = 0,
+    unit = { one: "paragraph", many: "paragraphs" },
   }: {
     shown: Diff
     view?: DiffView
@@ -28,6 +29,8 @@
      */
     open: boolean[]
     offset?: number
+    /** What a line is, for the fold's "Expand 3 unchanged paragraphs". */
+    unit?: { one: string; many: string }
   } = $props()
 
   const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
@@ -74,7 +77,7 @@
         <span class="min-w-0 break-words whitespace-pre-wrap">{header}</span>
         <span class="text-[#0969da] group-hover:underline">
           <span class="group-open:hidden"
-            >Expand {plural(items.length, "unchanged paragraph", "unchanged paragraphs")}</span
+            >Expand {plural(items.length, `unchanged ${unit.one}`, `unchanged ${unit.many}`)}</span
           ><span class="hidden group-open:inline">Collapse</span>
         </span>
       </span>

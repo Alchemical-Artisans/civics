@@ -78,6 +78,16 @@ export const sourceId = (slug, url) =>
     .digest("hex")
     .slice(0, 7)
 
+/**
+ * Which version of the rule above a web page's hash was taken under. Raise it
+ * whenever `readableText` changes what it keeps: every stored hash of a web
+ * page is then a hash of different text, and without this the next two runs
+ * would report every page the change touched as edited. An entry hashed under
+ * an older reader takes the new hash as its baseline instead -- unless it is
+ * already reported, which stays reported, a person having a change to read.
+ */
+export const READER = 2
+
 export const md5 = (data) => createHash("md5").update(data).digest("hex")
 
 export function loadSources(dir) {
@@ -180,14 +190,18 @@ const CHROME_TAGS = new Set([
  * is split on hyphens, underscores and camelCase humps, so `share-bar`,
  * `site_footer` and a CSS module's `TeasersBlockSidebar_teaserBlock__wUrKC`
  * (how the Sinclair stations' pages, CBS12 and KATV, name their "Trending"
- * column) all match, while `shareholder` and `adoption` do not.
+ * column) all match, while `shareholder` and `adoption` do not. `gallery` is
+ * the same stations' "News in Photos" strip under the story, and `recirc`
+ * NBC's "recirculation" boxes of other stories set between its paragraphs:
+ * both a rotating list of headlines, and both reported CBS12, KATV and NBC
+ * Chicago changed every few days while their stories stood still.
  */
 const CHROME_WORDS = new Set(
   (
     "nav navbar navigation menu header footer sidebar breadcrumb breadcrumbs cookie consent " +
     "share sharing social follow related recommended recommendations trending newsletter " +
     "subscribe promo ad ads advert advertisement banner modal popup skip teaser teasers " +
-    "taboola outbrain comments commenting"
+    "taboola outbrain comments commenting recirc gallery"
   ).split(" "),
 )
 export const nameWords = (names) =>
@@ -239,7 +253,7 @@ export function readableText(html) {
 export function hashBody(contentType, buffer) {
   if (!/html/i.test(contentType ?? "")) return { hash: md5(buffer) }
   const text = readableText(buffer.toString("utf8"))
-  return { hash: md5(text), text }
+  return { hash: md5(text), text, reader: READER }
 }
 
 /* ------------------------------------------------------------------ */
@@ -262,7 +276,7 @@ const loadText = (hash) => {
 }
 
 /** A page's text cut into sentences, which is the grain a reader notices a change at. */
-const sentences = (text) =>
+export const sentences = (text) =>
   text
     .split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/)
     .map((s) => s.trim())
@@ -297,7 +311,8 @@ const statusOf = (version) => (version.startsWith("gone:") ? "gone" : "changed")
 /**
  * Fold one run's fetches into the stored hashes.
  *
- * `results` maps url to `{ hash }`, `{ gone: status }` or `{ error }`. A new
+ * `results` maps url to `{ hash, reader? }`, `{ gone: status }` or
+ * `{ error }`, `reader` being set for a web page (see `READER`). A new
  * address is recorded as it stands, which is the baseline: the page was
  * written against whatever is there the first time it is seen -- unless it
  * is already dead, which is reported at once, there being no version to
@@ -324,7 +339,14 @@ export function mergeSources(slug, stored, urls, results, today) {
     } else {
       delete e.error
       e.checked = today
-      if (!e.md5) {
+      const reread = r.reader && e.md5 && !e.md5.startsWith("gone:") && e.reader !== r.reader
+      if (r.reader) e.reader = r.reader
+      if (reread && !e.current) {
+        // The rule for reading the page changed, not the page.
+        Object.assign(e, { md5: version, since: today, status: "ok" })
+        delete e.pending
+        delete e.pendingSince
+      } else if (!e.md5) {
         // Dead the first time it is seen: there is no version the page was
         // written against, so nothing is taken as the baseline and it stays
         // reported until a person accepts it -- which records the 404 itself.
@@ -363,6 +385,24 @@ export function acceptSource(entry, { ignore = false } = {}) {
   const next = { ...entry, status: "ok", md5: entry.current ?? entry.md5 }
   for (const k of ["current", "changed", "pending", "pendingSince", "error"]) delete next[k]
   return next
+}
+
+/**
+ * One reported source and both versions of its text, cut into sentences, for
+ * the attention page's full diff. `before` or `after` is null where that
+ * version's text was never kept.
+ */
+export function sourceVersions(issues, id) {
+  for (const { slug, dir } of issues) {
+    const entry = loadSources(dir)[id]
+    if (!entry) continue
+    const side = (hash) => {
+      const text = hash && loadText(hash)
+      return text ? sentences(text) : null
+    }
+    return { slug, id, ...entry, before: side(entry.md5), after: side(entry.current) }
+  }
+  return null
 }
 
 /** Every source a person has to look at, across every watched issue. */
