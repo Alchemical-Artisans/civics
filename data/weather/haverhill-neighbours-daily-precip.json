@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T14:09:15.137Z",
+  "generatedAt": "2026-11-30T17:40:34.417Z",
   "source": "https://data.rcc-acis.org/StnData",
   "note": "Daily precipitation from the two CoCoRaHS gauges inside Haverhill that fill the COOP station's unread days. See the comment on NEIGHBOUR_STATIONS in scripts/lib/weather.mjs for why these two and not the five other candidates.",
   "element": "pcpn: Total precipitation, liquid-water-equivalent (inches)",
@@ -9,14 +9,14 @@
       "name": "HAVERHILL 0.7 N",
       "network": "CoCoRaHS",
       "miles": 2.8,
-      "count": 4056
+      "count": 4059
     },
     {
       "sid": "US1MAES0090",
       "name": "HAVERHILL 0.8 SW",
       "network": "CoCoRaHS",
       "miles": 2.2,
-      "count": 1700
+      "count": 1703
     }
   ],
   "data": {
@@ -16243,7 +16243,19 @@
       ],
       [
         "2026-11-27",
-        "M"
+        "1.27"
+      ],
+      [
+        "2026-11-28",
+        "0.17"
+      ],
+      [
+        "2026-11-29",
+        "0.00"
+      ],
+      [
+        "2026-11-30",
+        "0.16"
       ]
     ],
     "US1MAES0090": [
@@ -23045,7 +23057,19 @@
       ],
       [
         "2026-11-27",
-        "M"
+        "1.50"
+      ],
+      [
+        "2026-11-28",
+        "0.18"
+      ],
+      [
+        "2026-11-29",
+        "0.00"
+      ],
+      [
+        "2026-11-30",
+        "0.04"
       ]
     ]
   }

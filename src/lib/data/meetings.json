@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-27T14:08:42.003Z",
+  "generatedAt": "2026-11-30T17:40:24.465Z",
   "source": "https://www.haverhillma.gov/government/agendas-and-minutes/",
-  "count": 3064,
+  "count": 3066,
   "meetings": [
     {
       "title": "Consentino Middle School Site Council Meeting",
@@ -164,6 +164,42 @@
       "needsReview": false,
       "source": "https://events.haverhillma.gov/",
       "docId": "2026-12-07-1700-walnut-square-site-council-meeting-9b92ca83"
+    },
+    {
+      "title": "2026.12.04 City Clerk Posting School Committee and Student Council Forum Meeting",
+      "description": "city_clerk_posting_school_committee_and_student_cil_meeting_022426_copy.pdf",
+      "pageUrl": "https://www.haverhill-ps.org/meeting-schedule-and-agenda-packet",
+      "fileUrl": "https://files.smartsites.parentsquare.com/10015/city_clerk_posting_school_committee_and_student_cil_meeting_022426_copy.pdf",
+      "board": "School Committee",
+      "kind": "other",
+      "category": "School Committee Documents",
+      "date": "2026-12-04",
+      "dateSource": "schedule-page",
+      "rawMeetingDate": null,
+      "dateAdjusted": false,
+      "dateConflict": false,
+      "filenameDate": null,
+      "needsReview": false,
+      "source": "https://www.haverhill-ps.org/meeting-schedule-and-agenda-packet",
+      "docId": "meeting-schedule-and-agenda-packet-d35ac3c9"
+    },
+    {
+      "title": "Haverhill School Committee & Student Forum",
+      "description": "school comm student forum 26.pdf",
+      "pageUrl": "https://events.haverhillma.gov/default/Detail/2026-12-04-1000-Haverhill-School-Committee-amp-Student-Forum",
+      "fileUrl": "https://events.haverhillma.gov/default/Detail/2026-12-04-1000-Haverhill-School-Committee-amp-Student-Forum/8023b01a-914e-4dc6-8f66-b51200f558e2",
+      "date": "2026-12-04",
+      "board": "School Committee",
+      "kind": "agenda",
+      "category": "School Committee Agendas",
+      "dateSource": "notice",
+      "rawMeetingDate": null,
+      "dateAdjusted": false,
+      "dateConflict": false,
+      "filenameDate": null,
+      "needsReview": false,
+      "source": "https://events.haverhillma.gov/",
+      "docId": "2026-12-04-1000-haverhill-school-committee-amp-student-forum-73b0f124"
     },
     {
       "title": "CITY COUNCIL MEETING - DECEMBER 1, 2026 (PART 1)",

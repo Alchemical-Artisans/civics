@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T14:09:07.668Z",
+  "generatedAt": "2026-11-30T17:40:31.496Z",
   "rules": [
     {
       "board": "City Council",
@@ -642,6 +642,13 @@
       "title": "City Council Meeting",
       "url": "https://events.haverhillma.gov/default/Detail/2026-12-01-1900-City-Council-Meeting2",
       "time": "7:00 PM"
+    },
+    {
+      "board": "School Committee",
+      "date": "2026-12-04",
+      "title": "Haverhill School Committee & Student Forum",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-04-1000-Haverhill-School-Committee-amp-Student-Forum",
+      "time": "10:00 AM"
     },
     {
       "board": "Special Education Parent Advisory Council",
