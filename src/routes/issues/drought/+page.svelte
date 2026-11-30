@@ -150,8 +150,10 @@
   which do not either reduce demand or increase supply therefore solve the symptom rather than the problem.
 </p>
 
-<!-- Read off the headings below at build time; see `$lib/contents`. -->
-<TableOfContents entries={data.contents} />
+<!-- Read off the headings below at build time; see `$lib/contents`. A
+     closed toggle here, where the window is too narrow for the layout's
+     sidebar; from `xl` up the sidebar is the contents and this goes. -->
+<TableOfContents entries={data.contents} variant="inline" class="xl:hidden print:hidden" />
 
 <h2 id="water-sources">
   Water Sources<a class="heading-anchor" href="#water-sources" aria-label="Link to this section"

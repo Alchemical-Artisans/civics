@@ -314,7 +314,10 @@ instead, so a version records the heading's words alone. Its look is
 `+page.server.ts` imports the page's own source as `?raw` and
 `$lib/contents` lists every heading with an `id`. There is no second copy of
 the section titles to keep in step, and `contents.spec.ts` fails if a heading
-is added without an `id`.
+is added without an `id`. From `xl` up the layout sets it in a sticky column of
+its own on the left, the way Wikipedia does, marking the section the reader is
+in; narrower, the page draws it as a closed "Contents" toggle above the first
+section.
 
 ## The reservoirs, as the city now publishes them
 
