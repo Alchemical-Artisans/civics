@@ -18,7 +18,8 @@ A third section, `/issues/drought`, covers Haverhill's drought emergency -- an
 authored article rather than a transcription, and the one part of the site
 whose figures are not scraped off a document listing: the rainfall behind its
 chart is a weather station's own record (`scripts/update-weather.mjs`), the
-rest is read by hand off the city's pages and the Council's own video, each
+reservoir chart is the Water Department's own levels sheet
+(`scripts/update-reservoir-levels.mjs`), the rest is read by hand off the city's pages and the Council's own video, each
 figure cited where it is used. See
 [docs/drought-pages.md](docs/drought-pages.md).
 
@@ -100,6 +101,7 @@ npm run continuances:update # ask whether a permit hearing still to come has bee
 npm run issues:update      # run each issue page's saved search; --no-web skips Claude Code
 npm run issues:mark -- <id> # a lead is in the page now (--irrelevant), or a changed source is accepted (--ignore)
 npm run precincts:update    # ward and precinct shapes and districts, from MassGIS
+npm run reservoirs:update   # the Water Department's reservoir levels sheet, for /issues/drought
 npm run transcribe -- <id>  # hand a sitting to Claude Code to write its page
 npm run drought:snapshot    # record a version of /issues/drought for its page history
 npm run alpr:snapshot       # ... and of /issues/ALPR

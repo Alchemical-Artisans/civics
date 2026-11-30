@@ -5,6 +5,7 @@
   import KenozaLevelChart from "$lib/KenozaLevelChart.svelte"
   import PopulationChart from "$lib/PopulationChart.svelte"
   import RainfallChart from "$lib/RainfallChart.svelte"
+  import ReservoirLevelChart from "$lib/ReservoirLevelChart.svelte"
   import ShareButton from "$lib/ShareButton.svelte"
   import ShareMeta from "$lib/ShareMeta.svelte"
   import VersionMenu from "$lib/VersionMenu.svelte"
@@ -241,6 +242,14 @@
     >limited our ability to capture it in our water supply (timestamp 35:22)</a
   >.
 </p>
+
+<!-- The reservoirs as the Water Department now publishes them, reading by
+     reading, kept current by `npm run reservoirs:update`. Cleared below the
+     city's Kenoza chart rather than set beside it: that one is a picture of
+     the season to September, this one the emergency since, and the two
+     floated together left the paragraphs between them a column too narrow
+     to read. -->
+<ReservoirLevelChart class="clear-both mx-auto my-4 max-w-2xl" />
 
 <h3>Beaver Dams</h3>
 

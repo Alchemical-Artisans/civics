@@ -70,6 +70,10 @@ const STEPS = [
   // rather than a diff against the calendar. It is the record behind
   // `/issues/drought`'s rainfall chart; see data/weather/README.md.
   { name: "weather", script: "update-weather.mjs" },
+  // The Water Department's reservoir elevations, the other figure behind
+  // `/issues/drought` that a scrape can keep current. A PDF on the city's own
+  // CDN; nothing else here reads it. See scripts/lib/reservoir-levels.mjs.
+  { name: "reservoir levels", script: "update-reservoir-levels.mjs" },
   // Each issue page's saved search (see scripts/lib/issue-watch.mjs). After
   // every scrape, because it searches what they wrote, and before the links
   // check, because the leads it leaves open belong in the attention block

@@ -25,6 +25,7 @@
     "links:check": "node scripts/check-links.mjs",
     "budget:update": "node scripts/update-budget.mjs",
     "schedule:update": "node scripts/update-schedule.mjs",
+    "reservoirs:update": "node scripts/update-reservoir-levels.mjs",
     "notices:update": "node scripts/update-notice-documents.mjs",
     "hps:update": "node scripts/update-hps-documents.mjs",
     "recordings:update": "node scripts/update-recordings.mjs",

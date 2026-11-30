@@ -298,6 +298,53 @@ here would be the same distraction twice.
 This reverses a rule the old `/water` page's own documentation used to
 state; that page and its document are gone, and this is the only rule now.
 
+## The reservoirs, as the city now publishes them
+
+**The one level series on the page that keeps itself current.** In November
+2026, during the water supply emergency, the Water Department began
+publishing reservoir elevations: the city's "Water Supply Emergency: Current
+Status, Projects" page links "View Current Reservoir Levels (PDF)", a
+one-page Excel sheet with a small chart each for Kenoza Lake, Crystal Lake,
+Millvale Reservoir and Round Pond and a table of the latest reading.
+`npm run reservoirs:update` (`scripts/update-reservoir-levels.mjs`, a step of
+`metadata:update`) follows that link, reads the sheet and adds its readings
+to `src/lib/data/reservoir-levels.json`; `src/lib/ReservoirLevelChart.svelte`
+draws them under the Kenoza chart.
+
+**Every figure is one the city printed as a number**, which is what separates
+this from `kenoza-levels.ts`. Excel labels each marker with its value and the
+PDF keeps the labels as text, so the scrape reads word boxes
+(`pdftotext -bbox`), matches each label to the date under it on the axis and
+sets aside the axis ticks, which stand in a right-aligned column. The line
+between two markers is Excel drawing across unmeasured days -- the first
+sheet had two readings a reservoir, 19 and 24 November, and nothing between
+-- so lines are never read, only labels, and the chart puts a marker on every
+reading for the same reason.
+
+**A sheet that does not read like the first one stops the run** rather than
+being guessed at: a date missing, a label standing between two days, a full
+elevation that is not the one `FULL` holds, or a table row disagreeing with
+its own chart. `scripts/lib/reservoir-levels.spec.mjs` runs against the first
+sheet's word boxes, kept beside it as a fixture.
+
+**Readings accumulate.** Each sheet is a new file at a new address, named for
+the day it was made, and charts a window of days; a later sheet charting a
+shorter window has not taken back what an earlier one said, so nothing is
+dropped. Where a later sheet prints a different figure for a day already held,
+the later figure is kept and the run prints the revision. Sheets are kept
+under `.cache/reservoir-levels/`, since last week's address stops being linked
+anywhere.
+
+**Feet below full, so four reservoirs share one axis.** Their gauges read
+between 39 and 152 feet on datums nothing relates, so on an elevation scale
+every line would be flat. The sheet's own table prints "Feet Below Full", and
+full minus current reproduces each row of it, which the scrape checks. Round
+Pond is in no table, only its chart, and its figure is the same subtraction
+of the two numbers its chart prints. One axis invites comparing a foot of one
+reservoir with a foot of another, which the sheet itself warns against, so
+its sentence -- "Water surface elevations do not represent water depths or
+remaining storage volumes." -- is the chart's caption.
+
 ## Water the city uses
 
 `src/lib/WaterUsageChart.svelte` draws three summers of daily production --
