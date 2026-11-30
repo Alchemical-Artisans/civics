@@ -28,6 +28,19 @@ describe("articleBlocks", () => {
     ])
   })
 
+  it("reads a heading without its own # link, and keeps a section link in prose", () => {
+    const blocks = articleBlocks(
+      `<h2 id="sources">
+         Sources<a class="heading-anchor" href="#sources" aria-label="Link to this section">#</a>
+       </h2>
+       <p>See <a href="#sources">Sources</a>.</p>`,
+    )
+    expect(blocks).toEqual([
+      { tag: "h2", text: "Sources" },
+      { tag: "p", text: "See [Sources](#sources)." },
+    ])
+  })
+
   it("joins a table row's cells", () => {
     const blocks = articleBlocks(`<table><tr><td>A</td><td>B</td></tr></table>`)
     expect(blocks).toEqual([{ tag: "tr", text: "A | B" }])

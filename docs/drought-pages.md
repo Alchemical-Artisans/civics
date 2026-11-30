@@ -298,6 +298,24 @@ here would be the same distraction twice.
 This reverses a rule the old `/water` page's own documentation used to
 state; that page and its document are gone, and this is the only rule now.
 
+## Headings, their addresses and the contents
+
+**Every `h2` and `h3` carries an `id` and a link to itself**, written as plain
+markup -- `<h2 id="water-sources">Water Sources<a class="heading-anchor"
+href="#water-sources" …>#</a></h2>` -- so a reader can share one section. The
+id is the heading's slug and is not changed when a heading is reworded, since
+somebody may already have shared it. A component would have been shorter, but
+the page history reads this file's source and a component is invisible to it;
+`scripts/lib/article-text.mjs` skips the `heading-anchor` link by its class
+instead, so a version records the heading's words alone. Its look is
+`.heading-anchor` in `layout.css`, faint until the heading is hovered.
+
+**The contents list is read off those headings**, at build time:
+`+page.server.ts` imports the page's own source as `?raw` and
+`$lib/contents` lists every heading with an `id`. There is no second copy of
+the section titles to keep in step, and `contents.spec.ts` fails if a heading
+is added without an `id`.
+
 ## The reservoirs, as the city now publishes them
 
 **The one level series on the page that keeps itself current.** In November

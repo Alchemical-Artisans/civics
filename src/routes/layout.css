@@ -125,6 +125,59 @@
 }
 
 /*
+ * A heading's own link, so a reader can copy the address of one section of an
+ * authored page: `<h2 id="…">Title<a class="heading-anchor" href="#…">#</a></h2>`.
+ *
+ * Plain markup rather than a component, because the page history reads the
+ * page's source and a component is invisible to it -- the heading would drop
+ * out of every version. `scripts/lib/article-text.mjs` skips this link by its
+ * class instead, so the history still records the heading's words alone.
+ *
+ * Faint until the heading is pointed at, or the link itself has focus: a
+ * column of `#` signs down the page would be the loudest thing on it. A
+ * device with no hover cannot point at anything, so there it stays faint
+ * rather than invisible -- otherwise a phone could never reach it.
+ */
+.heading-anchor {
+  margin-left: 0.4em;
+  color: var(--color-slate-400);
+  font-weight: var(--font-weight-normal);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 120ms;
+
+  :is(h2, h3, h4):hover > &,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    opacity: 0.6;
+  }
+
+  &:hover {
+    color: var(--color-slate-700);
+  }
+}
+
+/* A section opened by its address is flagged briefly, so the reader sees where they landed. */
+:is(h2, h3, h4)[id]:target {
+  animation: heading-target 2s ease-out;
+}
+
+@keyframes heading-target {
+  from {
+    background-color: var(--color-amber-100);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(h2, h3, h4)[id]:target {
+    animation: none;
+  }
+}
+
+/*
  * Spacing for the same pages, and only for markup carrying no class of its
  * own.
  *

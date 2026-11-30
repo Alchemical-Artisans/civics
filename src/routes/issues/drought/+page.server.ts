@@ -1,7 +1,10 @@
 import type { PageServerLoad } from "./$types"
+import { contents } from "$lib/contents"
 import { averageFullYear, averageRemainder } from "$lib/precipitation"
 import { publication } from "$lib/server/issue-history"
 import { PRECIPITATION_SOURCE, precipitationByYear } from "$lib/server/precipitation"
+// The page's own source, for its contents list: see `$lib/contents`.
+import source from "./+page.svelte?raw"
 
 /** Bars on the chart: the current year and the nine before it. */
 const SPAN = 10
@@ -44,6 +47,7 @@ export const load: PageServerLoad = () => {
   return {
     // When the guide was published and last changed, from its page history.
     ...publication("drought"),
+    contents: contents(source),
     rainfallYears: all.slice(-SPAN),
     rainfallBaseline: {
       /** The dashed rule, now that the bars are whole years. */

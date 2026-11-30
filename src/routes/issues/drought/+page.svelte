@@ -8,6 +8,7 @@
   import ReservoirLevelChart from "$lib/ReservoirLevelChart.svelte"
   import ShareButton from "$lib/ShareButton.svelte"
   import ShareMeta from "$lib/ShareMeta.svelte"
+  import TableOfContents from "$lib/TableOfContents.svelte"
   import VersionMenu from "$lib/VersionMenu.svelte"
   import WaterUsageChart from "$lib/WaterUsageChart.svelte"
   import { formatLongDate } from "$lib/calendar"
@@ -124,10 +125,8 @@
     href="https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/evpcyauo/26-sept-15-drought-emergency-powerpoint.pptx"
     target="_blank"
     rel="external noopener noreferrer">slide 13</a
-  >). It's difficult to understand what this means and why it's happening, and much of the
-  information is only available through recorded meetings that are time consuming to review. This
-  page provides a summary of information that's been shared and an analysis of concerns that have
-  been raised to make it easier for people to understand what's going on.
+  >). This page provides a summary of information that's been shared and an analysis of concerns
+  that have been raised to make it easier for people to understand what's going on.
 </p>
 
 <p>
@@ -142,12 +141,25 @@
     href="https://ecode360.com/52046353"
     target="_blank"
     rel="external noopener noreferrer">level of Kenoza Lake</a
-  >, but it's important to understand that this is a proxy which combines the demand of our city
-  with water sources available to us. Steps taken to artificially increase this level which do not
-  either reduce demand or increase supply therefore solve the symptom rather than the problem.
+  >, with
+  <a
+    href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects"
+    target="_blank"
+    rel="external noopener noreferrer">current projections</a
+  > having the city running out of water in March of 2027. It's important to understand that this is a
+  proxy which combines the demand of our city with water sources available to us. Steps taken to artificially
+  increase this level which do not either reduce demand or increase supply therefore solve the symptom
+  rather than the problem.
 </p>
 
-<h2>Water Sources</h2>
+<!-- Read off the headings below at build time; see `$lib/contents`. -->
+<TableOfContents entries={data.contents} />
+
+<h2 id="water-sources">
+  Water Sources<a class="heading-anchor" href="#water-sources" aria-label="Link to this section"
+    >#</a
+  >
+</h2>
 
 <!-- Taller than the h-80 it was: the watersheds pushed the frame north, and
      the bounds are now nearly square. Fitted into a box twice as wide as it
@@ -177,7 +189,25 @@
   runs into these water supplies, making up another significant source.
 </p>
 
-<h3>Precipitation</h3>
+<h3 id="round-pond">
+  Round Pond<a class="heading-anchor" href="#round-pond" aria-label="Link to this section">#</a>
+</h3>
+
+<p>
+  Round Pond is also an available source of water, but is technically part of Kenoza's watershed. If
+  it were drained, it would <a
+    href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects#5.RoundPond"
+    target="_blank"
+    rel="external noopener noreferrer">supply the city for 18 days</a
+  >. It is also currently extremely shallow, which makes it difficult to install temporary pumping
+  equipment.
+</p>
+
+<h3 id="precipitation">
+  Precipitation<a class="heading-anchor" href="#precipitation" aria-label="Link to this section"
+    >#</a
+  >
+</h3>
 
 <p>
   Over the last several years, our rainfall has mostly been <a
@@ -251,7 +281,9 @@
      to read. -->
 <ReservoirLevelChart class="clear-both mx-auto my-4 max-w-2xl" />
 
-<h3>Beaver Dams</h3>
+<h3 id="beaver-dams">
+  Beaver Dams<a class="heading-anchor" href="#beaver-dams" aria-label="Link to this section">#</a>
+</h3>
 
 <p>
   <a
@@ -281,7 +313,13 @@
   then a bottle's worth of water would overflow.
 </p>
 
-<h3>New Hampshire Drawdown</h3>
+<h3 id="new-hampshire-drawdown">
+  New Hampshire Drawdown<a
+    class="heading-anchor"
+    href="#new-hampshire-drawdown"
+    aria-label="Link to this section">#</a
+  >
+</h3>
 
 <p>
   <a
@@ -311,7 +349,9 @@
   >, significantly more than other options available to the city to supplement our water supply.
 </p>
 
-<h2>Consumption</h2>
+<h2 id="consumption">
+  Consumption<a class="heading-anchor" href="#consumption" aria-label="Link to this section">#</a>
+</h2>
 
 <p>
   Haverhill consumes approximately 6 million gallons of water a day. In dry years, this goes up
@@ -330,7 +370,13 @@
 
 <WaterUsageChart days={WATER_USAGE} />
 
-<h3>Industry/Commercial Use</h3>
+<h3 id="industry-commercial-use">
+  Industry/Commercial Use<a
+    class="heading-anchor"
+    href="#industry-commercial-use"
+    aria-label="Link to this section">#</a
+  >
+</h3>
 
 <p>
   Haverhill sees <a
@@ -419,7 +465,9 @@
   on what they're doing it could still impact drought conditions.
 </p>
 
-<h3>Well Usage</h3>
+<h3 id="well-usage">
+  Well Usage<a class="heading-anchor" href="#well-usage" aria-label="Link to this section">#</a>
+</h3>
 
 <!-- Figure 7 of the circular the paragraph below links, floated so the text
      explaining a cone of depression runs beside the drawing of one. A float
@@ -489,7 +537,13 @@
   > so if it's in that watershed it's extremely likely to be influencing drought conditions.
 </p>
 
-<h3>New Apartment Buildings</h3>
+<h3 id="new-apartment-buildings">
+  New Apartment Buildings<a
+    class="heading-anchor"
+    href="#new-apartment-buildings"
+    aria-label="Link to this section">#</a
+  >
+</h3>
 
 <p>
   There have been concerns expressed about new apartment buildings bringing more people into the
@@ -553,7 +607,11 @@
   </li>
 </ul>
 
-<h2>City Response</h2>
+<h2 id="city-response">
+  City Response<a class="heading-anchor" href="#city-response" aria-label="Link to this section"
+    >#</a
+  >
+</h2>
 
 <p>
   The city has known for a while that our water supply is vulnerable, and earlier this year they
@@ -575,11 +633,15 @@
   > as a precaution if ours gets too low.
 </p>
 
-<h3>Merrimack River</h3>
+<h3 id="merrimack-river">
+  Merrimack River<a class="heading-anchor" href="#merrimack-river" aria-label="Link to this section"
+    >#</a
+  >
+</h3>
 
 <p>
   The city is building a <a
-    href="https://en.wikipedia.org/wiki/Ranney_collector"
+    href="https://www.haverhillma.gov/living-here/projects-of-public-interest/temporary-water-supply-connection-radial-collector-well/"
     target="_blank"
     rel="external noopener noreferrer">Radial Collector Well</a
   >
@@ -603,8 +665,12 @@
     rel="external noopener noreferrer"
     >309 E Broadway was acquired for $1.8 million (timestamp 30:01)</a
   >
-  and has been going full speed ahead since July. The geologic properties beneath the river make this
-  location
+  and construction is projected to begin in
+  <a
+    href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects#4.PermanentRadialCollectorWell%E2%80%93MerrimackRiver"
+    target="_blank"
+    rel="external noopener noreferrer">April of 2027 and completed July of 2028</a
+  >. The geologic properties beneath the river make this location
   <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-june-2-2026"
     target="_blank"
@@ -629,28 +695,40 @@
 </p>
 
 <p>
-  On November 17 the <a
+  On November 17, 2026, the <a
     href="https://www.haverhillma.gov/news/posts/haverhill-mayor-takes-proactive-steps-to-address-water-supply-emergency/"
     target="_blank"
     rel="external noopener noreferrer">city announced</a
   >
   that, in addition to drawing from a test well they had set up as part of the radial collector well permitting
-  process, they were seeking emergency approval to draw water directly from the Merrimack. This will involve
-  extensive testing and approvals, but if they are able to clear those hurdles this will be pumped into
-  Millvale Reservoir. MassDEP responded with
+  process (<a
+    href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects#2.TemporaryEmergencyWaterSupply%E2%80%93EastBroadwayTestWell"
+    target="_blank"
+    rel="external noopener noreferrer">limited to 600,000 gallons per day</a
+  >), they were seeking emergency approval to draw water directly from the Merrimack. This will
+  involve extensive testing and approvals, but if they are able to clear those hurdles this will be
+  pumped into Millvale Reservoir. MassDEP responded with
   <a href={EMERGENCY_ORDER}>a strongly worded letter</a> explaining how detrimental this step would be,
   comparing the situation to Flint, Michigan.
 </p>
 
-<h3>Emergency Petition</h3>
+<h3 id="emergency-petition">
+  Emergency Petition<a
+    class="heading-anchor"
+    href="#emergency-petition"
+    aria-label="Link to this section">#</a
+  >
+</h3>
 
 <p>
-  On November 18th, MassDEP <a href={EMERGENCY_ORDER}>approved a petition</a> to declare in emergency
+  On November 18th, MassDEP <a href={EMERGENCY_ORDER}>approved a petition</a> to declare an emergency
   in Haverhill. This petition explicitly excludes drawing water from the Merrimack, although it does allow
   the city to continue pursuing plans to do so in the future.
 </p>
 
-<h3>Methuen</h3>
+<h3 id="methuen">
+  Methuen<a class="heading-anchor" href="#methuen" aria-label="Link to this section">#</a>
+</h3>
 
 <p>
   As mentioned earlier, we will soon have the ability to obtain water from Methuen. This will ensure
@@ -668,17 +746,27 @@
     target="_blank"
     rel="external noopener noreferrer"
     >The pipe for this connection is already mostly built (timestamp 57:50)</a
-  >. The bigger issue revealed in that meeting, though, is that there is a
+  >. There was a
   <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
     target="_blank"
-    rel="external noopener noreferrer"
-    >water chemistry problem between the two cities treatment methods (timestamp 38:55)</a
-  >. Methuen is going to change their treatment process to match Haverhill's, something they've been
-  planning to do for a while, which is estimated to be approved by the end of October.
+    rel="external noopener noreferrer">water chemistry issue (timestamp 38:55)</a
+  >
+  delaying this step, but this
+  <a
+    href="https://www.haverhillma.gov/living-here/projects-of-public-interest/methuen-water-connection/"
+    target="_blank"
+    rel="external noopener noreferrer">has been resolved</a
+  > and we are projected to start drawing from this source in January of 2027.
 </p>
 
-<h3>Ordinance Changes</h3>
+<h3 id="ordinance-changes">
+  Ordinance Changes<a
+    class="heading-anchor"
+    href="#ordinance-changes"
+    aria-label="Link to this section">#</a
+  >
+</h3>
 
 <p>
   On October 6th, Haverhill approved <a
@@ -697,7 +785,9 @@
   restrictions for well users and irrigation restrictions during non-drought conditions.
 </p>
 
-<h3>Tiered Rates</h3>
+<h3 id="tiered-rates">
+  Tiered Rates<a class="heading-anchor" href="#tiered-rates" aria-label="Link to this section">#</a>
+</h3>
 
 <p>
   City Council ordered the water department to <a

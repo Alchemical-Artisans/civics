@@ -217,8 +217,16 @@ export function articleBlocks(source) {
 
     const void_ = selfClosing || VOID.has(name)
     // Components (`<ShapeMap … />`) and the figures, scripts and drawings
-    // that are not prose: skipped with everything inside them.
-    const skip = SKIPPED.has(name) || /^[A-Z]/.test(name)
+    // that are not prose: skipped with everything inside them. So is a
+    // heading's own `#` link: it is how a reader copies the address of a
+    // section, not a word of the heading, and kept it would turn every
+    // heading in the history into a link to itself. Matched on its class
+    // rather than on a `#` address, because the ALPR guide's prose links its
+    // own sections in sentences, and those are words.
+    const skip =
+      SKIPPED.has(name) ||
+      /^[A-Z]/.test(name) ||
+      /\sclass\s*=\s*"[^"]*\bheading-anchor\b/.test(attributes)
     if (void_) continue
     if (skipDepth || skip) {
       stack.push({ name, skip: true })
