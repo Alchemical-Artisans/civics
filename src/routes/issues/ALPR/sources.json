@@ -69,12 +69,10 @@
   },
   "b3e8947": {
     "url": "https://cbs12.com/news/florida/federal-judge-rules-warrantless-license-plate-reader-search-violated-fourth-amendment-flock-license-plate-reader-alpr-database-melisa-susan-kyle-oklahoma-vehicle-data-judge-sara-hill",
-    "status": "changed",
-    "md5": "5c168136653d702fc81a7d87c0a2c866",
+    "status": "ok",
+    "md5": "020b6563c5dd87f537f612ee47c20e8d",
     "checked": "2026-11-30",
-    "since": "2026-11-22",
-    "current": "020b6563c5dd87f537f612ee47c20e8d",
-    "changed": "2026-11-30"
+    "since": "2026-11-22"
   },
   "2c466bb": {
     "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2014/05/12/11-17892.pdf",
@@ -113,12 +111,10 @@
   },
   "454027e": {
     "url": "https://katv.com/news/local/sherwood-stop-sparked-after-flock-camera-misread-plate-by-one-letter-as-stolen-katv-news-share-inform-public-community-safety",
-    "status": "changed",
-    "md5": "6808640a4f15d44f66b5449dd654cb3b",
+    "status": "ok",
+    "md5": "bc27b212279150e0d10a4864eb9430f9",
     "checked": "2026-11-30",
-    "since": "2026-11-22",
-    "current": "bc27b212279150e0d10a4864eb9430f9",
-    "changed": "2026-11-30"
+    "since": "2026-11-22"
   },
   "369b280": {
     "url": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/oqypskkh/full-agenda-8112026.pdf",
@@ -136,12 +132,10 @@
   },
   "6d26763": {
     "url": "https://patents.google.com/patent/US11416545B1/en",
-    "status": "changed",
-    "md5": "d37d93e6122dc9e5da26a7acb29205c2",
+    "status": "ok",
+    "md5": "00f1effa7652061a9d198b1bf1153938",
     "checked": "2026-11-30",
-    "since": "2026-11-22",
-    "current": "00f1effa7652061a9d198b1bf1153938",
-    "changed": "2026-11-27"
+    "since": "2026-11-22"
   },
   "55b86d0": {
     "url": "https://privacysos.org/blog/mass-high-court-license-plate-reader-surveillance-can-trigger-constitutional-protections/",
@@ -180,12 +174,10 @@
   },
   "13be528": {
     "url": "https://www.archives.gov/founding-docs/bill-of-rights-transcript",
-    "status": "changed",
-    "md5": "2281ad588499d3b37bfdb6cb971e81a3",
+    "status": "ok",
+    "md5": "0b67b48e7769392e4ce047f7774aa121",
     "checked": "2026-11-30",
-    "since": "2026-11-22",
-    "current": "0b67b48e7769392e4ce047f7774aa121",
-    "changed": "2026-11-27"
+    "since": "2026-11-22"
   },
   "68957c0": {
     "url": "https://www.atlasofsurveillance.org/search?location=Haverhill,+MA",
