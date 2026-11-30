@@ -146,10 +146,8 @@
     href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects"
     target="_blank"
     rel="external noopener noreferrer">current projections</a
-  > having the city running out of water in March of 2027. It's important to understand that this is a
-  proxy which combines the demand of our city with water sources available to us. Steps taken to artificially
-  increase this level which do not either reduce demand or increase supply therefore solve the symptom
-  rather than the problem.
+  > having the city running out of water in March of 2027. Steps taken to artificially increase this level
+  which do not either reduce demand or increase supply therefore solve the symptom rather than the problem.
 </p>
 
 <!-- Read off the headings below at build time; see `$lib/contents`. -->
@@ -385,7 +383,13 @@
     rel="external noopener noreferrer">heavy industry use (timestamp 1:18:41)</a
   >, in 2025
   <a href={Router.reference("cy25-water-usage.xlsx")}>51.06% of our total water usage</a> was from
-  that sector. It was
+  that and commercial sectors. The
+  <a
+    href="https://www.epa.gov/sustainability/lean-water-toolkit-chapter-2"
+    target="_blank"
+    rel="external noopener noreferrer">nationwide average for these is 29%</a
+  >, which means our community is burdened with 1.38 million gallons per day more than other
+  communities our size. It was
   <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
     target="_blank"
@@ -398,9 +402,9 @@
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
     target="_blank"
     rel="external noopener noreferrer"
-    >the city is currently investigating tiered pricing to create a stronger incentive for these
-    businesses (timestamp 1:32:20)</a
-  >.
+    >the council requested that tiered pricing be presented (timestamp 1:32:20)</a
+  >; the date they requested has passed with no updates, so it is unclear if any progress has been
+  made on this change.
 </p>
 
 <p>
@@ -647,9 +651,9 @@
   >
   to collect from the groundwater beneath the Merrimack. This is estimated to provide up to
   <a
-    href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
+    href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects"
     target="_blank"
-    rel="external noopener noreferrer">6-7 million gallons a day (timestamp 43:49)</a
+    rel="external noopener noreferrer">5-9 million gallons a day</a
   >, effectively doubling our available water supply. This project
   <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-june-2-2026"
