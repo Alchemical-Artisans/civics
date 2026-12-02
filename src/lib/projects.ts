@@ -751,6 +751,44 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
+  /**
+   * Klin Thai Haverhill at 56 Locust Street, which holds its licences but has
+   * not opened: called in on 3 September 2026 to say why, and continued from
+   * sitting to sitting since. Registered at the third sitting -- three being
+   * the point at which a matter the Commission keeps returning to is followed
+   * as one thing rather than read item by item. The 3 September sitting has
+   * no page here, so it is a date read off the November 5 agenda's "Continued
+   * from September 3, 2026 meeting".
+   */
+  {
+    slug: "klin-thai-status-of-business",
+    title: "Klin Thai Haverhill Status of Business",
+    kind: "initiative",
+    entries: [
+      {
+        kind: "date",
+        date: "2026-09-03",
+        title: "Called in to explain why it has not opened, continued to November 5",
+        from: { meeting: "license-commission-2026-11-05", item: "klin-thai-status-of-business" },
+      },
+      {
+        kind: "item",
+        meeting: "license-commission-2026-11-05",
+        item: "klin-thai-status-of-business",
+        board: "License Commission",
+        number: "3.1",
+        title: "Continued to December 3",
+      },
+      {
+        kind: "item",
+        meeting: "license-commission-2026-12-03",
+        item: "klin-thai-status-of-business",
+        board: "License Commission",
+        number: "3.1",
+        title: "Continued discussion",
+      },
+    ],
+  },
 ]
 
 /** The date an entry falls on: a sitting's is the tail of its meeting id. */

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { agendaHref } from "$lib/projects"
   import { Router } from "$lib/router"
 
   /** This page's own directory name, which is the meeting's id. */
@@ -26,7 +27,7 @@
 <ul>
   <li>
     <strong>3.1</strong>
-    <a href={Router.meetingItem(MEETING, "klin-thai-status-of-business")}>
+    <a href={agendaHref(MEETING, "klin-thai-status-of-business")}>
       Klin Thai Haverhill &ndash; Status of Business
     </a>
   </li>

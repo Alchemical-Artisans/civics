@@ -648,6 +648,12 @@ and a timeline of `ItemEntry`s naming the item pages that are its steps.
   touched once and done -- a proclamation, a liquor licence, a pole location --
   is not a project. Where you are unsure, say so in your report rather than
   registering one.
+- **A matter at its third sitting is a project**, whatever kind of matter it
+  is. Count the sittings that took it up, including those with no page here
+  (they become `DateEntry`s read off a later agenda's "Continued from …"), and
+  at three register it without asking. A licence's "Status of Business" called
+  back again and again is as much a matter spanning sittings as an ordinance
+  is; `klin-thai-status-of-business` is the worked example.
 
 **One case cannot be decided here at all.** A permit at its first hearing may
 equally be heard and decided that evening, so asking whether it runs across
