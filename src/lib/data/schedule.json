@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T17:40:31.496Z",
+  "generatedAt": "2026-12-02T22:29:35.316Z",
   "rules": [
     {
       "board": "City Council",
@@ -427,216 +427,6 @@
   },
   "notices": [
     {
-      "board": "School Committee",
-      "date": "2026-11-02",
-      "title": "Haverhill School Committee for HEA filed grievance REVISED",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-02-1800-Haverhill-School-Committee-for-HEA-filed-grievance",
-      "time": "6:00 PM"
-    },
-    {
-      "board": "Historic Commission",
-      "date": "2026-11-04",
-      "title": "Haverhill Historic Commission Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-04-1800-Haverhill-Historic-Commission-Meeting",
-      "time": "6:00 PM"
-    },
-    {
-      "board": "Water/Wastewater Rating Board",
-      "date": "2026-11-04",
-      "title": "Joint Meeting of the Water/Wastewater Rating Board",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-04-1800-Joint-Meeting-of-the-WaterWastewater-Rating-Board",
-      "time": "6:00 PM"
-    },
-    {
-      "board": "Community Affairs Advisory Board",
-      "date": "2026-11-05",
-      "title": "Community Affairs Advisory Board (CAAB)",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-05-1800-Community-Affairs-Advisory-Board-CAAB",
-      "time": "6:00 PM"
-    },
-    {
-      "board": "Consentino School Building Committee",
-      "date": "2026-11-05",
-      "title": "Consentino School Building Committee Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-05-0900-Consentino-School-Building-Committee-Meeting",
-      "time": "9:00 AM"
-    },
-    {
-      "board": "License Commission",
-      "date": "2026-11-05",
-      "title": "License Commission Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-05-1800-License-Commission-Meeting",
-      "time": "6:00 PM"
-    },
-    {
-      "board": "Planning and Development Committee",
-      "date": "2026-11-09",
-      "title": "Planning and Development Committee Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-09-1800-Planning-and-Development-Committee-Meeting",
-      "time": "6:00 PM"
-    },
-    {
-      "board": "Special Education Parent Advisory Council",
-      "date": "2026-11-09",
-      "title": "Special Education Parental Advisory Council Meeting (SEPAC)",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-09-1830-Special-Education-Parental-Advisory-Council-Meetin",
-      "time": "6:30 PM"
-    },
-    {
-      "board": "Board of Assessors",
-      "date": "2026-11-10",
-      "title": "Board of Assessors",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-10-1000-Board-of-Assessors",
-      "time": "10:00 AM"
-    },
-    {
-      "board": "Consentino Middle School Site Council",
-      "date": "2026-11-10",
-      "title": "Consentino School Site Council Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-10-1800-Consentino-School-Site-Council-Meeting",
-      "time": "6:00 PM"
-    },
-    {
-      "board": "Retirement Board",
-      "date": "2026-11-10",
-      "title": "Haverhill Retirement Board Trustee Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-10-1100-Haverhill-Retirement-Board-Trustee-Meeting",
-      "time": "11:00 AM"
-    },
-    {
-      "board": "School Committee Policy Subcommittee",
-      "date": "2026-11-10",
-      "title": "Haverhill School Committee Policy Subcommittee Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-10-1800-Haverhill-School-Committee-Policy-Subcommittee-Mee",
-      "time": "6:00 PM"
-    },
-    {
-      "board": "Public Health, Safety & Works Committee",
-      "date": "2026-11-12",
-      "title": "Public Safety Committee Meeting - 2nd revision",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-12-1800-Public-Safety-Committee-Meeting-2nd-revision",
-      "time": "6:00 PM"
-    },
-    {
-      "board": "School Committee",
-      "date": "2026-11-12",
-      "title": "Haverhill School Committee Special Subcommittee on Superintendent Goals & Contract Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-12-1900-Haverhill-School-Committee-Special-Subcommittee-on",
-      "time": "7:00 PM"
-    },
-    {
-      "board": "School Committee Budget & Finance Subcommittee",
-      "date": "2026-11-12",
-      "title": "Haverhill School Committee Budget & Finance Subcommittee Meeting - Revised",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-12-1800-Haverhill-School-Committee-Budget-amp-Finance-Subc",
-      "time": "6:00 PM"
-    },
-    {
-      "board": "School Committee Diversity, Health & Safety Subcommittee",
-      "date": "2026-11-12",
-      "title": "Haverhill School Committee Diversity, Health & Safety Subcommittee Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-12-1700-Haverhill-School-Committee-Diversity-Health-amp-Sa2",
-      "time": "5:00 PM"
-    },
-    {
-      "board": "Board of Registrars",
-      "date": "2026-11-16",
-      "title": "Board of Registrars Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-16-1500-Board-of-Registrars-Meeting",
-      "time": "3:00 PM"
-    },
-    {
-      "board": "Bradford Elementary School Site Council",
-      "date": "2026-11-17",
-      "title": "Bradford Elementary School Site Council Mtg",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-17-1630-Bradford-Elementary-School-Site-Council-Mtg",
-      "time": "4:30 PM"
-    },
-    {
-      "board": "City Council",
-      "date": "2026-11-17",
-      "title": "City Council Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-17-1900-City-Council-Meeting2",
-      "time": "7:00 PM"
-    },
-    {
-      "board": "John Greenleaf Whittier School Building Committee",
-      "date": "2026-11-17",
-      "title": "John Greenleaf Whittier School Building Committee Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-17-1400-John-Greenleaf-Whittier-School-Building-Committee-",
-      "time": "2:00 PM"
-    },
-    {
-      "board": "Cultural Council",
-      "date": "2026-11-18",
-      "title": "Haverhill Cultural Council Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-18-1830-Haverhill-Cultural-Council-Meeting",
-      "time": "6:30 PM"
-    },
-    {
-      "board": "John Greenleaf Whittier Middle School Site Council",
-      "date": "2026-11-18",
-      "title": "John Greenleaf Whittier Middle School Site Council Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-18-1800-John-Greenleaf-Whittier-Middle-School-Site-Council",
-      "time": "6:00 PM"
-    },
-    {
-      "board": "Zoning Board of Appeals",
-      "date": "2026-11-18",
-      "title": "Zoning Board of Appeals Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-18-1900-Zoning-Board-of-Appeals-Meeting",
-      "time": "7:00 PM"
-    },
-    {
-      "board": "Gateway Academy Site Council",
-      "date": "2026-11-19",
-      "title": "Gateway Academy Site Council Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-19-1600-Gateway-Academy-Site-Council-Meeting",
-      "time": "4:00 PM"
-    },
-    {
-      "board": "Housing Authority",
-      "date": "2026-11-19",
-      "title": "Haverhill Housing Authority Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-19-1000-Haverhill-Housing-Authority-Meeting",
-      "time": "10:00 AM"
-    },
-    {
-      "board": "Library Board of Trustees",
-      "date": "2026-11-19",
-      "title": "Haverhill Public Library Board of Trustees Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-19-0930-Haverhill-Public-Library-Board-of-Trustees-Meeting",
-      "time": "9:30 AM"
-    },
-    {
-      "board": "Washington Street Shoe Historic District Commission",
-      "date": "2026-11-19",
-      "title": "Washington Street Shoe Historic District Commission Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-19-1700-Washington-Street-Shoe-Historic-District-Commissio",
-      "time": "5:00 PM"
-    },
-    {
-      "board": "License Commission",
-      "date": "2026-11-30",
-      "title": "License Commission Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-30-1400-License-Commission-Meeting",
-      "time": "2:00 PM"
-    },
-    {
-      "board": "Planning Board",
-      "date": "2026-11-30",
-      "title": "Haverhill Planning Board Mtg",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-30-1200-Haverhill-Planning-Board-Mtg",
-      "time": "12:00 PM"
-    },
-    {
-      "board": "Special Education Parent Advisory Council",
-      "date": "2026-11-30",
-      "title": "SEPAC - Special education Parental Advisory Council Meeting",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-11-30-1900-SEPAC-Special-education-Parental-Advisory-Council-",
-      "time": "7:00 PM"
-    },
-    {
       "board": "City Council",
       "date": "2026-12-01",
       "title": "City Council Meeting",
@@ -644,10 +434,24 @@
       "time": "7:00 PM"
     },
     {
+      "board": "Consentino School Building Committee",
+      "date": "2026-12-03",
+      "title": "Consentino School Building Committee Meeting",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-03-0900-Consentino-School-Building-Committee-Meeting",
+      "time": "9:00 AM"
+    },
+    {
+      "board": "License Commission",
+      "date": "2026-12-03",
+      "title": "License Commission Meeting",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-03-1800-License-Commission-Meeting",
+      "time": "6:00 PM"
+    },
+    {
       "board": "School Committee",
       "date": "2026-12-04",
-      "title": "Haverhill School Committee & Student Forum",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-12-04-1000-Haverhill-School-Committee-amp-Student-Forum",
+      "title": "School Committee & Student Forum Revised",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-04-1000-School-Committee-amp-Student-Forum-Revised",
       "time": "10:00 AM"
     },
     {
@@ -688,8 +492,8 @@
     {
       "board": "Conservation Commission",
       "date": "2026-12-10",
-      "title": "Haverhill Conservation Commission Meeting REVISED",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-12-10-1915-Haverhill-Conservation-Commission-Meeting-REVISED",
+      "title": "Haverhill Conservation Commission Meeting Revised",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-10-1915-Haverhill-Conservation-Commission-Meeting-Revised2",
       "time": "7:15 PM"
     },
     {
