@@ -381,7 +381,11 @@ everything about that except the looking: it finds the permits on sittings
 still to come, prints each record's link, stops to be told, and hands what
 comes back to Claude Code. **The pages are its index** -- a permit is on a
 sitting in so far as a transcriber wrote `<PermitRecord>` into that sitting's
-item page -- and it asks once per permit about the soonest sitting only, a
+item page, or the page prints a number of that shape (`PERMIT_NUMBER`) left
+unwrapped, which the run asks about all the same and reports for wrapping:
+Pentucket North's `PDD-26-1` was carried forward unwrapped onto 1 December and
+its continuance went unasked about. A permit with no id in `permits.json` is
+asked for its portal URL in the same stop, and the id written there -- and it asks once per permit about the soonest sitting only, a
 permit continued twice otherwise being three identical questions. It runs
 after transcribing because it reads the pages transcribing has just written,
 and inside `metadata:update` rather than alone because the answer is wanted

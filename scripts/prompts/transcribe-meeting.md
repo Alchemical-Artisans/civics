@@ -431,7 +431,8 @@ is the worked example.
 ### A permit number the document prints
 
 An item about a permit prints the city's own number for it -- `CCSP-26-7`,
-`PBFW-26-2`. The city runs permitting on a separate system, and that number is
+`PBFW-26-2`, `PDD-26-1`, `TLLB-26-3`, `EVNT-26-32`: a type prefix, the year,
+a sequence, whatever the prefix. The city runs permitting on a separate system, and that number is
 the way into a record holding far more than the Council's packet does: for
 `CCSP-26-7`, 25 files against the packet's 7, among them an opposition letter,
 an abutters list and every revision filed.
@@ -456,7 +457,20 @@ person, so ask for it:
 > and I will record it, or say skip.
 
 The URL is `https://haverhillma.portal.opengov.com/records/231770`; the id is
-the last segment, and the entry is `"CCSP-26-7": 231770`. Do not try to find
+the last segment, and the entry is `"CCSP-26-7": 231770`. Ask once per number, listing them all together at the end of
+the write-up if there are several, and ask even where you said skip for the
+same number on an earlier sitting's page.
+
+**This applies just as much to an item carried forward.** A hearing continued
+from an earlier sitting is often best written by starting from that sitting's
+page, and that page may predate this rule: Pentucket North's `PDD-26-1` was
+carried from 27 October onto 1 December as plain text, nobody was asked for
+its record, and `npm run continuances:update` -- which finds a permit by its
+`<PermitRecord>` -- never asked whether it had been continued. It had. So
+whenever you reuse an earlier page's markup, look for a printed number in it
+and wrap it here, and wrap it on the earlier pages too.
+
+Do not try to find
 it yourself -- the portal's data service refuses any request without a
 Cloudflare `x-turnstile-proof` header, which is not ours to mint. Do not guess
 an id, and do not leave the number wrapped when you have not got one: an id

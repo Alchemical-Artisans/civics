@@ -29,6 +29,36 @@
 export const PORTAL_ORIGIN = "https://haverhillma.portal.opengov.com"
 
 /**
+ * The shape of a number OpenGov gives a record: a type prefix, the year's two
+ * digits, a sequence -- `CCSP-26-7`, `PDD-26-1`, `EVNT-26-32`, `SPFL-25-2`.
+ * Every match across the written pages on the day this was added was one of
+ * the city's record numbers, and a stray match costs only a question the
+ * person can pass over with enter, where a miss costs a continuance nobody
+ * was asked about.
+ */
+export const PERMIT_NUMBER = /\b[A-Z]{2,5}-\d{2}-\d+\b/g
+
+/**
+ * The record id in a portal URL a person pasted, or null where it is not one.
+ *
+ * Only the portal's own host and `/records/<digits>` are accepted, query and
+ * fragment ignored: a URL copied off any other page of the portal, or off
+ * another city's, would put a wrong id in `permits.json`, and a wrong id
+ * links a reader to somebody else's permit.
+ */
+export function recordId(pasted) {
+  let url
+  try {
+    url = new URL(pasted.trim())
+  } catch {
+    return null
+  }
+  if (url.origin !== PORTAL_ORIGIN) return null
+  const match = url.pathname.match(/^\/records\/(\d+)\/?$/)
+  return match ? Number(match[1]) : null
+}
+
+/**
  * Every `<PermitRecord>` on an item page, as the permit numbers it names.
  *
  * `pages` is `{ path, source }` for each `+page.svelte` under
@@ -37,7 +67,16 @@ export const PORTAL_ORIGIN = "https://haverhillma.portal.opengov.com"
  * uses for a timeline step, and the same one the meeting layout reads off a
  * URL.
  *
- * A page with no `<PermitRecord>` yields nothing, which is almost all of
+ * **A number the page prints but never wraps is found too**, as
+ * `wrapped: false`. Relying on the component alone failed silently in exactly
+ * the way the comment above warns of: Pentucket North's `PDD-26-1` was carried
+ * from the 27 October page, written before `PermitRecord` existed, onto the
+ * 1 December one as plain text, so the run never knew the permit was on an
+ * upcoming sitting and nobody was asked whether it had been continued -- and
+ * it had. An unwrapped number is still asked about, and the run says to wrap
+ * it, since the page is not linking a reader to the record either.
+ *
+ * A page with no permit number yields nothing, which is almost all of
  * them. A meeting page rather than an item page yields nothing too: the
  * component is written into the item's own page, and a path with no item
  * segment is skipped rather than guessed at.
@@ -49,10 +88,14 @@ export function permitItems(pages) {
       path.match(/calendar\/meetings\/([^/]+)\/([^/]+)\/\+page\.svelte$/) ?? []
     if (!meeting || !item) continue
 
-    const numbers = [...source.matchAll(/<PermitRecord\s[^>]*number="([^"]+)"/g)].map(
-      ([, number]) => number,
+    const wrapped = new Set(
+      [...source.matchAll(/<PermitRecord\s[^>]*number="([^"]+)"/g)].map(([, number]) => number),
     )
-    for (const number of [...new Set(numbers)]) found.push({ meeting, item, number })
+    const printed = new Set([...source.matchAll(PERMIT_NUMBER)].map(([number]) => number))
+    for (const number of wrapped) found.push({ meeting, item, number, wrapped: true })
+    for (const number of printed) {
+      if (!wrapped.has(number)) found.push({ meeting, item, number, wrapped: false })
+    }
   }
   return found.sort(
     (a, b) =>

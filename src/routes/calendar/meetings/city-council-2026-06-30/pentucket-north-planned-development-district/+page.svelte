@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PermitRecord from "$lib/PermitRecord.svelte"
   import { Router } from "$lib/router"
 
   const MEETING = "city-council-2026-06-30"
@@ -6,7 +7,7 @@
 </script>
 
 <p>
-  <strong>PDD-26-1;</strong> Attorney Russell Channen for client
+  <strong><PermitRecord number="PDD-26-1" />;</strong> Attorney Russell Channen for client
   <em>Pentucket North Development, LLC</em> requests to amend Chapter 255 Zoning Ordinance and Zoning
   Map by creating a Special Permit Planned Development District in accordance with Section 8.5 of the
   Zoning Ordinance. Applicant, Pentucket North Development, LLC is requesting a special permit of a planned

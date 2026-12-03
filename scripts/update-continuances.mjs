@@ -37,7 +37,10 @@ import { existsSync } from "node:fs"
 import path from "node:path"
 import readline from "node:readline/promises"
 import {
+  PORTAL_ORIGIN,
   permitItems,
+  recordId,
+  recordUrl,
   sittingDate,
   soonest,
   toCheck,
@@ -110,6 +113,7 @@ const readableDate = (date) =>
 const permits = JSON.parse(await readFile(PERMITS, "utf8"))
 const items = soonest(upcoming(permitItems(await itemPages()), asOf()))
 const { checkable, unknown } = toCheck(items, permits)
+const unwrapped = items.filter((item) => !item.wrapped)
 
 console.log(`${"=".repeat(60)}\n  permits on sittings still to come\n${"=".repeat(60)}`)
 
@@ -134,7 +138,23 @@ if (unknown.length) {
   for (const item of unknown) {
     console.log(`    ${item.number} — on ${sittingDate(item.meeting)}, in ${item.item}`)
   }
-  console.log("  Open the portal, find the record, and add its number and id to that file.")
+  console.log(
+    process.stdin.isTTY && !flag("list")
+      ? "  You will be asked for each one's portal URL below."
+      : "  Open the portal, find the record, and add its number and id to that file.",
+  )
+}
+
+/**
+ * A number the page prints as plain text is asked about all the same, but
+ * the page is not linking a reader to the record, and until it is wrapped
+ * this run is finding it by its shape rather than by the transcriber's word.
+ */
+if (unwrapped.length) {
+  console.log(`\n  ${unwrapped.length} permit number(s) printed but not wrapped in <PermitRecord>:`)
+  for (const item of unwrapped) {
+    console.log(`    ${item.number} — src/routes/calendar/meetings/${item.meeting}/${item.item}/`)
+  }
 }
 
 if (flag("list")) process.exit(0)
@@ -180,7 +200,34 @@ async function ask(question) {
   }
 }
 
-for (const item of checkable) {
+/**
+ * A permit with no id is asked for one first, since without it there is no
+ * record to look at for a continuance. The answer is written to
+ * `permits.json` straight away, so it outlives the person stopping halfway,
+ * and the permit joins the ones to be checked.
+ */
+let stopped = false
+for (const item of unknown) {
+  console.log(`\n  ${item.number} — on ${readableDate(sittingDate(item.meeting))}, no portal id`)
+  console.log(`  Search for it at ${PORTAL_ORIGIN}`)
+  const pasted = await ask("  Record URL [https://…/records/<id>, or enter to skip]: ")
+  if (pasted === ASKED_TO_STOP) {
+    stopped = true
+    break
+  }
+  if (!pasted) continue
+  const id = recordId(pasted)
+  if (id === null) {
+    console.log(`  Not a record on ${PORTAL_ORIGIN}; skipped. Run again to record it.`)
+    continue
+  }
+  permits[item.number] = id
+  await writeFile(PERMITS, `${JSON.stringify(permits, null, 2)}\n`)
+  console.log(`  Recorded ${item.number}: ${id} in src/lib/data/permits.json`)
+  checkable.push({ ...item, url: recordUrl(item.number, permits) })
+}
+
+for (const item of stopped ? [] : checkable) {
   console.log(`\n  ${item.number} — heard ${readableDate(sittingDate(item.meeting))}`)
   console.log(`  ${item.url}`)
 

@@ -5,6 +5,7 @@ import { dirname, join } from "node:path"
 import {
   PORTAL_ORIGIN,
   permitItems,
+  recordId,
   recordUrl,
   sittingDate,
   soonest,
@@ -34,8 +35,50 @@ describe("permitItems", () => {
         meeting: "city-council-2026-10-20",
         item: "marshland-st-special-permit",
         number: "CCSP-26-7",
+        wrapped: true,
       },
     ])
+  })
+
+  /**
+   * The case that let Pentucket North's continuance go unasked about: the
+   * 1 December page carried `PDD-26-1` forward as plain text from a page
+   * written before the component existed.
+   */
+  it("finds a number the page prints without wrapping it", () => {
+    const items = permitItems([
+      page(
+        "city-council-2026-12-01",
+        "pentucket-north-planned-development-district",
+        "<p><strong>Doc. 21-G- PDD-26-1;</strong> Attorney Russell Channen</p>",
+      ),
+    ])
+
+    expect(items).toEqual([
+      {
+        meeting: "city-council-2026-12-01",
+        item: "pentucket-north-planned-development-district",
+        number: "PDD-26-1",
+        wrapped: false,
+      },
+    ])
+  })
+
+  /** A wrapped number also printed bare in a link's label is still wrapped. */
+  it("counts a number wrapped once on the page as wrapped", () => {
+    const items = permitItems([
+      page("city-council-2026-10-20", "a", `${PERMIT}<a href="x">application, CCSP-26-7</a>`),
+    ])
+
+    expect(items).toEqual([
+      { meeting: "city-council-2026-10-20", item: "a", number: "CCSP-26-7", wrapped: true },
+    ])
+  })
+
+  it("does not take a meeting id or a date for a permit number", () => {
+    expect(
+      permitItems([page("city-council-2026-10-20", "a", "<p>Doc 21-J, 2026-10-20</p>")]),
+    ).toEqual([])
   })
 
   /** Almost every item page is this one, so it must cost nothing and yield nothing. */
@@ -195,6 +238,26 @@ describe("soonest", () => {
     ])
 
     expect(soonest(items).map((i) => i.number)).toEqual(["B-1", "A-1"])
+  })
+})
+
+describe("recordId", () => {
+  it("reads the id off a record's URL", () => {
+    expect(recordId("https://haverhillma.portal.opengov.com/records/231770")).toBe(231770)
+  })
+
+  it("ignores a query, a fragment, a trailing slash and whitespace", () => {
+    expect(recordId(" https://haverhillma.portal.opengov.com/records/231770/?tab=files#x ")).toBe(
+      231770,
+    )
+  })
+
+  /** A wrong id links a reader to somebody else's permit, so anything else is refused. */
+  it("refuses anything that is not one of the portal's record pages", () => {
+    expect(recordId("231770")).toBeNull()
+    expect(recordId("https://haverhillma.portal.opengov.com/search?q=PDD-26-1")).toBeNull()
+    expect(recordId("https://othertownma.portal.opengov.com/records/231770")).toBeNull()
+    expect(recordId("https://haverhillma.portal.opengov.com/records/231770/steps")).toBeNull()
   })
 })
 

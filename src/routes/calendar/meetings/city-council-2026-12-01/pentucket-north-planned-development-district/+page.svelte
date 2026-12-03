@@ -1,6 +1,7 @@
 <script lang="ts">
   import AddressMap from "$lib/AddressMap.svelte"
   import Timeline from "$lib/Timeline.svelte"
+  import PermitRecord from "$lib/PermitRecord.svelte"
   import { Router } from "$lib/router"
   import { CONCERNS, HEARING, type Passage } from "./record"
 
@@ -21,7 +22,8 @@
 <div class="grid gap-x-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,2fr)]">
   <div>
     <p>
-      <strong>Doc. 21-G- PDD-26-1;</strong> Attorney Russell Channen for client
+      <strong>Doc. 21-G- <PermitRecord number="PDD-26-1" />;</strong> Attorney Russell Channen for
+      client
       <em>Pentucket North Development, LLC</em> requests to amend Chapter 255 Zoning Ordinance and Zoning
       Map by creating a Special Permit Planned Development District in accordance with Section 8.5 of
       the Zoning Ordinance. Applicant, Pentucket North Development, LLC is requesting a special permit
