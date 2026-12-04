@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:29:35.316Z",
+  "generatedAt": "2026-12-04T20:06:55.293Z",
   "rules": [
     {
       "board": "City Council",
@@ -488,6 +488,13 @@
       "title": "Haverhill Board of Health Meeting",
       "url": "https://events.haverhillma.gov/default/Detail/2026-12-08-1900-Haverhill-Board-of-Health-Meeting",
       "time": "7:00 PM"
+    },
+    {
+      "board": "Retirement Board",
+      "date": "2026-12-08",
+      "title": "Haverhill Retirement Board Meeting",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-08-0900-Haverhill-Retirement-Board-Meeting",
+      "time": "9:00 AM"
     },
     {
       "board": "Conservation Commission",

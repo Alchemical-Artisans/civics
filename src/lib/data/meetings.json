@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-02T22:29:09.152Z",
+  "generatedAt": "2026-12-04T20:06:47.572Z",
   "source": "https://www.haverhillma.gov/government/agendas-and-minutes/",
-  "count": 3073,
+  "count": 3079,
   "meetings": [
     {
       "title": "Consentino Middle School Site Council Meeting",
@@ -94,6 +94,24 @@
       "docId": "2026-12-10-1600-haverhill-high-school-site-council-meeting-57a982fe"
     },
     {
+      "title": "City Council Meeting 12.8.2026",
+      "pageUrl": "/document-manager/media-pages/agenda-and-minutes/city-council-meeting-1282026/",
+      "fileUrl": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/giaf3c4e/agenda-12826-color-2.pdf",
+      "category": "City Council Agendas",
+      "description": "12-08-2026",
+      "board": "City Council",
+      "kind": "agenda",
+      "date": "2026-12-08",
+      "dateSource": "meeting-date",
+      "rawMeetingDate": "12/08/2026 07:00 PM",
+      "dateAdjusted": false,
+      "dateConflict": false,
+      "filenameDate": null,
+      "needsReview": false,
+      "source": "https://www.haverhillma.gov/government/agendas-and-minutes/",
+      "docId": "city-council-meeting-1282026-194b02f9"
+    },
+    {
       "title": "Haverhill Board of Health Meeting",
       "description": "boardbof healthv26.pdf",
       "pageUrl": "https://events.haverhillma.gov/default/Detail/2026-12-08-1900-Haverhill-Board-of-Health-Meeting",
@@ -128,6 +146,24 @@
       "needsReview": false,
       "source": "https://events.haverhillma.gov/",
       "docId": "2026-12-08-0930-haverhill-public-schools-district-parent-council-m-d09e3d3d"
+    },
+    {
+      "title": "Haverhill Retirement Board Meeting",
+      "description": "havll retirement 26-001.pdf",
+      "pageUrl": "https://events.haverhillma.gov/default/Detail/2026-12-08-0900-Haverhill-Retirement-Board-Meeting",
+      "fileUrl": "https://events.haverhillma.gov/default/Detail/2026-12-08-0900-Haverhill-Retirement-Board-Meeting/25950953-81ea-4c62-95a5-b51500f6aa4a",
+      "date": "2026-12-08",
+      "board": "Retirement Board",
+      "kind": "agenda",
+      "category": "Retirement Board Agendas",
+      "dateSource": "notice",
+      "rawMeetingDate": null,
+      "dateAdjusted": false,
+      "dateConflict": false,
+      "filenameDate": null,
+      "needsReview": false,
+      "source": "https://events.haverhillma.gov/",
+      "docId": "2026-12-08-0900-haverhill-retirement-board-meeting-d3f7aa2c"
     },
     {
       "title": "Haverhill SEPAC - Public Meeting Notice",
@@ -274,6 +310,25 @@
       "docId": "december-3-2026-license-commission-meeting-e4c03a19"
     },
     {
+      "title": "Haverhill License Commission Meeting - December 3, 2026",
+      "description": "",
+      "pageUrl": "http://haverhillcommunitytv.org/video/haverhill-license-commission-meeting-december-3-2026",
+      "fileUrl": null,
+      "date": "2026-12-03",
+      "board": "License Commission",
+      "kind": "recording",
+      "category": "License Commission Recordings",
+      "dateSource": "recording",
+      "rawMeetingDate": null,
+      "dateAdjusted": false,
+      "dateConflict": false,
+      "filenameDate": null,
+      "needsReview": false,
+      "orphan": false,
+      "source": "http://haverhillcommunitytv.org/",
+      "docId": null
+    },
+    {
       "title": "CITY COUNCIL MEETING - DECEMBER 1, 2026 (PART 1)",
       "pageUrl": "/document-manager/media-pages/agenda-and-minutes/city-council-meeting-december-1-2026-part-1/",
       "fileUrl": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/c1bl5auq/agenda.pdf",
@@ -364,6 +419,24 @@
       "needsReview": false,
       "source": "https://events.haverhillma.gov/",
       "docId": "2026-11-30-1200-haverhill-planning-board-mtg-5e2d3848"
+    },
+    {
+      "title": "License Commission - November 30, 2026",
+      "pageUrl": "/document-manager/media-pages/agenda-and-minutes/license-commission-november-30-2026/",
+      "fileUrl": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/csthz2qg/november-30-2026.pdf",
+      "category": "License Commission Minutes",
+      "description": "",
+      "board": "License Commission",
+      "kind": "minutes",
+      "date": "2026-11-30",
+      "dateSource": "meeting-date",
+      "rawMeetingDate": "11/30/2026 02:00 PM",
+      "dateAdjusted": false,
+      "dateConflict": false,
+      "filenameDate": "2026-11-30",
+      "needsReview": false,
+      "source": "https://www.haverhillma.gov/government/agendas-and-minutes/",
+      "docId": "license-commission-november-30-2026-6f7987c0"
     },
     {
       "title": "November 30, 2026 License Commission Agenda",
@@ -1071,6 +1144,24 @@
       "orphan": false,
       "source": "http://haverhillcommunitytv.org/",
       "docId": null
+    },
+    {
+      "title": "License Commission - November 5, 2026",
+      "pageUrl": "/document-manager/media-pages/agenda-and-minutes/license-commission-november-5-2026/",
+      "fileUrl": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/ilxisnsn/november-5-2026.pdf",
+      "category": "License Commission Minutes",
+      "description": "",
+      "board": "License Commission",
+      "kind": "minutes",
+      "date": "2026-11-05",
+      "dateSource": "meeting-date",
+      "rawMeetingDate": "11/05/2026 06:00 PM",
+      "dateAdjusted": false,
+      "dateConflict": false,
+      "filenameDate": "2026-11-05",
+      "needsReview": false,
+      "source": "https://www.haverhillma.gov/government/agendas-and-minutes/",
+      "docId": "license-commission-november-5-2026-dffb8efc"
     },
     {
       "title": "November 5, 2026 License Commission Agenda",
@@ -1783,6 +1874,24 @@
       "needsReview": false,
       "source": "https://www.haverhillma.gov/government/boards-committees-and-commissions/planning-board/",
       "docId": "planning-board-8829a2c2"
+    },
+    {
+      "title": "Planning Board Meeting Minutes 10.14.26",
+      "pageUrl": "/government/boards-committees-and-commissions/planning-board/",
+      "fileUrl": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/vyfpsqs2/doc120426.pdf",
+      "category": "Planning Board",
+      "description": "",
+      "board": "Planning Board",
+      "kind": "minutes",
+      "date": "2026-10-14",
+      "dateSource": "title",
+      "rawMeetingDate": null,
+      "dateAdjusted": false,
+      "dateConflict": true,
+      "filenameDate": "2026-12-04",
+      "needsReview": true,
+      "source": "https://www.haverhillma.gov/government/boards-committees-and-commissions/planning-board/",
+      "docId": "planning-board-edf22cc1"
     },
     {
       "title": "HAVERHILL RETIREMENT SYSTEM",
