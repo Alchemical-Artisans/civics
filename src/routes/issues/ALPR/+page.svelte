@@ -56,31 +56,34 @@
   const SOMERVILLE = Router.reference("PublicSafetyLPR/Somerville-Ordinance-2019-20.pdf")
   const SOMERVILLE_2022 = Router.reference("PublicSafetyLPR/Somerville-Ordinance-2022-20.pdf")
 
-  // The two bills side by side, in plain language. Each summary is read
-  // off the section it cites; "No section on this" means none was found on
-  // reading the whole bill. Page numbers are the PDF's own: the packet's
-  // for the city draft, the ACLU file's for the model bill.
+  // The city's December 2026 draft, "An Ordinance Regulating Surveillance
+  // Technology Systems": stamped received by the City Clerk on December 4,
+  // 2026 and marked 5.1.1, an item for the City Council meeting of December
+  // 8 (page 1). It replaces the September draft in the packet. The PDF is a
+  // scan with no text layer, so every summary of it was read off the page
+  // images. The red text on pages 4 to 6 is optional Somerville wording the
+  // drafter offers, not part of the draft. The "Commented [KF#]" boxes are
+  // margin comments by someone unidentified, also not part of the draft.
+  // Nothing on this page rests on them. If one is ever cited, name it as
+  // "comment KF#" with its page. The copy here is the site's own excerpt of it
+  // (excerpts/city-council-2026-12-08/surveillance-technology-ordinance/
+  // ordinance.pdf), byte for byte.
+  const DRAFT = Router.reference(
+    "PublicSafetyLPR/Surveillance-Technology-Ordinance-Draft-2026-12-04.pdf",
+  )
+
+  // The three side by side, in plain language. Each summary is read off the
+  // section it cites; "No section on this" means none was found on reading
+  // the whole text. Page numbers are the PDF's own: the December draft's for
+  // the city, the ACLU file's for the model bill. Topics the December draft
+  // now settles as recommended are not here: they are listed under "Now in
+  // the December Draft" below the comparison.
   const COMPARISON = [
     {
-      topic: "What counts as a license plate reader",
-      city: "Any system of cameras, software, databases, or related technology that reads a plate or other information about a vehicle, whether fixed, mobile, vehicle-mounted, or portable, including its software, databases, analytical tools, and alerts.",
-      citySection: "§ XXX-2(A), packet page 9",
-      cityPage: 9,
-      aclu: "Any system or software that turns images of plates into computer-readable data. Cameras that only switch on for a specific violation, like speeding or running a red light, are not included.",
-      acluSection: "Section 1(A), page 1",
-      acluPage: 1,
-      somerville:
-        "Any device, hardware, or software that can collect or analyze audio, visual, location, biometric, or similar information linked to an identifiable person, including license plate readers, facial recognition, gunshot detection, cell site simulators, and predictive policing software. Some cameras are exempt, such as police vehicle cameras, traffic cameras, and security cameras on city buildings. Body-worn cameras were exempt until a 2022 amendment.",
-      somervilleSection: "\u00a7 10-62 and \u00a7 10-63(b), pages 1 to 3",
-      somervillePage: 2,
-      pick: "Somerville, ACLU, and city draft combined",
-      why: 'Start with Somerville\'s reach: it covers every kind of surveillance technology, not only plate readers. For plate readers, use the ACLU wording, "Any system or software that turns images of plates into computer-readable data", because it says plainly that software counts even when it is used on its own. The city draft lists software as part of a system, but the ACLU wording leaves no doubt. Then add the city\'s "whether fixed, mobile, or portable, along with its software and databases", so databases of the images are covered too. Keeping the city\'s "other vehicle information" would also cover systems that identify cars by make, color, or features.',
-    },
-    {
       topic: "What it can be used for",
-      city: "Purposes listed in a police use policy the City Council approves, including investigating crimes, stolen vehicles, missing persons, hit-and-runs, and other law-enforcement or public-safety purposes named in that policy.",
-      citySection: "§ XXX-7(B), packet pages 13 to 14",
-      cityPage: 13,
+      city: "Only purposes named in a surveillance use policy the City Council approves. The ordinance itself does not list the purposes. A material change to a use policy needs Council approval after a public hearing.",
+      citySection: "§ XXX-6(B) and (D), § XXX-7(A), pages 10 to 11",
+      cityPage: 10,
       aclu: "Only checking plates against specific lists (stolen, unregistered or uninsured, uninspected, an outstanding felony warrant, a missing person, or a felony), plus parking enforcement, access to secured areas, and toll collection.",
       acluSection: "Section 2(B), pages 1 to 2",
       acluPage: 1,
@@ -89,13 +92,13 @@
       somervilleSection: "\u00a7 10-64(b), pages 4 to 5",
       somervillePage: 4,
       pick: "ACLU model bill",
-      why: "It is a closed list. The city draft allows any purpose named in a police use policy, which can be widened later without changing the ordinance. Somerville also leaves the purposes to a use policy.",
+      why: "It is a closed list. The city draft allows any purpose named in a use policy, which can be widened later without changing the ordinance, with a Council vote and a public hearing. Somerville also leaves the purposes to a use policy.",
     },
     {
       topic: "What is not allowed",
-      city: "Personal, political, retaliatory, discriminatory, or commercial use; harassment; tracking someone for lawful protected activity; building a pattern of someone's movements unless reasonably necessary for an authorized purpose; generalized surveillance without an authorized purpose; and selling the data or using it for advertising.",
-      citySection: "§ XXX-7(C), packet page 14",
-      cityPage: 14,
+      city: "Tracking someone because of lawful protected activity; personal, political, retaliatory, discriminatory, or commercial use; harassment; targeting people for their race, religion, disability, sex, sexual orientation, gender identity, immigration status, political beliefs, or other protected characteristics; monitoring protests, religious activities, or labor activities without an independently lawful, authorized purpose; generalized surveillance; building a pattern of someone's movements unless reasonably necessary for an authorized purpose; selling the data or using it for advertising; and getting around legal limits.",
+      citySection: "§ XXX-7(B), page 11",
+      cityPage: 11,
       aclu: "Any use not on the allowed list. For registration, insurance, and inspection checks, enforcement aimed at a group based on race, ethnicity, or income beyond its share of the population is also banned.",
       acluSection: "Section 2(A) and (C), pages 1 to 2",
       acluPage: 1,
@@ -108,9 +111,9 @@
     },
     {
       topic: "Who approves the system",
-      city: "The City Council must approve buying, borrowing, accepting as a donation or trial, or expanding a system, any new data-sharing agreement, and the police use policy. A public impact report is posted 14 days before the vote, and the use policy is posted on the city's website.",
-      citySection: "§ XXX-4 to XXX-6, packet pages 10 to 13",
-      cityPage: 10,
+      city: "The City Council must approve, after a public hearing, buying, leasing, borrowing, or accepting as a donation or trial any surveillance technology, and any expansion, new use, new location, new sharing agreement, or new sharing network. The impact report and use policy are posted at least 30 days before the hearing, and the notice names the technology, its purposes, and its general locations. Nothing can be bought or signed before approval, and there is no rule approving a request by default.",
+      citySection: "§ XXX-4, pages 7 to 8",
+      cityPage: 7,
       aclu: "No section on this. The bill sets the rules directly instead.",
       acluSection: "",
       acluPage: 0,
@@ -119,13 +122,14 @@
       somervilleSection: "\u00a7 10-65, pages 5 to 6",
       somervillePage: 5,
       pick: "Somerville and city draft combined, with more public oversight",
-      why: "The City Council did vote on Flock in April 2025, but only to allow a contract longer than three years. That vote set no rules on how the cameras could be used and required no public report (Flock contract, page 72). The public discussion came in August 2026, more than four years after the first Flock order (Flock contract, pages 20 to 22). The draft's Council vote and 14-day public notice are a start. A public hearing before any approval, a public list of camera locations, and a yearly report posted where residents can read it would give residents a say before a system is in use, not after. Somerville goes further: Council approval is needed before acquiring or sharing any surveillance technology, even if it is free, the impact report is public when submitted, and the Council reviews every system each year in a public meeting. But under Somerville's rule a request is approved by default if the Council does not act within 60 days. It should be refused by default instead.",
+      why: "The City Council did vote on Flock in April 2025, but only to allow a contract longer than three years. That vote set no rules on how the cameras could be used and required no public report (Flock contract, page 72). The public discussion came in August 2026, more than four years after the first Flock order (Flock contract, pages 20 to 22). The December city draft now requires a public hearing before any approval, posts the impact report and use policy 30 days ahead, and drops approval by default, which gives residents a say before a system is in use, not after. Two gaps remain. Once a system is approved, nothing requires a current public list of where its cameras are, and nothing requires the Council to review every system each year in a public meeting, as Somerville's ordinance does.",
     },
     {
+      id: "software-updates",
       topic: "Software updates and minor changes",
-      city: "Changes the Police Chief decides are minor, including software or firmware updates, need no City Council approval. They are logged and summarized in the yearly report.",
-      citySection: "§ XXX-4(C), packet page 11",
-      cityPage: 11,
+      city: "Routine maintenance, repair, or replacement that does not materially change what a system can do needs no Council approval. The department documents it, and it is included in the yearly report. A software or configuration update that enables new surveillance functionality is not routine, and adding facial recognition, AI, tracking, or other capabilities needs Council approval. A vendor cannot turn on a materially new capability without the city's written permission. The draft does not define what makes a change material, and the department decides which changes are routine.",
+      citySection: "§ XXX-3(F), § XXX-4(B) and (H), § XXX-8(D), pages 6 to 8 and 13",
+      cityPage: 8,
       aclu: "No section on this. Any system that does not fully follow the bill cannot be used at all.",
       acluSection: "Section 2(D), page 2",
       acluPage: 2,
@@ -134,13 +138,13 @@
       somervilleSection: "\u00a7 10-63(c)(4), page 4",
       somervillePage: 4,
       pick: "Somerville, made stronger",
-      why: "Somerville comes closest: a patch can be applied, but no new surveillance capability can be used until the City Council approves it. Its exception, letting the Mayor allow use first, should be removed. Software decides what a plate reader can search for, so a software update that adds a new kind of search is not minor, even if the Police Chief decides it is. Every software or firmware update should be listed in a written public record, and any update that adds a feature or a new kind of search should need City Council approval.",
+      why: "Somerville comes closest: a patch can be applied, but no new surveillance capability can be used until the City Council approves it. Its exception, letting the Mayor allow use first, should be removed. Software decides what a plate reader can search for, so a software update that adds a new kind of search is not minor, even if the department decides it is. Every software or firmware update should be listed in a written public record, and any update that adds a feature or a new kind of search should need City Council approval. The December city draft goes part of the way: an update that enables new functionality, such as facial recognition, needs Council approval (\u00a7 XXX-4(B)(3) and (H)). But it does not define what makes a change material, the department decides which updates are routine, routine updates appear only in the yearly report, and nothing requires a vendor to tell the city about every update it sends. A short software update could turn a plate reader into a facial recognition system, and the Police Department and the Mayor, who decide whether an update is routine, are not necessarily technical experts who would recognize that. Every update should be checked by someone with the technical knowledge to see what it changes. The optional Somerville wording in the draft, which lets the Mayor allow a new capability before the Council approves it, should not be added.",
     },
     {
       topic: "How long data is kept",
-      city: 'No fixed limit. Data is kept "no longer than reasonably necessary", with the actual period set in the police use policy.',
-      citySection: "§ XXX-10, packet page 16",
-      cityPage: 16,
+      city: "Deleted automatically within 7 days of collection. The City Council can approve a longer period, up to 14 days, with a written justification. Specific data can be kept longer when it is needed for an investigation, prosecution, court case, public records request, or other legal requirement.",
+      citySection: "§ XXX-9(A) and (B), page 13",
+      cityPage: 13,
       aclu: "Deleted after 48 hours, unless it is needed as evidence of a listed offense, for tolls, at another agency's sworn request for an active case, or under a warrant.",
       acluSection: "Section 3(A), pages 2 to 3",
       acluPage: 2,
@@ -149,13 +153,13 @@
       somervilleSection: "\u00a7 10-64(b)(6), page 5",
       somervillePage: 5,
       pick: "ACLU model bill",
-      why: "48 hours is a fixed, short limit. The city draft and Somerville set no number, and the current police policy keeps data for 30 days (Policy 41.3.9, page 8).",
+      why: "48 hours is a fixed, short limit. The city draft keeps data for 7 days, or up to 14 with Council approval, Somerville sets no number, and the current police policy keeps data for 30 days (Policy 41.3.9, page 8).",
     },
     {
       topic: "Sharing with other agencies",
-      city: "No automatic, unrestricted, or bulk access. Data can be shared when the law, a warrant, court order, or subpoena, or the police use policy allows it. Joining a regional or national sharing network needs City Council approval.",
-      citySection: "§ XXX-11, packet pages 16 to 17",
-      cityPage: 16,
+      city: "Only under a written sharing agreement. Sharing is opt-in: each agency must be expressly approved, and no vendor or department can add agencies or networks automatically. Agencies that could be approved include out-of-state and federal agencies and private entities. The same rules apply when the city searches outside databases, such as a vendor's regional or national network. Requests and disclosures are logged and audited.",
+      citySection: "§ XXX-10, pages 14 to 15",
+      cityPage: 14,
       aclu: "Only specific data (one camera or area, up to 48 hours) to a Massachusetts agency or one within 25 miles that agrees not to pass it on, or to anyone with a probable cause warrant.",
       acluSection: "Section 5 and Section 1(E), pages 1 and 4",
       acluPage: 4,
@@ -164,13 +168,13 @@
       somervilleSection: "\u00a7 10-64(b)(8) and \u00a7 10-66(b)(2), pages 5 and 7",
       somervillePage: 5,
       pick: "ACLU model bill and Somerville",
-      why: "The ACLU bill allows only specific data, to nearby or in-state agencies that agree not to pass it on, or with a warrant. The city draft allows sharing under a police use policy. Add Somerville's rule that the yearly public report names every agency data was shared with and why, so residents can see where it went.",
+      why: "The ACLU bill allows only specific data, to nearby or in-state agencies that agree not to pass it on, or with a warrant. The city draft allows sharing with any agency the city approves under a written agreement, with no limit on how much data or how far away, and its yearly report gives only the number and general categories of outside disclosures (§ XXX-11(D)). Add Somerville's rule that the yearly public report names every agency data was shared with and why, so residents can see where it went.",
     },
     {
       topic: "Vendors and third parties",
-      city: "Vendor contracts must keep the city in control of its data and ban unauthorized sale, disclosure, or secondary use of it, and any use for advertising or unrelated commercial purposes. They must also require security, audit logs, notice of breaches, and return or destruction of the data when the contract ends. A vendor cannot make a material change to how data is collected, kept, used, or shared without City Council approval.",
-      citySection: "§ XXX-12, packet pages 17 to 18",
-      cityPage: 17,
+      city: "Vendor contracts must keep the city in control of its data and ban unauthorized sale, disclosure, advertising, or secondary use of it. They must also require security and encryption, individual logins with multifactor sign-in where available, audit logs the city can see, notice of breaches, city audit rights, and return or deletion of the data when the contract ends. A vendor cannot turn on new AI, biometric, tracking, search, video, or data-sharing features, or install, move, or change equipment, without the city's written permission and any Council approval the ordinance requires.",
+      citySection: "§ XXX-8(D) and (E), pages 12 to 13",
+      cityPage: 12,
       aclu: "A vendor running the system for the city may not share the city's data with anyone without the city's express permission, and only in ways the bill allows.",
       acluSection: "Section 5(A)(2)(a), page 4",
       acluPage: 4,
@@ -179,13 +183,13 @@
       somervilleSection: "\u00a7 10-65 and \u00a7 10-66(b)(9), pages 5 and 7",
       somervillePage: 5,
       pick: "City draft, ACLU, and Somerville combined",
-      why: "Both bar vendors from sharing the city's data on their own: the city draft by banning unauthorized disclosure and secondary use, and the ACLU bill by requiring the city's express permission for any sharing. Neither names AI training. \"Secondary use\" could cover it, but the ordinance should say plainly that city data cannot be used to train AI or to build other products, because the Flock contract allowed both (Flock contract, pages 31 and 47). Add Somerville's rules that any agreement to acquire or share surveillance technology needs Council approval first, and that every new agreement is disclosed in the yearly public report.",
+      why: "Both bar vendors from sharing the city's data on their own: the city draft by banning unauthorized disclosure and secondary use, and the ACLU bill by requiring the city's express permission for any sharing. Neither names AI training. \"Secondary use\" could cover it, but the ordinance should say plainly that city data cannot be used to train AI or to build other products, because the Flock contract allowed both (Flock contract, pages 31 and 47). The city draft already requires Council approval before any new agreement (§ XXX-4(B)(4)). Add Somerville's rule that every new agreement is disclosed in the yearly public report.",
     },
     {
       topic: "Private plate reader cameras, like businesses or homes",
-      city: "Not covered, unless the system or its data is given to the city, run for the city, or used under an agreement with the city.",
-      citySection: "§ XXX-3(D), packet page 10",
-      cityPage: 10,
+      city: "Not covered, unless the system or its data is given to the city, run for the city, paid for by the city, or used under an agreement with the city.",
+      citySection: "§ XXX-3(G), page 7",
+      cityPage: 7,
       aclu: "Police need a warrant to demand access to a private plate reader camera or its data. They can only accept it if it is offered freely, for no payment, about a crime on that property or against its customers or employees. Private plate readers in places open to the public need a sign within 10 feet of each camera.",
       acluSection: "Section 4, pages 3 to 4",
       acluPage: 3,
@@ -198,24 +202,10 @@
       note: "Sharing footage with police: at its September 3, 2026 meeting, before voting on a license, the License Commission asked the applicant about installing cameras and whether they planned to work with the police (Haverhill Community TV recording, from 13:25). Neither bill limits police asking for ordinary security camera footage. The ACLU model's limits apply only to private plate readers, and the city draft would apply only to data once the city has it.",
     },
     {
-      topic: "Immigration enforcement",
-      city: "Use for federal civil immigration enforcement is banned, except as Massachusetts law (M.G.L. c. 147, § 64) allows.",
-      citySection: "§ XXX-7(C)(6) and (E), XXX-8(E), XXX-9(E), packet pages 14 to 16",
-      cityPage: 14,
-      aclu: "No separate section. The limits on use and sharing apply to every agency.",
-      acluSection: "",
-      acluPage: 0,
-      somerville: "No separate section.",
-      somervilleSection: "",
-      somervillePage: 0,
-      pick: "City draft",
-      why: "It is the only one of the three with explicit protections tied to Massachusetts law (M.G.L. c. 147, § 64).",
-    },
-    {
       topic: "Data security",
-      city: '"Reasonable" safeguards, individual logins, and required training.',
-      citySection: "§ XXX-13, packet page 18",
-      cityPage: 18,
+      city: '"Reasonable" safeguards, including encryption "as appropriate", individual accounts with no shared logins, multifactor sign-in where technically available, and required training.',
+      citySection: "§ XXX-8(A), (C), and (F), pages 11 to 13",
+      cityPage: 11,
       aclu: "End-to-end encryption while data is stored and sent.",
       acluSection: "Section 3(C), page 3",
       acluPage: 3,
@@ -228,9 +218,9 @@
     },
     {
       topic: "Audits and public reporting",
-      city: "Audited at least once a year, and a yearly report to the Mayor and City Council by March 1, including the number and general locations of cameras, searches, sharing, and costs.",
-      citySection: "§ XXX-14, packet pages 18 to 19",
-      cityPage: 18,
+      city: "Each department names a Compliance Officer. Supervisors review use at least every three months, and a full audit is done at least once a year. The public can file complaints. A yearly report to the Mayor and City Council covers searches, alerts, outside disclosures, complaints, misuse, errors, and audit findings, and is posted on the city's website. Its due date is left blank. The Council reviews the ordinance itself at least every three years.",
+      citySection: "§ XXX-11, pages 15 to 16",
+      cityPage: 15,
       aclu: "No section on this.",
       acluSection: "",
       acluPage: 0,
@@ -239,13 +229,13 @@
       somervilleSection: "\u00a7 10-66, pages 7 to 8",
       somervillePage: 7,
       pick: "Somerville, with independent audits",
-      why: "Somerville's yearly report is in writing and public when submitted, names every agency data was shared with, includes internal audit results and violations, and is reviewed by the Council in a public meeting by May 31. The city draft's report goes only to the Mayor and City Council. The audits should also be done independently of the Police Department.",
+      why: "Somerville's yearly report is in writing and public when submitted, names every agency data was shared with, includes internal audit results and violations, and is reviewed by the Council in a public meeting by May 31. The city draft now posts its yearly report on the city's website, but the report gives only the number and general categories of outside disclosures, and the Council does not have to review it in a public meeting. The audits should also be done independently of the Police Department.",
     },
     {
       topic: "Emergencies",
-      city: "The Police Chief can use a system without Council approval when there is an imminent threat of death, serious injury, or other substantial harm. Use must stop when the emergency ends, and the Chief must give a written report to the Mayor and Council within 90 days.",
-      citySection: "§ XXX-15, packet pages 19 to 20",
-      cityPage: 19,
+      city: "The Police Chief or Fire Chief can allow use without Council approval when an imminent threat of death or serious physical injury makes the normal approval process impracticable, limited to the time and scope the threat requires. The Mayor and Council must be told in writing within 10 business days, and a written report is due to the Council within 30 days after the emergency ends. The report is made public.",
+      citySection: "§ XXX-2(J), § XXX-3(H) and (I), pages 3 and 7",
+      cityPage: 7,
       aclu: "No section on this.",
       acluSection: "",
       acluPage: 0,
@@ -254,13 +244,13 @@
       somervilleSection: "\u00a7 10-62 and \u00a7 10-63(c)(1), pages 1 and 3",
       somervillePage: 3,
       pick: "Somerville and city draft combined",
-      why: "If emergency use is allowed, it needs a written report to the Mayor and City Council, and that report should be available to everyone as a public record. Somerville caps emergency use at 90 days and requires a written report and an impact report afterward. The city draft requires the use to stop when the emergency ends. Use both, and also limit how often emergency use can happen. In both, the Police Chief decides when an emergency exists. The city draft's ban on using emergencies to monitor protest or religious activity, which Somerville also has, should stay.",
+      why: "If emergency use is allowed, it needs a written report to the Mayor and City Council, and that report should be available to everyone as a public record. Somerville caps emergency use at 90 days and requires a written report and an impact report afterward. The city draft limits use to the time the emergency lasts and makes the report public. Use both, and also limit how often emergency use can happen. In both, the Police or Fire Chief decides when an emergency exists. The September draft banned using emergencies to monitor protest or religious activity, and Somerville has a similar rule. The December draft's emergency section drops it; its general ban on monitoring protests (§ XXX-7(B)(5)) still applies, but the emergency section should say so plainly.",
     },
     {
       topic: "Systems already in use",
-      city: "An inventory within 180 days, and existing systems brought into line within 180 days unless the Council extends it.",
-      citySection: "§ XXX-16, packet page 20",
-      cityPage: 20,
+      city: "No section on this. There is no inventory of systems already in use and no deadline for bringing them into line. The ordinance takes effect when passed, and says no department may operate surveillance technology except under an approved use policy.",
+      citySection: "§ XXX-3(C) and § XXX-14, pages 3 and 17",
+      cityPage: 3,
       aclu: "Existing contracts that do not follow the bill must be amended or ended.",
       acluSection: "Section 2(D), page 2",
       acluPage: 2,
@@ -268,14 +258,14 @@
         "The Mayor had to submit a use policy to the Council for every department already using surveillance technology before the ordinance took effect, nine months after adoption.",
       somervilleSection: "\u00a7 10-64(a) and \u00a7 10-69, pages 4 and 8",
       somervillePage: 4,
-      pick: "City draft, ACLU, and Somerville combined",
-      why: "Keep the city draft's inventory and widen it. Within 180 days, the Police Chief would have to list every plate reader system in use, where it is, the vendor, the agreements, any data sharing, and any regional, statewide, or national databases the department can search (§ XXX-16(B), packet page 20). The inventory should cover every surveillance technology and third-party system the ordinance would affect, not only plate readers, so it would also answer questions this page could not, such as whether Haverhill uses CrimeTracer. It should be in writing and a public record. Then add the ACLU rule: contracts that do not follow the rules must be changed or ended, rather than allowing 180 days that the Council can extend. Somerville also required a Council-approved use policy for every system already in use before its ordinance took effect.",
+      pick: "September city draft, ACLU, and Somerville combined",
+      why: "The December draft drops the inventory the September draft had. Under the September draft, within 180 days, the Police Chief would have had to list every plate reader system in use, where it is, the vendor, the agreements, any data sharing, and any regional, statewide, or national databases the department can search (September draft, § XXX-16(B), packet page 20). Put the inventory back and widen it. The inventory should cover every surveillance technology and third-party system the ordinance would affect, not only plate readers, so it would also answer questions this page could not, such as whether Haverhill uses CrimeTracer. It should be in writing and a public record. Then add the ACLU rule: contracts that do not follow the rules must be changed or ended. Somerville also required a Council-approved use policy for every system already in use before its ordinance took effect.",
     },
     {
       topic: "Evidence collected against the rules",
-      city: "The ordinance creates no rule about evidence in court.",
-      citySection: "§ XXX-17(F), packet page 21",
-      cityPage: 21,
+      city: 'Data collected in violation cannot be used as evidence in any proceeding. The rule is copied from Somerville\'s ordinance and, as written, still names "the City of Somerville" rather than Haverhill (see Drafting Errors).',
+      citySection: "§ XXX-12(B), page 16",
+      cityPage: 16,
       aclu: "Data collected or shared in violation cannot be used as evidence, except to help a defendant.",
       acluSection: "Section 6, pages 4 to 5",
       acluPage: 4,
@@ -284,13 +274,13 @@
       somervilleSection: "\u00a7 10-67(b), page 8",
       somervillePage: 8,
       pick: "ACLU model bill and Somerville",
-      why: "Both keep evidence collected in violation out of court, which gives the rules real consequences. The city draft creates no rule about evidence.",
+      why: "Both keep evidence collected in violation out of court, which gives the rules real consequences. The December city draft takes Somerville's rule, but it only applies in Haverhill once the reference to Somerville is fixed. The ACLU version also lets the evidence be used to help a defendant.",
     },
     {
       topic: "If the rules are broken",
-      city: "Discipline for city staff and contract remedies for vendors. The draft states it gives residents no right to sue.",
-      citySection: "§ XXX-18(D) to (F), packet page 21",
-      cityPage: 21,
+      city: "Enforced by the Mayor's office. Anyone can go to court to stop a violation or have it declared unlawful; the draft provides for no money damages. Violations are handled through the city's usual administrative practices and contracts, and can be referred to the City Solicitor. City employees who report violations are protected as whistleblowers under Massachusetts law (G.L. c. 149, § 185).",
+      citySection: "§ XXX-12, pages 16 to 17",
+      cityPage: 16,
       aclu: "A person harmed can sue for actual damages or $1,000, plus lawyer's fees.",
       acluSection: "Section 7, page 5",
       acluPage: 5,
@@ -299,7 +289,7 @@
       somervilleSection: "\u00a7 10-67(c) and (e), page 8",
       somervillePage: 8,
       pick: "ACLU model bill and Somerville",
-      why: "Under the ACLU bill a person harmed can sue for damages, and under Somerville anyone can go to court to stop a violation, and city employees who report violations are protected. Together, enforcement does not depend only on the city disciplining its own staff or its vendors. That matters for a system residents cannot opt out of: anyone who drives past a camera is recorded. Somerville's whistleblower protection for city employees who report violations should stay in any Haverhill ordinance, so the people most likely to see misuse can report it safely.",
+      why: "Under the ACLU bill a person harmed can sue for damages, and under Somerville anyone can go to court to stop a violation, and city employees who report violations are protected. The December city draft takes Somerville's court action and whistleblower protection, but not the ACLU's damages. Together, enforcement does not depend only on the city disciplining its own staff or its vendors. That matters for a system residents cannot opt out of: anyone who drives past a camera is recorded. Somerville's whistleblower protection for city employees who report violations should stay in any Haverhill ordinance, so the people most likely to see misuse can report it safely.",
     },
   ]
 </script>
@@ -345,6 +335,14 @@
     the section it affects.
   </p>
   <ul class="mt-1 mb-0">
+    <li>
+      <strong>December 4, 2026:</strong> A new proposed ordinance was shared. It was filed with the
+      City Clerk on December 4 as an item for the City Council meeting of December 8, 2026 (<a
+        href="{DRAFT}#page=1">December draft</a
+      >, page 1). It replaces the September draft in the comparison below. See
+      <a href="#comparison">the comparison</a>, <a href="#drafting-errors">drafting errors</a> in
+      the new draft, and the recommendations <a href="#now-in-draft">it now covers</a>.
+    </li>
     <li>
       <strong>November 25, 2026:</strong> I added new information shared by the City of Haverhill: the
       city's termination notices to Flock (October 26 and November 23, 2026), the Mayor's November 24,
@@ -917,9 +915,11 @@
     >Haverhill Community TV recording<span class="sr-only">, opens in a new tab</span></a
   >). The records give no way to confirm that either way, and no limits on sharing were discussed
   with residents before the cameras went up. That is why written limits in the ordinance matter. The
-  city draft would require a City Council vote before joining any regional or national sharing
-  network (<a href="{PACKET}#page=16">§ XXX-11</a>, packet pages 16 to 17), and the ACLU model bill
-  would limit sharing further (see the <a href="#comparison">comparison below</a>).
+  December city draft would require a City Council vote before joining any new regional, statewide,
+  national, federal, commercial, or other data-sharing arrangement (<a href="{DRAFT}#page=7"
+    >§ XXX-4(B)(5)</a
+  >, page 7), and the ACLU model bill would limit sharing further (see the
+  <a href="#comparison">comparison below</a>).
 </p>
 
 <h2>Concerns</h2>
@@ -1093,12 +1093,12 @@
 </p>
 
 <p>
-  The draft ordinance would add a yearly report to the Mayor and City Council (<a
-    href="{PACKET}#page=18">§ XXX-14</a
-  >) and terms vendors must agree to (<a href="{PACKET}#page=17">§ XXX-12</a>). A vendor that breaks
-  those terms would be dealt with through its contract. The draft also states that it gives
-  residents no right to sue if the rules are broken (<a href="{PACKET}#page=21"
-    >§ XXX-18(E) and (F)</a
+  The December draft ordinance would add a yearly report to the Mayor and City Council, posted on
+  the city's website (<a href="{DRAFT}#page=16">§ XXX-11(D) and (E)</a>), and terms vendors must
+  agree to (<a href="{DRAFT}#page=12">§ XXX-8(D)</a>). A vendor that breaks those terms would be
+  dealt with through its contract. Unlike the September draft, it lets anyone go to court to stop a
+  violation, but it gives no money damages to a person who is harmed (<a href="{DRAFT}#page=16"
+    >§ XXX-12(C)</a
   >). That is a concern for a system residents cannot opt out of: anyone who drives past a camera is
   recorded, whether or not they agree to it.
 </p>
@@ -1459,10 +1459,16 @@
 </h2>
 
 <p>
-  Two proposed sets of rules for license plate readers. The city's draft ordinance was written by
-  the city's special counsel with the Police Department, and sent to the Mayor and City Council in
-  September 2026 (<a href="{PACKET}#page=3">memo</a>, <a href="{PACKET}#page=8">draft</a>). The
-  ACLU's model bill is a template any city can adopt (<a
+  Two proposed sets of rules for license plate readers. The city's draft ordinance is the December
+  2026 version, filed with the City Clerk on December 4 for the City Council meeting of December 8 (<a
+    href="{DRAFT}#page=1">December draft</a
+  >). It covers all surveillance technology, not only plate readers. The PDF also has optional
+  wording from Somerville's ordinance in red, which is not part of the ordinance text. It replaces
+  an earlier draft, for plate readers only, that the city's special counsel wrote with the Police
+  Department and sent to the Mayor and City Council in September 2026 (<a href="{PACKET}#page=3"
+    >memo</a
+  >, <a href="{PACKET}#page=8">September draft</a>). The ACLU's model bill is a template any city
+  can adopt (<a
     href="https://www.aclu.org/documents/local-automatic-license-plate-reader-privacy-model-bill"
     target="_blank"
     rel="external noopener noreferrer">ACLU<span class="sr-only">, opens in a new tab</span></a
@@ -1481,16 +1487,60 @@
   oversight. Please read all three full texts, linked above, and form your own opinion.
 </p>
 
+<p>
+  Recommendations the December draft now covers are no longer compared here. They are listed under
+  <a href="#now-in-draft">Now in the December Draft</a>.
+</p>
+
+<h3 id="drafting-errors">Drafting Errors in the December Draft</h3>
+
+<p>
+  These are errors and gaps in the text as filed, which the City Council would need to fix before a
+  vote. Page numbers are the draft's own.
+</p>
+
+<ul>
+  <li>
+    <strong>The evidence rule names the wrong city.</strong> The rule keeping illegally collected
+    data out of evidence was copied from Somerville's ordinance and still ends "subject to the
+    jurisdiction of the City of Somerville". It also refers to violations of "this article", where
+    the rest of the draft calls itself a Chapter (<a href="{DRAFT}#page=16">§ XXX-12(B)</a>, page
+    16). As written, it would not apply in Haverhill.
+  </li>
+  <li>
+    <strong>Blanks left to fill in.</strong> How many days before the public hearing the impact
+    report and use policy must be submitted is left blank, with two alternative versions in red (<a
+      href="{DRAFT}#page=8">§ XXX-4(C)</a
+    >, page 8), and the yearly report is due "On or before [DATE] of each year" (<a
+      href="{DRAFT}#page=16">§ XXX-11(D)</a
+    >, page 16).
+  </li>
+  <li>
+    <strong>A cross-reference points to the wrong section.</strong> The definition of the impact
+    report refers to "the requirements of § XXX-6", but the impact report's requirements are in §
+    XXX-5; § XXX-6 is the use policy (<a href="{DRAFT}#page=3">§ XXX-2(G)</a>, page 3).
+  </li>
+  <li>
+    <strong>Numbering and typos.</strong> § XXX-7 goes from subsection B to D, with no C (<a
+      href="{DRAFT}#page=11">page 11</a
+    >). § XXX-8(E) is headed "Vendor Date Management" (<a href="{DRAFT}#page=13">page 13</a>). §
+    XXX-3(I) says "submitted to he City Council" (<a href="{DRAFT}#page=7">page 7</a>), and §
+    XXX-11(C) says "investigate such complains" (<a href="{DRAFT}#page=15">page 15</a>).
+  </li>
+</ul>
+
 <div class="space-y-6">
   {#each COMPARISON as row (row.topic)}
-    <section>
+    <section id={row.id}>
       <h3>{row.topic}</h3>
       <div class="grid gap-3 xl:grid-cols-3">
         <div class="rounded border border-slate-200 bg-slate-50 p-3">
-          <p class="m-0 text-sm font-semibold text-slate-700">City draft ordinance</p>
+          <p class="m-0 text-sm font-semibold text-slate-700">
+            City draft ordinance (December 2026)
+          </p>
           <p class="m-0 mt-1">{row.city}</p>
           <p class="m-0 mt-1 text-sm text-slate-600">
-            <a href="{PACKET}#page={row.cityPage}">{row.citySection}</a>
+            <a href="{DRAFT}#page={row.cityPage}">{row.citySection}</a>
           </p>
         </div>
         <div class="rounded border border-slate-200 bg-slate-50 p-3">
@@ -1533,11 +1583,16 @@
 <ul>
   <li>
     <strong>A person must approve every enforcement action.</strong> No fine, ticket, warrant,
-    arrest, or other action should be taken based only on an automated system or AI. The city draft
-    says an alert alone is not probable cause, but asks for a person to check it only "when
-    reasonably practicable" (<a href="{PACKET}#page=15">§ XXX-8(F) to (H)</a>), and the current
-    police policy says "whenever practicable" (<a href="{PACKET}#page=50">Policy 41.3.9</a>, page
-    5).
+    arrest, or other action should be taken based only on an automated system or AI. The December
+    city draft does not require this. It asks the impact report to describe "The procedures for
+    verifying alerts before enforcement action" (<a href="{DRAFT}#page=9">§ XXX-5(C)(9)</a>), and
+    training to cover "Recognition and handling of inaccurate or unreliable results" (<a
+      href="{DRAFT}#page=13">§ XXX-8(F)(7)</a
+    >). The September draft said an alert alone is not probable cause, but asked for a person to
+    check it only "when reasonably practicable" (<a href="{PACKET}#page=15">§ XXX-8(F) to (H)</a>,
+    packet page 15), and the current police policy says "whenever practicable" (<a
+      href="{PACKET}#page=50">Policy 41.3.9</a
+    >, page 5).
     <ul>
       <li>
         <strong>A plate is not a person.</strong> A camera records where a car was, not who was
@@ -1599,34 +1654,49 @@
     </ul>
   </li>
   <li>
-    <strong>Refused by default, not approved by default.</strong> Under Somerville's ordinance, if
-    the City Council does not approve or deny a request within 60 days (not counting June, July, or
-    August), the request is approved by default (<a href="{SOMERVILLE}#page=6">§ 10-65(a)(3)</a>).
-    Haverhill's ordinance should do the opposite: if the Council does not act, the request is
-    refused, so no surveillance technology can be added without a public vote.
-  </li>
-  <li>
-    <strong>Software updates need public review.</strong> The city draft lets the Police Chief treat
-    software and firmware updates as minor changes that need no City Council approval (<a
+    <strong>Software updates need public review.</strong> The September draft let the Police Chief
+    treat software and firmware updates as minor changes that need no City Council approval (<a
       href="{PACKET}#page=11">§ XXX-4(C)</a
-    >). Because software decides what a plate reader can search for (see
+    >, packet page 11). Because software decides what a plate reader can search for (see
     <a href="#vendor-software">The Vendor Controls the Software</a>), every update should be listed
     in a written public record, and any update that adds a feature or a new kind of search should
     need City Council approval. Somerville's ordinance already requires Council approval before a
     new surveillance capability added by an upgrade can be used (<a href="{SOMERVILLE}#page=4"
       >§ 10-63(c)(4)</a
-    >), but lets the Mayor allow its use first if the Mayor decides it is unavoidable.
+    >), but lets the Mayor allow its use first if the Mayor decides it is unavoidable. The December
+    city draft needs Council approval only for an update that "enables new surveillance
+    functionality", and leaves it to the department to decide which updates are routine (<a
+      href="{DRAFT}#page=8">§ XXX-4(H)</a
+    >; see <a href="#software-updates">Software updates and minor changes</a> above).
   </li>
   <li>
     <strong>No AI training or other products from city data.</strong> The city draft bans "secondary
-    use" of city data by vendors (<a href="{PACKET}#page=17">§ XXX-12</a>), and the ACLU bill bars
-    vendors from sharing it without the city's express permission (<a href="{MODEL_BILL}#page=4"
-      >Section 5(A)(2)(a)</a
+    use" of city data by vendors (<a href="{DRAFT}#page=12">§ XXX-8(D)(2)</a>), and the ACLU bill
+    bars vendors from sharing it without the city's express permission (<a
+      href="{MODEL_BILL}#page=4">Section 5(A)(2)(a)</a
     >). Neither names AI training. The ordinance should say plainly that city data, including
     anonymized data, cannot be used to train AI or to build other products, because the Flock
     contract allowed both (<a href="{FLOCK}#page=31">Flock contract, page 31</a>;
     <a aria-label="Flock contract, page 47" href="{FLOCK}#page=47">page 47</a>).
   </li>
+  <li>
+    <strong>No gunshot detection.</strong> The ordinance should prohibit systems like ShotSpotter
+    (see the note under <a href="#other-surveillance">Other Surveillance</a>). The December city
+    draft covers gunshot detection, so it would need Council approval, but does not ban it (<a
+      href="{DRAFT}#page=2">§ XXX-2(A)(5)</a
+    >).
+  </li>
+</ul>
+
+<h3 id="now-in-draft">Now in the December Draft</h3>
+
+<p>
+  These recommendations from this page are now in the December 2026 draft ordinance, so they are no
+  longer in the comparison above. Each is kept as it was written, with a note on where the draft
+  covers it.
+</p>
+
+<ul>
   <li>
     <strong>Cover all tracking technology, including aerial surveillance.</strong> The ordinance
     should apply to any technology that can track people or vehicles, including aerial surveillance
@@ -1659,10 +1729,47 @@
     plate readers, facial recognition, gunshot detection, and cell site simulators (<a
       href="{SOMERVILLE}#page=2">§ 10-62</a
     >).
+    <p class="mt-2 mb-0">
+      <strong>Now in the December draft:</strong> it covers any technology that can identify,
+      locate, track, or monitor people or vehicles, and lists plate readers, facial recognition and
+      other biometrics, video analytics, location tracking, audio and gunshot detection, software
+      that combines data from several sources, cell-site simulators, drones and other aerial
+      surveillance, and AI and predictive analytics (<a href="{DRAFT}#page=2">§ XXX-2(A)</a>, page
+      2). Its plate reader definition includes the software and databases and information about the
+      vehicle, not only the plate (<a href="{DRAFT}#page=2">§ XXX-2(B)</a>). Ordinary traffic
+      cameras, basic security cameras at city buildings, and similar equipment are exempt, but an
+      exempt camera is covered again if it has facial recognition, plate reading, tracking, or
+      similar features (<a href="{DRAFT}#page=3">§ XXX-3(D) and (E)</a>, pages 3 to 6). The draft
+      also offers, in red, Somerville's longer exemption list, which includes "Cameras installed in
+      or on a police vehicle" (<a href="{DRAFT}#page=5">page 5</a>). Haverhill's first plate readers
+      were mounted on patrol cars (2012 policy), so if that list is added, it should go under
+      subsection D, where the rule for cameras with plate reading still applies.
+    </p>
   </li>
   <li>
-    <strong>No gunshot detection.</strong> The ordinance should prohibit systems like ShotSpotter
-    (see the note under <a href="#other-surveillance">Other Surveillance</a>).
+    <strong>Refused by default, not approved by default.</strong> Under Somerville's ordinance, if
+    the City Council does not approve or deny a request within 60 days (not counting June, July, or
+    August), the request is approved by default (<a href="{SOMERVILLE}#page=6">§ 10-65(a)(3)</a>).
+    Haverhill's ordinance should do the opposite: if the Council does not act, the request is
+    refused, so no surveillance technology can be added without a public vote.
+    <p class="mt-2 mb-0">
+      <strong>Now in the December draft:</strong> the city may not acquire or begin using
+      surveillance technology without prior City Council approval following a public hearing (<a
+        href="{DRAFT}#page=7">§ XXX-4(A)</a
+      >, page 7), and the draft has no rule approving a request by default.
+    </p>
+  </li>
+  <li>
+    <strong>Immigration enforcement.</strong> The September draft banned use for federal civil
+    immigration enforcement, except as Massachusetts law (M.G.L. c. 147, § 64) allows, and it was
+    the only one of the three with that protection (packet pages 14 to 16).
+    <p class="mt-2 mb-0">
+      <strong>Now in the December draft:</strong> the city may not use, disclose, or share
+      surveillance data in a way that violates Massachusetts protections on federal civil
+      immigration enforcement or legally protected health care activity, naming G.L. c. 147, § 64,
+      and G.L. c. 12, § 11I 1/2 (<a href="{DRAFT}#page=11">§ XXX-7(E)</a>, page 11). Training must
+      cover both laws (<a href="{DRAFT}#page=13">§ XXX-8(F)(8)</a>, page 13).
+    </p>
   </li>
 </ul>
 
@@ -2207,6 +2314,11 @@
   <li>
     <a href={HPD_MEASURES}>Flock Safety Security and Privacy Measures</a>, Haverhill Police
     Department, linked from the city's November 5, 2026 announcement
+  </li>
+  <li>
+    <a href={DRAFT}>An Ordinance Regulating Surveillance Technology Systems</a>, City of Haverhill
+    draft ordinance, received by the City Clerk December 4, 2026, for the City Council meeting of
+    December 8, 2026 (agenda item 5.1.1)
   </li>
   <li>
     <a href={SOMERVILLE}>Ordinance No. 2019-20, Public Oversight of Surveillance Technology</a>,

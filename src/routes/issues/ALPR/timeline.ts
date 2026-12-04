@@ -155,4 +155,14 @@ export const ALPR_TIMELINE: TimelineEntry[] = [
     href: record("Haverhill-Flock-Notice-of-Termination-2026-11-23.pdf", 1),
     note: "Source: Haverhill-Flock-Notice-of-Termination-2026-11-23.pdf, page 1",
   },
+  {
+    id: "surveillance-ordinance-draft-dec",
+    // Dated by the City Clerk's received stamp on page 1 ("DEC 4"), and
+    // marked by hand 5.1.1, an item for the Council meeting of December 8.
+    date: "2026-12-04",
+    eyebrow: "City of Haverhill",
+    title: "New proposed ordinance",
+    href: record("Surveillance-Technology-Ordinance-Draft-2026-12-04.pdf", 1),
+    note: "Source: Surveillance-Technology-Ordinance-Draft-2026-12-04.pdf, page 1 (City Clerk's received stamp, December 4; agenda item 5.1.1 for the City Council meeting of December 8, 2026)",
+  },
 ]
