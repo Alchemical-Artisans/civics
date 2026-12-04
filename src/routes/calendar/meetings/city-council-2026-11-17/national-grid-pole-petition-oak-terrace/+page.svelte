@@ -10,7 +10,14 @@
   WR#31388204
 </p>
 
-<p class="text-right"><strong><u>Hearing for December 8, 2026</u></strong></p>
+<p class="text-right">
+  <strong
+    ><u
+      ><a href={Router.meetingItem("city-council-2026-12-08", ITEM)}>Hearing for December 8, 2026</a
+      ></u
+    ></strong
+  >
+</p>
 
 <hr />
 

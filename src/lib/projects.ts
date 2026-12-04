@@ -268,6 +268,14 @@ export const PROJECTS: Project[] = [
         number: "5.4",
         title: "Order to increase the borrowing to $26,075,850",
       },
+      {
+        kind: "item",
+        meeting: "city-council-2026-12-08",
+        item: "309-east-broadway-easement",
+        board: "City Council",
+        number: "13.1",
+        title: "Easement to National Grid for the well's electric service",
+      },
     ],
   },
   {
@@ -786,6 +794,63 @@ export const PROJECTS: Project[] = [
         board: "License Commission",
         number: "3.1",
         title: "Continued discussion",
+      },
+    ],
+  },
+  /**
+   * The Flock license plate readers, and the ordinance the Council asked for
+   * to govern them: presented to the Council on 11 August 2026, which sent
+   * the matter both to the City Solicitor for an ordinance and to the Public
+   * Safety Committee; heard by that committee on 12 November over the
+   * Solicitor's ALPR draft; asked after again on 1 December; and on 8
+   * December back as a broader surveillance technology ordinance the
+   * committee requested, beside the committee's minutes. Registered at that
+   * fourth sitting -- the third, 1 December, should have done it.
+   */
+  {
+    slug: "surveillance-technology-ordinance",
+    title: "Surveillance Technology Ordinance",
+    kind: "initiative",
+    entries: [
+      {
+        kind: "item",
+        meeting: "city-council-2026-08-11",
+        item: "flock-cameras",
+        board: "City Council",
+        number: "5.1",
+        title: "Flock presented; ordinance requested, referred to Public Safety",
+      },
+      {
+        kind: "item",
+        meeting: "public-health-safety-works-committee-2026-11-12",
+        item: "flock-cameras",
+        board: "Public Health, Safety & Works Committee",
+        number: "Doc. 32-I",
+        title: "Committee reviews the draft ALPR ordinance",
+      },
+      {
+        kind: "item",
+        meeting: "city-council-2026-12-01",
+        item: "flock-cameras",
+        board: "City Council",
+        number: "15.3",
+        title: "Update requested on cancelling the Flock contract",
+      },
+      {
+        kind: "item",
+        meeting: "city-council-2026-12-08",
+        item: "surveillance-technology-ordinance",
+        board: "City Council",
+        number: "5.1.1",
+        title: "Surveillance technology ordinance filed",
+      },
+      {
+        kind: "item",
+        meeting: "city-council-2026-12-08",
+        item: "public-safety-committee-minutes",
+        board: "City Council",
+        number: "15.2",
+        title: "Committee's minutes and recommendation submitted",
       },
     ],
   },

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Router } from "$lib/router"
+  import { agendaHref } from "$lib/projects"
 
   const MEETING = "public-health-safety-works-committee-2026-11-12"
 </script>
@@ -18,9 +19,7 @@
 <ul>
   <li>
     <strong>Doc. 32-I:</strong>
-    <a href={Router.meetingItem(MEETING, "flock-cameras")}>
-      Flock Cameras and License Plate Monitoring
-    </a>
+    <a href={agendaHref(MEETING, "flock-cameras")}> Flock Cameras and License Plate Monitoring </a>
   </li>
   <li>
     <strong>Doc. 1-Q-1QQ:</strong>

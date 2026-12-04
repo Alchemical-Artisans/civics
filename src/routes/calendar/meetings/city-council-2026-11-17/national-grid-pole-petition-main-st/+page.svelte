@@ -9,7 +9,14 @@
   Petition from National Grid and Verizon, requesting a joint pole location for Main St WR#31383651
 </p>
 
-<p class="text-right"><strong><u>Hearing for December 8, 2026</u></strong></p>
+<p class="text-right">
+  <strong
+    ><u
+      ><a href={Router.meetingItem("city-council-2026-12-08", ITEM)}>Hearing for December 8, 2026</a
+      ></u
+    ></strong
+  >
+</p>
 
 <hr />
 

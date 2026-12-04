@@ -52,6 +52,12 @@ export const load: PageLoad = () => ({
         { name: "Thomas J. Sullivan" },
         { name: "Shaun P. Toohey" },
       ],
+      // The roll call as the committee's minutes print it, which the City
+      // Council's packet of 8 December carries (`public-safety-committee-minutes`
+      // on that sitting). The four present and the one absent are the five
+      // seats above.
+      present: ["Chair Councilor McGonagle", "Councilors Basiliere", "Sullivan", "Toohey"],
+      absent: ["Councilor Colin LePage"],
     },
   },
 })

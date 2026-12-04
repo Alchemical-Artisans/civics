@@ -20,9 +20,7 @@
 <ul>
   <li>
     <strong>5.1</strong>
-    <a href={Router.meetingItem(MEETING, "flock-cameras")}>
-      Flock Cameras and License Plate Monitoring
-    </a>
+    <a href={agendaHref(MEETING, "flock-cameras")}> Flock Cameras and License Plate Monitoring </a>
   </li>
   <li>
     <strong>5.2</strong>
