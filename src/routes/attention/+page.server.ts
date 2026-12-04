@@ -1,7 +1,13 @@
 import { dev } from "$app/environment"
 import { error, fail } from "@sveltejs/kit"
 import type { Actions, PageServerLoad } from "./$types"
-import type { AttentionGroup, AttentionLead, AttentionSource } from "./types"
+import type {
+  AttentionContinuance,
+  AttentionGroup,
+  AttentionLead,
+  AttentionPermit,
+  AttentionSource,
+} from "./types"
 
 /**
  * The dev-only attention page's data and its answers. See `+layout.server.ts`
@@ -15,20 +21,23 @@ import type { AttentionGroup, AttentionLead, AttentionSource } from "./types"
  */
 const scripts = async () => {
   if (!dev) error(404, "Not found")
-  const [attention, marks] = await Promise.all([
+  const [attention, marks, permits] = await Promise.all([
     import("../../../scripts/lib/attention.mjs"),
     import("../../../scripts/lib/issue-marks.mjs"),
+    import("../../../scripts/lib/permit-checks.mjs"),
   ])
-  return { ...attention, ...marks }
+  return { ...attention, ...marks, ...permits }
 }
 
 export const load: PageServerLoad = async () => {
   const { attentionReport, ATTENTION_URL } = await scripts()
-  const { groups, leads, sources, linkStatus } = await attentionReport()
+  const { groups, leads, sources, permits, linkStatus } = await attentionReport()
   return {
     groups: groups as AttentionGroup[],
     leads: leads as AttentionLead[],
     sources: sources as AttentionSource[],
+    permits: permits.items as AttentionPermit[],
+    continuances: permits.continuances as AttentionContinuance[],
     linksCheckedAt: (linkStatus?.checkedAt as string | undefined) ?? null,
     url: ATTENTION_URL,
   }
@@ -49,6 +58,31 @@ export const actions: Actions = {
     try {
       await resolveRecord(key, answer, { date: text(data, "date") })
       return { ok: true, message: `${answer} -- ${key}` }
+    } catch (err) {
+      return fail(400, { ok: false, message: err instanceof Error ? err.message : String(err) })
+    }
+  },
+
+  /**
+   * A permit on a sitting still to come: its record or location link, "still
+   * stands", a continuance with its document, or taking one back. See
+   * `answerPermit` in `scripts/lib/permit-checks.mjs`.
+   */
+  permit: async ({ request }) => {
+    const { answerPermit } = await scripts()
+    const data = await request.formData()
+    const document = data.get("document")
+    const upload =
+      document instanceof File && document.size
+        ? { name: document.name, bytes: new Uint8Array(await document.arrayBuffer()) }
+        : null
+    try {
+      const message = await answerPermit(text(data, "key"), text(data, "answer"), {
+        url: text(data, "url"),
+        date: text(data, "date"),
+        upload,
+      })
+      return { ok: true, message }
     } catch (err) {
       return fail(400, { ok: false, message: err instanceof Error ? err.message : String(err) })
     }

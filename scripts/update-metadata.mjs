@@ -32,8 +32,9 @@
  * paste them into. `--no-transcribe` skips it, for a run that is only meant
  * to refresh the data.
  *
- * Then `update-continuances.mjs` asks whether a permit on a sitting still to
- * come has had its hearing continued. It is after transcribing because a
+ * Then `update-continuances.mjs` lists the permits on sittings still to come,
+ * to be checked for a continuance on the dev-only `/attention` page, and
+ * launches Claude Code on any continuance already recorded there. It is after transcribing because a
  * permit reaches that check by a transcriber writing `PermitRecord` into the
  * sitting's item page, so a sitting written up a moment ago is only checkable
  * once it has been. It is in this command rather than standing alone because

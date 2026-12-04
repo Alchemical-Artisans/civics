@@ -46,3 +46,32 @@ export type AttentionSource = {
   /** How many sentences went and arrived; the sentences are on the source's own diff page. */
   diff: { removed: number; added: number } | null
 }
+
+/** A permit on a sitting still to come, waiting to be checked for a continuance. */
+export type AttentionPermit = {
+  /** `<number>@<meeting id>`, what an answer is filed under. */
+  key: string
+  number: string
+  meeting: string
+  item: string
+  /** The sitting's date. */
+  date: string
+  /** False where the page prints the number without `<PermitRecord>`. */
+  wrapped: boolean
+  /** The record's page, or null where its id is not yet known. */
+  url: string | null
+  /** The property's page, noted while the record has not appeared. */
+  location: string | null
+}
+
+/** A continuance a person has recorded and Claude Code has not yet written up. */
+export type AttentionContinuance = {
+  key: string
+  number: string
+  meeting: string
+  item: string
+  url: string
+  date: string
+  file: string | null
+  recorded: string
+}

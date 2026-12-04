@@ -4,11 +4,14 @@ import { fileURLToPath } from "node:url"
 import { dirname, join } from "node:path"
 import {
   PORTAL_ORIGIN,
+  itemKey,
+  locationUrl,
   permitItems,
   recordId,
   recordUrl,
   sittingDate,
   soonest,
+  stillToAsk,
   toCheck,
   upcoming,
   validate,
@@ -306,5 +309,39 @@ describe("validate", () => {
 
     expect(got.ok).toBe(false)
     expect(got.reason).toMatch(/No file there/)
+  })
+})
+
+describe("locationUrl", () => {
+  it("accepts the portal's location page, canonicalised", () => {
+    expect(locationUrl(`${PORTAL_ORIGIN}/locations/77191/?tab=records#x`)).toBe(
+      `${PORTAL_ORIGIN}/locations/77191`,
+    )
+  })
+
+  it("refuses a record page, another host or anything else", () => {
+    expect(locationUrl(`${PORTAL_ORIGIN}/records/244131`)).toBeNull()
+    expect(locationUrl("https://example.com/locations/77191")).toBeNull()
+    expect(locationUrl("2026-12-15")).toBeNull()
+  })
+})
+
+describe("stillToAsk", () => {
+  const first = { meeting: "city-council-2026-12-08", item: "a", number: "CCSP-26-7" }
+  const second = { meeting: "city-council-2026-12-15", item: "b", number: "CCSP-26-7" }
+
+  it("asks about the soonest sitting when nothing is answered", () => {
+    expect(stillToAsk([first, second], {}, "2026-12-04")).toEqual([first])
+  })
+
+  it("moves on to the next sitting once a hearing is recorded as continued", () => {
+    const continued = { [itemKey(first)]: { date: "2026-12-15" } }
+    expect(stillToAsk([first, second], { continued }, "2026-12-04")).toEqual([second])
+  })
+
+  it("drops a permit checked today, and only for today", () => {
+    const checked = { [itemKey(first)]: "2026-12-04" }
+    expect(stillToAsk([first, second], { checked }, "2026-12-04")).toEqual([])
+    expect(stillToAsk([first, second], { checked }, "2026-12-05")).toEqual([first])
   })
 })

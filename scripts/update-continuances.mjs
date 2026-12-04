@@ -3,7 +3,7 @@
  * Ask whether any permit on a sitting still to come has been continued, and
  * hand what comes back to Claude Code to write up.
  *
- *   npm run continuances:update                 ask about each, write up what is found
+ *   npm run continuances:update                 list what to check, write up what is found
  *   npm run continuances:update -- --list       print the links and stop
  *   npm run continuances:update -- --as-of=2026-09-01   treat that day as today
  *   npm run continuances:update -- --prompt-only  write a prompt per find, launch nothing
@@ -14,9 +14,15 @@
  * challenge, so a script cannot see a permit's record and is not going to
  * forge its way in. A person can, in their own browser, as the portal
  * intends. So the run does everything either side of the looking -- works out
- * which permits could have been continued, prints the record link for each,
- * takes down the answer, and launches Claude Code on the document -- and
- * stops in the middle to be told.
+ * which permits could have been continued, puts the record link for each on
+ * the dev-only `/attention` page, takes down the answer there, and launches
+ * Claude Code on the document the next time this runs.
+ *
+ * It used to stop in the middle and prompt in the terminal. A slip there was
+ * thrown away with "run again", and an agenda can name a permit before the
+ * portal shows its record, which a prompt could only refuse; the page keeps
+ * a location link for those and leaves them listed until the record appears.
+ * See `scripts/lib/permit-checks.mjs`.
  *
  * It is worth that interruption because of what the gap costs a reader. The
  * agenda is published, then the hearing is continued, and the Council does
@@ -28,43 +34,22 @@
  * `src/lib/projects.ts` for why the transcriber cannot make that call.
  *
  * `scripts/lib/continuances.mjs` is everything here that is a pure function
- * of the pages; this file is the part that touches the filesystem, the
- * terminal and another process.
+ * of the pages, `scripts/lib/permit-checks.mjs` the files the answers live
+ * in; this file only reports and launches another process.
  */
 import { spawn } from "node:child_process"
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises"
-import { existsSync } from "node:fs"
+import { mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
-import readline from "node:readline/promises"
-import {
-  PORTAL_ORIGIN,
-  permitItems,
-  recordId,
-  recordUrl,
-  sittingDate,
-  soonest,
-  toCheck,
-  upcoming,
-  validate,
-} from "./lib/continuances.mjs"
+import { sittingDate } from "./lib/continuances.mjs"
+import { ATTENTION_URL } from "./lib/attention.mjs"
+import { easternToday, markWritten, permitReport } from "./lib/permit-checks.mjs"
 
 const ROOT = path.join(import.meta.dirname, "..")
-const MEETINGS = path.join(ROOT, "src", "routes", "calendar", "meetings")
-const PERMITS = path.join(ROOT, "src", "lib", "data", "permits.json")
 const CACHE = path.join(ROOT, ".cache", "continuances")
 const PROMPT = path.join(import.meta.dirname, "prompts", "record-continuance.md")
 
 const args = process.argv.slice(2)
 const flag = (name) => args.includes(`--${name}`)
-
-/**
- * Today in Haverhill, not in UTC -- `easternDate()` on the site side, copied
- * here for the same reason `transcribe-meeting.mjs` copies it: a script
- * cannot import the TypeScript. `toISOString()` names tomorrow from eight in
- * the evening here, which would drop a sitting on the evening it is held.
- */
-const today = () =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date())
 
 /**
  * The day to treat as today. `--as-of=2026-10-01` is what makes this run
@@ -75,31 +60,12 @@ const today = () =>
  */
 function asOf() {
   const given = args.find((a) => a.startsWith("--as-of="))?.slice("--as-of=".length)
-  if (!given) return today()
+  if (!given) return easternToday()
   if (!/^\d{4}-\d{2}-\d{2}$/.test(given)) {
     console.error(`--as-of wants YYYY-MM-DD, not ${given}`)
     process.exit(1)
   }
   return given
-}
-
-/** Every item page under a meeting, as `{ path, source }` for `permitItems`. */
-async function itemPages() {
-  const pages = []
-  for (const meeting of await readdir(MEETINGS, { withFileTypes: true })) {
-    if (!meeting.isDirectory()) continue
-    const dir = path.join(MEETINGS, meeting.name)
-    for (const item of await readdir(dir, { withFileTypes: true })) {
-      if (!item.isDirectory()) continue
-      const file = path.join(dir, item.name, "+page.svelte")
-      if (!existsSync(file)) continue
-      pages.push({
-        path: path.relative(ROOT, file),
-        source: await readFile(file, "utf8"),
-      })
-    }
-  }
-  return pages
 }
 
 const readableDate = (date) =>
@@ -110,150 +76,36 @@ const readableDate = (date) =>
     year: "numeric",
   })
 
-const permits = JSON.parse(await readFile(PERMITS, "utf8"))
-const items = soonest(upcoming(permitItems(await itemPages()), asOf()))
-const { checkable, unknown } = toCheck(items, permits)
-const unwrapped = items.filter((item) => !item.wrapped)
+const { items, continuances: found } = await permitReport(asOf())
 
 console.log(`${"=".repeat(60)}\n  permits on sittings still to come\n${"=".repeat(60)}`)
 
-if (!checkable.length && !unknown.length) {
-  console.log("\n  No permit is on an upcoming sitting; nothing to check.\n")
-  process.exit(0)
-}
+if (!items.length) console.log("\n  No permit on an upcoming sitting is waiting to be checked.")
 
-for (const item of checkable) {
-  console.log(`\n  ${item.number} — ${readableDate(sittingDate(item.meeting))}`)
-  console.log(`  ${item.url}`)
-}
-
-/**
- * A permit nobody has copied an id for cannot be checked, and saying nothing
- * would read as "nothing has been continued" when what happened is that
- * nobody could look. The fix is one line of `permits.json`, so the report
- * says exactly that.
- */
-if (unknown.length) {
-  console.log(`\n  ${unknown.length} permit(s) have no id in src/lib/data/permits.json:`)
-  for (const item of unknown) {
-    console.log(`    ${item.number} — on ${sittingDate(item.meeting)}, in ${item.item}`)
-  }
-  console.log(
-    process.stdin.isTTY && !flag("list")
-      ? "  You will be asked for each one's portal URL below."
-      : "  Open the portal, find the record, and add its number and id to that file.",
-  )
+for (const item of items) {
+  console.log(`\n  ${item.number} — ${readableDate(item.date)}`)
+  if (item.url) console.log(`  ${item.url}`)
+  else if (item.location) console.log(`  no record yet; waiting at ${item.location}`)
+  else console.log("  no record id in src/lib/data/permits.json")
+  if (!item.wrapped)
+    console.log(
+      `  printed but not wrapped in <PermitRecord>: src/routes/calendar/meetings/${item.meeting}/${item.item}/`,
+    )
 }
 
 /**
- * A number the page prints as plain text is asked about all the same, but
- * the page is not linking a reader to the record, and until it is wrapped
- * this run is finding it by its shape rather than by the transcriber's word.
+ * The questions are asked on the page, not here: a run inside
+ * `metadata:update` used to stop for them, and every slip was a "run again".
  */
-if (unwrapped.length) {
-  console.log(`\n  ${unwrapped.length} permit number(s) printed but not wrapped in <PermitRecord>:`)
-  for (const item of unwrapped) {
-    console.log(`    ${item.number} — src/routes/calendar/meetings/${item.meeting}/${item.item}/`)
-  }
+if (items.length) {
+  console.log(`\n  Check them, and record any continuance, at`)
+  console.log(`    npm run dev   then   ${ATTENTION_URL}#permits`)
 }
 
 if (flag("list")) process.exit(0)
 
-/**
- * Nothing to ask if there is no one to ask. `metadata:update` is run by hand
- * and never in CI, but a run whose output is being piped should print its
- * links and finish rather than block on a prompt nobody will see.
- */
-if (!process.stdin.isTTY) {
-  console.log("\n  Not a terminal; printed the links and stopped. Run it yourself to record one.\n")
-  process.exit(0)
-}
-
-console.log(
-  [
-    "",
-    "  Open each link and look for a continuance filed since the agenda was published.",
-    "  For each, give the new hearing date, or press enter to pass over it.",
-    "",
-  ].join("\n"),
-)
-
-const rl = readline.createInterface({ input: process.stdin, output: process.stdout })
-const found = []
-
-/**
- * One question, where closing the input is an answer too.
- *
- * Ctrl+D (and Ctrl+C) at a prompt rejects `rl.question` with an `AbortError`,
- * which unhandled takes the process down with a stack trace -- and inside
- * `metadata:update` that reads as a step that failed rather than a person who
- * decided they had seen enough. Walking away in the middle is a perfectly
- * ordinary way to use this, so it ends the questions and keeps whatever has
- * already been answered.
- */
-const ASKED_TO_STOP = Symbol("stop")
-async function ask(question) {
-  try {
-    return (await rl.question(question)).trim()
-  } catch {
-    return ASKED_TO_STOP
-  }
-}
-
-/**
- * A permit with no id is asked for one first, since without it there is no
- * record to look at for a continuance. The answer is written to
- * `permits.json` straight away, so it outlives the person stopping halfway,
- * and the permit joins the ones to be checked.
- */
-let stopped = false
-for (const item of unknown) {
-  console.log(`\n  ${item.number} — on ${readableDate(sittingDate(item.meeting))}, no portal id`)
-  console.log(`  Search for it at ${PORTAL_ORIGIN}`)
-  const pasted = await ask("  Record URL [https://…/records/<id>, or enter to skip]: ")
-  if (pasted === ASKED_TO_STOP) {
-    stopped = true
-    break
-  }
-  if (!pasted) continue
-  const id = recordId(pasted)
-  if (id === null) {
-    console.log(`  Not a record on ${PORTAL_ORIGIN}; skipped. Run again to record it.`)
-    continue
-  }
-  permits[item.number] = id
-  await writeFile(PERMITS, `${JSON.stringify(permits, null, 2)}\n`)
-  console.log(`  Recorded ${item.number}: ${id} in src/lib/data/permits.json`)
-  checkable.push({ ...item, url: recordUrl(item.number, permits) })
-}
-
-for (const item of stopped ? [] : checkable) {
-  console.log(`\n  ${item.number} — heard ${readableDate(sittingDate(item.meeting))}`)
-  console.log(`  ${item.url}`)
-
-  const date = await ask("  Continued to [YYYY-MM-DD, or enter to skip]: ")
-  if (date === ASKED_TO_STOP) break
-  if (!date) continue
-
-  const file = await ask("  Path to the continuance document [enter for none]: ")
-  if (file === ASKED_TO_STOP) break
-
-  // Every judgement about the two answers is `validate`, so it can be tested
-  // without a terminal; this loop only reads and reports.
-  const checked = validate({ item, date, file, exists: Boolean(file) && existsSync(file) })
-  if (!checked.ok) {
-    if (checked.reason !== "skipped") console.log(`  ${checked.reason}`)
-    continue
-  }
-
-  found.push(checked.continuance)
-}
-
-rl.close()
-console.log("")
-
 if (!found.length) {
-  console.log("\n  Nothing recorded.\n")
+  console.log("\n  No continuance recorded and waiting to be written up.\n")
   process.exit(0)
 }
 
@@ -309,7 +161,10 @@ for (const item of found) {
     })
     claude.on("exit", (status) => resolve(status ?? 0))
   })
+  // Marked only once Claude Code has finished cleanly, so a session that
+  // failed or was abandoned is launched again next run.
   if (code !== 0) failed++
+  else await markWritten(item.key)
 }
 
 console.log(

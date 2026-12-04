@@ -24,6 +24,10 @@
  * would be silent in the direction that matters -- a permit missing from it
  * is a permit nobody is asked about.
  */
+// Plain JavaScript shared with the command-line scripts, which are not typed;
+// it reaches the type check now that the attention page imports it.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 
 /** Where the portal serves a record. Pinned against `router.ts` by the spec. */
 export const PORTAL_ORIGIN = "https://haverhillma.portal.opengov.com"
@@ -56,6 +60,52 @@ export function recordId(pasted) {
   if (url.origin !== PORTAL_ORIGIN) return null
   const match = url.pathname.match(/^\/records\/(\d+)\/?$/)
   return match ? Number(match[1]) : null
+}
+
+/**
+ * A portal location page a person pasted, as its canonical URL, or null.
+ *
+ * The agenda can name a permit before OpenGov shows its record: the
+ * application is filed against a property, and the property's page
+ * (`/locations/<id>`) is where the record will appear once it is public. So a
+ * location is a stand-in a person can note down -- where to look next time --
+ * and never a substitute for the record, which is why it goes in its own
+ * field and leaves the permit unresolved.
+ */
+export function locationUrl(pasted) {
+  let url
+  try {
+    url = new URL(pasted.trim())
+  } catch {
+    return null
+  }
+  if (url.origin !== PORTAL_ORIGIN) return null
+  const match = url.pathname.match(/^\/locations\/(\d+)\/?$/)
+  return match ? `${PORTAL_ORIGIN}/locations/${match[1]}` : null
+}
+
+/**
+ * The key an answer about one permit on one sitting is filed under. A permit
+ * continued twice is asked about once per sitting, so the number alone is not
+ * enough.
+ */
+export const itemKey = (item) => `${item.number}@${item.meeting}`
+
+/**
+ * The permits still to ask about, given what has already been answered.
+ *
+ * A hearing already recorded as continued is not asked about again -- its
+ * page still carries the permit until the write-up lands, and asking twice
+ * would queue the same continuance twice. It is removed *before* `soonest`,
+ * so the permit's next sitting becomes the one asked about. A permit checked
+ * today and found standing is removed *after*, so the answer covers only the
+ * sitting it was given for, and only for the day: a continuance can be filed
+ * tomorrow, and the point of asking is to ask again.
+ */
+export function stillToAsk(items, { continued = {}, checked = {} }, today) {
+  return soonest(upcoming(items, today).filter((item) => !continued[itemKey(item)])).filter(
+    (item) => checked[itemKey(item)] !== today,
+  )
 }
 
 /**

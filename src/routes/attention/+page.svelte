@@ -35,7 +35,14 @@
   const sources = $derived(acted.filter((s) => matches(s.slug, s.url)))
   const blockedShown = $derived(blocked.filter((s) => matches(s.slug, s.url)))
 
+  const permits = $derived(data.permits.filter((p) => matches(p.number, p.meeting, p.item, p.date)))
+
   const sections = $derived([
+    {
+      id: "permits",
+      title: "Permits to check for a continuance",
+      count: data.permits.length + data.continuances.length,
+    },
     ...data.groups.map((g) => ({ id: g.key, title: g.title, count: g.records.length })),
     { id: "leads", title: "New Information Missing From Issue Pages", count: data.leads.length },
     { id: "sources", title: "Cited pages changed", count: acted.length },
@@ -58,7 +65,8 @@
     Development only: this page is not part of the built site, and its buttons write to
     <code>reviews.json</code>, <code>meetings.json</code> and the issue pages'
     <code>leads.json</code>
-    and <code>sources.json</code>. {#if data.linksCheckedAt}Links last checked {data.linksCheckedAt.slice(
+    and <code>sources.json</code>, and <code>permits.json</code> and
+    <code>permit-answers.json</code>. {#if data.linksCheckedAt}Links last checked {data.linksCheckedAt.slice(
         0,
         10,
       )}.{:else}Broken links are not counted: run <code>npm run links:check</code>.{/if}
@@ -99,6 +107,141 @@
         {/each}
       </nav>
     </div>
+
+    {#if data.permits.length || data.continuances.length}
+      <section id="permits" class="my-6 scroll-mt-16">
+        <h2>
+          Permits to check for a continuance
+          <span class="font-normal text-slate-500">
+            -- {needle ? `${permits.length} of ` : ""}{data.permits.length}
+          </span>
+        </h2>
+        <p class="text-sm text-slate-600">
+          A continuance is filed on the permit's portal record and nowhere else. Open each record
+          and look for one filed since the agenda went out. A permit with no record yet takes its
+          property's location page in the meantime, and stays here until the record appears.
+        </p>
+        <ul class="divide-y divide-slate-200 rounded border border-slate-200">
+          {#each permits as p (p.key)}
+            <li class="grid gap-2 p-3 md:grid-cols-[1fr_auto]">
+              <div class="min-w-0 text-sm">
+                <div class="flex flex-wrap items-baseline gap-x-2">
+                  <b class="tabular-nums">{p.date}</b>
+                  {#if p.url}
+                    <a href={p.url} target="_blank" rel="external noopener noreferrer"
+                      ><code>{p.number}</code></a
+                    >
+                  {:else}<code>{p.number}</code>{/if}
+                  {#if !p.wrapped}
+                    <span class="rounded bg-amber-100 px-1 text-xs text-amber-900"
+                      >not wrapped in &lt;PermitRecord&gt;</span
+                    >
+                  {/if}
+                </div>
+                <div class="text-xs text-slate-600">
+                  <a href={Router.meetingItem(p.meeting, p.item)} target="_blank"
+                    >{p.meeting}/{p.item}</a
+                  >
+                </div>
+                {#if !p.url}
+                  <div class="text-xs text-slate-600">
+                    {#if p.location}
+                      No record yet. Waiting at
+                      <a href={p.location} target="_blank" rel="external noopener noreferrer"
+                        >its location</a
+                      >.
+                    {:else}
+                      No record id. Search for it at
+                      <a
+                        href="https://haverhillma.portal.opengov.com"
+                        target="_blank"
+                        rel="external noopener noreferrer">the portal</a
+                      >.
+                    {/if}
+                  </div>
+                {/if}
+              </div>
+              {#if p.url}
+                <form
+                  method="POST"
+                  action="?/permit"
+                  enctype="multipart/form-data"
+                  use:enhance
+                  class="flex flex-wrap items-center gap-1"
+                >
+                  <input type="hidden" name="key" value={p.key} />
+                  <button
+                    name="answer"
+                    value="stands"
+                    title="No continuance filed; ask again tomorrow."
+                    class={button}>Still stands</button
+                  >
+                  <span class="text-xs text-slate-500">or continued to</span>
+                  <input
+                    type="date"
+                    name="date"
+                    aria-label="Date {p.number} was continued to"
+                    class="rounded border border-slate-300 px-1 py-0.5 text-xs"
+                  />
+                  <input
+                    type="file"
+                    name="document"
+                    aria-label="The continuance document for {p.number}"
+                    class="max-w-48 text-xs"
+                  />
+                  <button
+                    name="answer"
+                    value="continued"
+                    title="Record the continuance for Claude Code to write up."
+                    class={button}>Continued</button
+                  >
+                </form>
+              {:else}
+                <form
+                  method="POST"
+                  action="?/permit"
+                  use:enhance
+                  class="flex flex-wrap items-center gap-1"
+                >
+                  <input type="hidden" name="key" value={p.key} />
+                  <input
+                    type="url"
+                    name="url"
+                    placeholder="…/records/<id> or …/locations/<id>"
+                    aria-label="Portal record or location URL for {p.number}"
+                    class="min-w-72 rounded border border-slate-300 px-1 py-0.5 text-xs"
+                  />
+                  <button name="answer" value="link" class={button}>Save link</button>
+                </form>
+              {/if}
+            </li>
+          {/each}
+        </ul>
+
+        {#if data.continuances.length}
+          <h3>Recorded, waiting for <code>npm run continuances:update</code> to write up</h3>
+          <ul class="divide-y divide-slate-200 rounded border border-slate-200">
+            {#each data.continuances as c (c.key)}
+              <li class="grid gap-2 p-3 md:grid-cols-[1fr_auto]">
+                <div class="min-w-0 text-sm">
+                  <a href={c.url} target="_blank" rel="external noopener noreferrer"
+                    ><code>{c.number}</code></a
+                  >
+                  {c.meeting.slice(-10)} &rarr; <b class="tabular-nums">{c.date}</b>
+                  <div class="text-xs text-slate-600">
+                    {c.file ? c.file : "no document"} -- recorded {c.recorded}
+                  </div>
+                </div>
+                <form method="POST" action="?/permit" use:enhance class="flex items-center gap-1">
+                  <input type="hidden" name="key" value={c.key} />
+                  <button name="answer" value="withdraw" class={button}>Withdraw</button>
+                </form>
+              </li>
+            {/each}
+          </ul>
+        {/if}
+      </section>
+    {/if}
 
     {#each groups as g (g.key)}
       <details id={g.key} open class="my-4 scroll-mt-16">

@@ -378,14 +378,21 @@ filed on the permit's record and nowhere else, and a reader who came for it
 finds nothing happening. `scripts/update-continuances.mjs`
 (`npm run continuances:update`, the last step of `metadata:update`) is
 everything about that except the looking: it finds the permits on sittings
-still to come, prints each record's link, stops to be told, and hands what
-comes back to Claude Code. **The pages are its index** -- a permit is on a
+still to come and lists them in the dev-only `/attention` page's "Permits"
+section, where a person opens each record and answers -- still stands
+(asked again tomorrow), or continued to a date, with the document uploaded --
+and the next run hands each recorded continuance to Claude Code. It used to
+prompt in the terminal; a slip there was lost. Answers other than a record
+id live in `src/lib/data/permit-answers.json` (`scripts/lib/permit-checks.mjs`).
+**A permit the agenda names before the portal shows its record** takes the
+property's `/locations/<id>` page instead, which is noted and leaves the
+permit listed, unresolved, until its record URL is pasted. **The pages are its index** -- a permit is on a
 sitting in so far as a transcriber wrote `<PermitRecord>` into that sitting's
 item page, or the page prints a number of that shape (`PERMIT_NUMBER`) left
 unwrapped, which the run asks about all the same and reports for wrapping:
 Pentucket North's `PDD-26-1` was carried forward unwrapped onto 1 December and
 its continuance went unasked about. A permit with no id in `permits.json` is
-asked for its portal URL in the same stop, and the id written there -- and it asks once per permit about the soonest sitting only, a
+asked for its portal URL on the same page, and the id written there -- and it asks once per permit about the soonest sitting only, a
 permit continued twice otherwise being three identical questions. It runs
 after transcribing because it reads the pages transcribing has just written,
 and inside `metadata:update` rather than alone because the answer is wanted

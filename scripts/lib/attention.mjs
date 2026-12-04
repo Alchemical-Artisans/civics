@@ -26,6 +26,7 @@ import { loadStore, DATA_FILE } from "./store.mjs"
 import { writeDataFile } from "./data-file.mjs"
 import { openLeads, watchedIssues } from "./issue-watch.mjs"
 import { sourcesNeedingAttention, textDiff } from "./source-hashes.mjs"
+import { permitReport } from "./permit-checks.mjs"
 
 const CACHE = path.join(import.meta.dirname, "..", "..", ".cache")
 export const LINK_STATUS_FILE = path.join(CACHE, "link-status.json")
@@ -208,12 +209,15 @@ export async function attentionReport({ meetings, reviews, linkStatus = loadLink
     const diff = s.status === "changed" ? textDiff(s.md5, s.current, Infinity) : null
     return { ...s, diff: diff && { removed: diff.removed.length, added: diff.added.length } }
   })
-  return { groups, leads, sources, linkStatus }
+  // Permits on sittings still to come: whether each has been continued, and
+  // the record id of any the portal has not been looked up for.
+  const permits = await permitReport()
+  return { groups, leads, sources, permits, linkStatus }
 }
 
 /** Print the block. Deliberately the last thing a run says. */
 export async function printAttention(meetings) {
-  const { groups, leads, sources, linkStatus } = await attentionReport({ meetings })
+  const { groups, leads, sources, permits, linkStatus } = await attentionReport({ meetings })
   const moved = sources.filter((s) => s.status !== "unreachable")
   const total = new Set(groups.flatMap((g) => g.records.map((r) => r.key))).size
 
@@ -232,14 +236,23 @@ export async function printAttention(meetings) {
       console.log(`    ${String(ss.length).padStart(5)}  /issues/${slug}`)
     console.log()
   }
+  if (permits.items.length) {
+    const unknown = permits.items.filter((p) => !p.url).length
+    console.log(
+      `  PERMITS ON SITTINGS STILL TO COME -- ${permits.items.length} to check for a continuance` +
+        (unknown ? `, ${unknown} with no record id` : "") +
+        "\n",
+    )
+  }
   if (!total) {
-    if (!leads.length && !moved.length) console.log("  Nothing needs your attention.")
+    if (!leads.length && !moved.length && !permits.items.length)
+      console.log("  Nothing needs your attention.")
   } else {
     console.log(`  NEEDS YOUR ATTENTION -- ${total} record(s)\n`)
     for (const g of groups) console.log(`    ${String(g.records.length).padStart(5)}  ${g.title}`)
     console.log()
   }
-  if (total || leads.length || moved.length) {
+  if (total || leads.length || moved.length || permits.items.length) {
     console.log(`  Read and settle every one of them, with the document one click away:`)
     console.log(`    npm run dev   then   ${ATTENTION_URL}`)
   }
