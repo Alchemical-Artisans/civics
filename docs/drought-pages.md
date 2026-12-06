@@ -210,9 +210,15 @@ which bodies to consider, and the shapes drawn are always the NHD's own.
 ## Kenoza Lake's level
 
 **The page shows the city's own chart, and does not redraw it.**
-`excerpts/city-council-2026-09-15/drought-emergency-update/drought-chart.png`
-is the Water Department's figure as published, published in the excerpt store
-beside the PDF of the same chart that was already there, and rendered with
+`excerpts/city-council-2026-12-01/water-emergency-declaration-update/kenoza-chart.png`
+is the Water Department's figure as presented to the City Council on 1
+December 2026 -- a screenshot of HC Media's recording at 53:29, the city having
+posted no file of it -- and the picture links to that recording. It replaced
+`excerpts/city-council-2026-09-15/drought-emergency-update/drought-chart.png`,
+the September 15 chart, which is still what `kenoza-levels.ts` was read off;
+the December chart also renames the stages (Drought Watch, Level 1 Mild,
+Level 2 Significant, a Level 3 Critical line, Level 4 Emergency). Both are
+in the excerpt store and rendered with
 `Router.excerptFile` -- `excerpt()` appends `.pdf`, so a non-PDF needed a door
 of its own. It is the one `<img>` on the site served from the store rather than
 from the build; what that changed and did not change is `EXCERPT_ORIGIN`'s own
@@ -234,9 +240,8 @@ nothing is squeezed between two figures. A `flow-root` wrapper contains the
 float, the grid cell's own formatting context no longer being there to do it;
 without one the float runs on into the heading below.
 
-Even so the figure is well under its own 1650px and the fine axis labels
-cannot be read at this size, which is why the image links to the full-size
-copy, carries `cursor-zoom-in`, and says so in its caption.
+The December screenshot is 939px wide, so at half the page its axis labels
+are small; the caption names the recording and timestamp it came from.
 
 **Committed rather than hotlinked**, for the reason everything else here is:
 the build is offline and the reader's browser never talks to the city's

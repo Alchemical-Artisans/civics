@@ -4,16 +4,30 @@
 
   **Not redrawn here.** The level series exists only as this picture, so a
   chart of ours would be a reading of it rather than the measurement, and the
-  four coloured bands are the Water Department's own definition of each
-  drought stage. `$lib/kenoza-levels.ts` does read points back off it, by
-  pixel, for the figures the page states in prose -- but those carry their
-  method and their precision with them, and this is the thing they were read
-  from.
+  coloured bands are the Water Department's own definition of each drought
+  stage. `$lib/kenoza-levels.ts` reads points back off an earlier version of
+  it, by pixel -- the September 15 chart its `KENOZA_SOURCE` names -- but
+  those carry their method and their precision with them, and this is the
+  picture a reader is shown.
+
+  **The version shown is the newest the Water Department has presented**,
+  which is Robert Ward's update to the City Council of December 1, 2026
+  (agenda item 5.7, the Water Emergency Declaration Update). The city has not
+  posted it as a file: it is on screen in HC Media's recording of that
+  sitting, so the copy here is a screenshot of the recording at 53:29, and the
+  picture links to the recording rather than to a page of the city's. The
+  September chart's page on haverhillma.gov now redirects to the outdoor
+  water ban, which is a second reason not to link there.
+
+  The December chart is not the September one updated: its legend renames the
+  stages -- Drought Watch, Level 1 Mild Drought, Level 2 Significant Drought,
+  a Level 3 Critical Drought Line, and Level 4 Drought Emergency beneath it --
+  where the September chart's were Watch, Warning, Emergency and Critical.
+  The alt text describes the December chart's own labels.
 
   **Committed rather than hotlinked**, by way of `Router.excerptFile`: the
-  file is served from this site, so the page does not depend on an image the
-  city can move. `KENOZA_SOURCE` carries the city's own copy, the date it was
-  read and the chart's printed title, none of which this draws any more.
+  file is served from the excerpt store, so the page depends on neither the
+  recording staying up nor a frame of it being fetchable.
 
   **Where it sits is the caller's business**, so the figure takes a `class`
   and brings no layout of its own beyond `not-prose`. Floated beside a
@@ -21,51 +35,57 @@
   and that is a fact about the page rather than about the chart.
 -->
 <script lang="ts">
-  import { KENOZA_SOURCE } from "$lib/kenoza-levels"
   import { Router } from "$lib/router"
 
   let { class: className = "" }: { class?: string } = $props()
 
   /**
-   * The excerpt it is cut from: the Water Department's drought update to the
-   * City Council of September 15, 2026, whose pages are committed under
-   * `excerpts/`.
+   * The sitting it was presented at, and the item under which the excerpt is
+   * filed: Robert Ward's update on the Water Emergency Declaration.
    */
-  const MEETING = "city-council-2026-09-15"
-  const CHART = "drought-emergency-update/drought-chart.png"
+  const MEETING = "city-council-2026-12-01"
+  const CHART = "water-emergency-declaration-update/kenoza-chart.png"
+
+  /** HC Media's recording of the sitting; the chart is on screen at 53:29. */
+  const RECORDING =
+    "http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-december-01-2026"
+  const TIMESTAMP = "53:29"
 
   const file = Router.excerptFile(MEETING, CHART)
 </script>
 
 <figure class="not-prose {className}">
-  <!-- The picture links to the city's own page on the drought, where the city
-       publishes a chart of the lake's level: a reader who clicks a chart of
-       Haverhill's water is asking about Haverhill's water, and that page is
-       the city saying what it currently is, in its own words and over its own
-       name. It used to open our committed full-size copy, which answered a
-       narrower question: what do the axis labels say.
+  <!-- The picture links to the recording it was taken from, which is where a
+       reader can hear the Water Department explain it. `width` and `height`
+       are the file's own pixels, so the box is reserved before it loads and
+       nothing jumps; `h-auto w-full` scales it from there.
 
-       `width` and `height` are the file's own pixels, so the box is reserved
-       before it loads and nothing jumps; `h-auto w-full` scales it from
-       there. -->
-  <!-- The link is named for where it goes, because the picture's own alt is
+       The link is named for where it goes, because the picture's own alt is
        what names it otherwise: an `<a>` holding nothing but an `<img>` takes
-       the alt as its accessible name, so a screen reader announced a hundred
-       words describing bands and trend lines and never said the link opens
-       the city's page. The description stays on the image, where it belongs;
-       `aria-label` here is the destination. -->
+       the alt as its accessible name, so a screen reader would announce a
+       hundred words describing bands and trend lines and never say where the
+       link goes. The description stays on the image; `aria-label` here is
+       the destination. -->
   <a
-    href={KENOZA_SOURCE.page}
+    href={RECORDING}
     target="_blank"
     rel="external noopener noreferrer"
-    aria-label="Haverhill's water supply and drought information, where the city publishes this chart (opens in a new tab)"
+    aria-label="HC Media's recording of the City Council meeting of December 1, 2026, where the Water Department presented this chart at {TIMESTAMP} (opens in a new tab)"
   >
     <img
       src={file}
-      width="1650"
-      height="1275"
+      width="939"
+      height="744"
       class="h-auto w-full rounded-lg"
-      alt="The Water Department's chart of Kenoza Lake's level through {KENOZA_SOURCE.asOf}. The vertical axis is the lake level, against the calendar year. Four coloured bands set the drought stage at each date, deepening downward from the 5 to 10 percent Watch zone through Warning and Emergency to the Critical zone beneath them. Three lines are drawn: the 36-year average, peaking near 113 feet in May; the 2025 trend, peaking near 112.6 feet at the start of July and falling to about 102 by the end of December; and the current level, which rises only to about 105.7 in June before falling to a labelled 99.8 feet in mid-September, below the foot of every band."
+      alt="The Water Department's chart, Kenoza Lake Drought Stages with Current, 2025, and Average Levels, as presented to the City Council on December 1, 2026. The vertical axis is the lake level in feet, from 94 to 116, against the calendar year. Coloured bands set the drought stage at each date, deepening downward from Drought Watch through Level 1 Mild Drought and Level 2 Significant Drought to a Level 3 Critical Drought Line, with Level 4 Drought Emergency beneath it. Three lines are drawn: the 36-year average level, peaking near 113 feet in May; the 2025 level trend, peaking near 112.6 feet in mid-June and falling to about 102 by the end of December; and the current level, which rises only to about 105.7 in early June before falling to a labelled 97.2 feet at the start of December, inside the Level 4 Drought Emergency band."
     />
   </a>
+  <figcaption class="mt-1 text-xs text-slate-500">
+    Presented to the City Council on December 1, 2026 (<a
+      class="underline"
+      href={RECORDING}
+      target="_blank"
+      rel="external noopener noreferrer">recording, timestamp {TIMESTAMP}</a
+    >).
+  </figcaption>
 </figure>

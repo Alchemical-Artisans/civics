@@ -276,7 +276,7 @@
 <!-- The reservoirs as the Water Department now publishes them, reading by
      reading, kept current by `npm run reservoirs:update`. Cleared below the
      city's Kenoza chart rather than set beside it: that one is a picture of
-     the season to September, this one the emergency since, and the two
+     the whole year, this one the emergency since September, and the two
      floated together left the paragraphs between them a column too narrow
      to read. -->
 <ReservoirLevelChart class="clear-both mx-auto my-4 max-w-2xl" />

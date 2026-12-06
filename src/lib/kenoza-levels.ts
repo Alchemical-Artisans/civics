@@ -116,8 +116,10 @@ export const KENOZA_LEVELS: LakeLevelYear[] = [
 export const KENOZA_SOURCE = {
   title: "Kenoza Lake Drought Stages with Current, 2025, and Average Levels",
   /**
-   * The city's own page on the drought, which is where it publishes a chart
-   * of the lake's level -- and so what the picture on `/issues/drought` links to.
+   * The city's own page on the drought, which is where it published this
+   * chart of the lake's level. It now redirects to the outdoor water ban, and
+   * the picture on `/issues/drought` is the newer chart of December 1 instead
+   * (`KenozaLevelChart.svelte`); this is the provenance of the readings here.
    * `url` below is the image file itself, which is a file rather than a page:
    * it says nothing about when the city put it there or what it said at the
    * time, and a reader sent to a `.png` has nowhere to go next.
