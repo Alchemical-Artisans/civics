@@ -50,15 +50,22 @@ const VOID = new Set(["img", "br", "hr", "input", "path", "meta", "link"])
 const SKIPPED = new Set(["figure", "svg", "script", "style", "svelte:head"])
 
 /**
- * An `href` as it should be stored. A literal is kept; the one expression the
- * page uses, `{Router.reference("file")}`, becomes `ref:file` so the history
- * page can resolve it against the site's own base the way the article does.
+ * An `href` as it should be stored. A literal is kept; the two expressions the
+ * pages use become addresses the history page can resolve against the site's
+ * own base the way the article does: `{Router.reference("file")}` is
+ * `ref:file`, and `{Router.meetingItem("meeting", "item")}` -- a guide
+ * pointing at an agenda item it discusses -- is `item:meeting/item`. Without
+ * the second, such a link was dropped and its words kept as plain text.
  */
 function hrefOf(attributes) {
   const literal = attributes.match(/\shref\s*=\s*"([^"]*)"/)
   if (literal) return decode(literal[1])
   const reference = attributes.match(/\shref\s*=\s*\{\s*Router\.reference\(\s*"([^"]+)"\s*\)\s*\}/)
-  return reference ? `ref:${reference[1]}` : null
+  if (reference) return `ref:${reference[1]}`
+  const item = attributes.match(
+    /\shref\s*=\s*\{\s*Router\.meetingItem\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,?\s*\)\s*\}/,
+  )
+  return item ? `item:${item[1]}/${item[2]}` : null
 }
 
 const collapse = (text) => text.replace(/\s+/g, " ").trim()

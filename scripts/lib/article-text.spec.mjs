@@ -51,6 +51,18 @@ describe("articleBlocks", () => {
     expect(block.text).toBe("[sheet](ref:a.xlsx)")
   })
 
+  it("resolves a link to an agenda item, however it is wrapped", () => {
+    const [block] = articleBlocks(`<p>discussing <a
+    href={Router.meetingItem(
+      "city-council-2026-12-08",
+      "moratoriums",
+    )}>a moratorium</a
+  > soon</p>`)
+    expect(block.text).toBe(
+      "discussing [a moratorium](item:city-council-2026-12-08/moratoriums) soon",
+    )
+  })
+
   it("resolves a record named once in the script, bare or with a page", () => {
     const blocks = articleBlocks(`<script lang="ts">
   const PACKET = Router.reference("dir/packet.pdf")
