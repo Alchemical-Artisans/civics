@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T20:06:55.293Z",
+  "generatedAt": "2026-12-08T02:55:10.997Z",
   "rules": [
     {
       "board": "City Council",
@@ -255,50 +255,6 @@
         }
       ],
       "time": "7:15 PM"
-    },
-    {
-      "board": "License Commission",
-      "source": "https://www.haverhillma.gov/government/boards-committees-and-commissions/license-commission/",
-      "year": 2026,
-      "heading": "CALENDAR OF MEETINGS FOR 2026",
-      "sittings": [
-        {
-          "date": "2026-01-08"
-        },
-        {
-          "date": "2026-02-05"
-        },
-        {
-          "date": "2026-03-05"
-        },
-        {
-          "date": "2026-04-02"
-        },
-        {
-          "date": "2026-05-07"
-        },
-        {
-          "date": "2026-06-04"
-        },
-        {
-          "date": "2026-07-02"
-        },
-        {
-          "date": "2026-08-06"
-        },
-        {
-          "date": "2026-09-03"
-        },
-        {
-          "date": "2026-10-01"
-        },
-        {
-          "date": "2026-11-05"
-        },
-        {
-          "date": "2026-12-03"
-        }
-      ]
     },
     {
       "board": "Planning Board",
