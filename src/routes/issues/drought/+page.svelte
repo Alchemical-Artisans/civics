@@ -645,6 +645,31 @@
   >
 </h3>
 
+<!-- The city's own drawing of a radial collector well, from its 2016
+     handout "Meeting Water Supply Needs Now and into the Future", floated
+     left of this section's paragraphs the way the USGS figure is above.
+     Extracted from that PDF at its embedded resolution rather than taken
+     from a screenshot: the same diagram circulates without its "VERTICAL
+     CAISSON" label, and the city's copy is both the sharper one and the one
+     with a source to cite. Served from here so the page does not depend on
+     the city keeping a ten-year-old PDF up; the figure opens it. -->
+<figure class="not-prose mb-3 w-full sm:float-left sm:mt-1 sm:mr-6 sm:mb-2 sm:w-2/5 sm:max-w-sm">
+  <a
+    href="https://www.haverhillma.gov/media/lkbnzone/meetingwatersupplyneeds.pdf"
+    target="_blank"
+    rel="external noopener noreferrer"
+    aria-label="Meeting Water Supply Needs Now and into the Future, the City of Haverhill handout this diagram comes from, PDF (opens in a new tab)"
+  >
+    <img
+      src={Router.reference("radial-collector-well-diagram.jpg")}
+      width="666"
+      height="438"
+      class="h-auto w-full"
+      alt="Cross-section of a radial collector well beside the Merrimack River. A vertical caisson stands on the riverbank, sunk through sand to bedrock and filled with water, with a pipe at its top labelled To Treatment Plant. From its foot, screen laterals run out through the sand beneath the river."
+    />
+  </a>
+</figure>
+
 <p>
   The city is building a <a
     href="https://www.haverhillma.gov/living-here/projects-of-public-interest/temporary-water-supply-connection-radial-collector-well/"
