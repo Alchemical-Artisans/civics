@@ -536,7 +536,8 @@ Old versions carry `noindex`, so a search does not land a reader on one.
 ## The Water Supply Plan map
 
 **Redrawn, not shown as a picture.** The City Engineering Division's "Water
-Supply Plan" map of 1 December 2026 draws the proposed pipeline from the
+Supply Plan" map of 1 December 2026 -- on screen at 1:09:31 of HC Media's
+recording of that day's Council sitting -- draws the proposed pipeline from the
 radial collector well and test well site at 309 East Broadway to Millvale
 Reservoir, and the existing main from the Millvale pump station to Kenoza.
 The Merrimack River section draws the same pipes with `ShapeMap` over the

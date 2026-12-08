@@ -819,6 +819,18 @@
       caption="Pipelines traced from the City of Haverhill Engineering Division's Water Supply Plan, December 1, 2026; lakes from USGS"
     />
   </div>
+  <!-- Where the city's map was shown, so a reader can check the tracing
+       against it: on screen in HC Media's recording of the Council's
+       sitting of December 1, 2026. ShapeMap's own caption is plain text,
+       so the link sits under it. -->
+  <p class="mt-1 text-xs text-slate-500">
+    Presented to the City Council on December 1, 2026 (<a
+      class="underline"
+      href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-december-01-2026"
+      target="_blank"
+      rel="external noopener noreferrer">recording, timestamp 1:09:31</a
+    >).
+  </p>
 </figure>
 
 <h3 id="emergency-petition">
