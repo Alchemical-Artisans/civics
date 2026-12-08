@@ -310,7 +310,7 @@
   },
   "1d081ec": {
     "url": "https://www.npr.org/2020/06/24/882683463/the-computer-got-it-wrong-how-facial-recognition-led-to-a-false-arrest-in-michig",
-    "status": "unreachable",
+    "status": "ignored",
     "md5": "f27dc99108bfe4e11861e14a3816f12c",
     "checked": "2026-12-02",
     "since": "2026-12-02",

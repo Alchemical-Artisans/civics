@@ -158,12 +158,10 @@
   },
   "ba795ce": {
     "url": "https://www.haverhillma.gov/living-here/waterwastewater-services/water-supplydrought-information/",
-    "status": "changed",
-    "md5": "05853807b6bcf86f7f06b455a0188d07",
+    "status": "ok",
+    "md5": "f22e9f68edfd08de64cddfdccc7599cb",
     "checked": "2026-12-04",
     "since": "2026-11-22",
-    "current": "f22e9f68edfd08de64cddfdccc7599cb",
-    "changed": "2026-11-27",
     "reader": 2
   },
   "c80fff3": {
