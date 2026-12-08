@@ -17,8 +17,10 @@
   import { Router } from "$lib/router"
   import { qrPath } from "$lib/qr"
   import ShapeMap from "$lib/ShapeMap.svelte"
+  import type { Shape } from "$lib/map"
   import { COUNT_WORD, supplyAreas } from "$lib/water-supply-map"
   import waterBodies from "$lib/data/water-bodies.json"
+  import { EXISTING, INTO_MILLVALE, PROPOSED, PUMP_STATION, WELL_SITE } from "./water-supply-plan"
 
   let { data } = $props()
 
@@ -30,6 +32,22 @@
   // MassDEP's emergency declaration and order of 18 November 2026, with its
   // cover letter. The city hosts it on its CDN, but a copy of ours means the
   // two paragraphs resting on it do not depend on the city keeping it there.
+  /**
+   * Kenoza and Millvale, the two lakes the Water Supply Plan's pipes join.
+   * Only Kenoza is labelled: Millvale is small at this scale and its name
+   * landed on the pump station's, so it names itself on hover instead.
+   */
+  const planLakes = waterBodies.bodies
+    .filter((b) => b.name === "KENOZA LAKE" || b.name === "MILLVALE RES.")
+    .map((b) => ({
+      id: b.name,
+      shape: b.shape as Shape,
+      name: b.name === "KENOZA LAKE" ? "Kenoza Lake" : "Millvale Reservoir",
+      label: b.name === "KENOZA LAKE" ? "Kenoza Lake" : undefined,
+      fill: "#0284c7",
+      opacity: 0.45,
+    }))
+
   const EMERGENCY_ORDER = Router.reference("haverhill-3128000-uao-edec-wma-2026-11-18.pdf")
   const sharedUrl = Router.absolute("/issues/drought")
   const description = "An in-depth evidence based guide to the drought in Haverhill."
@@ -651,7 +669,9 @@
      Extracted from that PDF at its embedded resolution rather than taken
      from a screenshot: the same diagram circulates without its "VERTICAL
      CAISSON" label, and the city's copy is both the sharper one and the one
-     with a source to cite. Served from here so the page does not depend on
+     with a source to cite. Its transparency mask is applied over white and
+     the drop shadow cropped off, which `pdfimages` alone leaves as a black
+     frame. Served from here so the page does not depend on
      the city keeping a ten-year-old PDF up; the figure opens it. -->
 <figure class="not-prose mb-3 w-full sm:float-left sm:mt-1 sm:mr-6 sm:mb-2 sm:w-2/5 sm:max-w-sm">
   <a
@@ -662,8 +682,8 @@
   >
     <img
       src={Router.reference("radial-collector-well-diagram.jpg")}
-      width="666"
-      height="438"
+      width="634"
+      height="406"
       class="h-auto w-full"
       alt="Cross-section of a radial collector well beside the Merrimack River. A vertical caisson stands on the riverbank, sunk through sand to bedrock and filled with water, with a pipe at its top labelled To Treatment Plant. From its foot, screen laterals run out through the sand beneath the river."
     />
@@ -742,6 +762,64 @@
   <a href={EMERGENCY_ORDER}>a strongly worded letter</a> explaining how detrimental this step would be,
   comparing the situation to Flint, Michigan.
 </p>
+
+<!-- The City Engineering Division's "Water Supply Plan" of December 1,
+     2026, redrawn over the street map rather than shown as the picture it
+     is: the pipes are the point, and on our map a reader can zoom in to see
+     which street a pipe runs under. `water-supply-plan.ts` has how the
+     city's map was fitted to the ground and how far to trust each line.
+     Cleared below the radial collector well diagram floated at the top of
+     the section. -->
+<figure class="not-prose clear-both my-4">
+  <div class="h-[28rem]">
+    <ShapeMap
+      title="The City of Haverhill's Water Supply Plan: a proposed pipeline from the radial collector well and test well site at 309 East Broadway to Millvale Reservoir, and the existing main from the Millvale pump station to Kenoza Lake"
+      bounds={[-71.0575, 42.7745, -71.0225, 42.7965]}
+      areas={planLakes}
+      lines={[
+        {
+          points: EXISTING,
+          name: "Existing main, Millvale pump station to Kenoza Lake",
+          label: "Existing Main",
+          colour: "#0f172a",
+        },
+        {
+          points: PROPOSED,
+          name: "Proposed pipeline, East Broadway and Millvale Road from the well site to Millvale Reservoir",
+          label: "Proposed Pipeline",
+          dashed: true,
+          colour: "#0f172a",
+        },
+        {
+          points: INTO_MILLVALE,
+          name: "Proposed pipeline, into Millvale Reservoir",
+          dashed: true,
+          colour: "#0f172a",
+        },
+      ]}
+      markers={[
+        {
+          lon: WELL_SITE[0],
+          lat: WELL_SITE[1],
+          name: "Radial collector well and test well site, 309 East Broadway",
+          label: "RCW and Test Well Site",
+          href: "https://www.haverhillma.gov/living-here/projects-of-public-interest/temporary-water-supply-connection-radial-collector-well/",
+          external: true,
+        },
+        {
+          lon: PUMP_STATION[0],
+          lat: PUMP_STATION[1],
+          name: "Existing Millvale pump station",
+          label: "Millvale Pump Station",
+        },
+      ]}
+      width={640}
+      height={448}
+      hoverLabel
+      caption="Pipelines traced from the City of Haverhill Engineering Division's Water Supply Plan, December 1, 2026; lakes from USGS"
+    />
+  </div>
+</figure>
 
 <h3 id="emergency-petition">
   Emergency Petition<a

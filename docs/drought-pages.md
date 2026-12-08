@@ -532,3 +532,23 @@ by shared words (at least 40%) without crossing, so an edited paragraph shows
 as one edit with its words struck and inserted, and a rewritten one as a
 removal and an addition. `<del>` and `<ins>` carry it, not colour alone.
 Old versions carry `noindex`, so a search does not land a reader on one.
+
+## The Water Supply Plan map
+
+**Redrawn, not shown as a picture.** The City Engineering Division's "Water
+Supply Plan" map of 1 December 2026 draws the proposed pipeline from the
+radial collector well and test well site at 309 East Broadway to Millvale
+Reservoir, and the existing main from the Millvale pump station to Kenoza.
+The Merrimack River section draws the same pipes with `ShapeMap` over the
+street map, which a reader can zoom to see which street a pipe runs under.
+`ShapeMap` lines take `dashed` and `colour` for it: dashed is proposed, the
+way the city's map draws it.
+
+**The city's map was fitted to the ground by the proposed pipeline**, which
+the city's radial collector well page says runs along Millvale Road. Its
+dashed line follows OpenStreetMap's East Broadway and Millvale Road at about
+4.4 metres a pixel, matching the map's own scale bar. That fit then lands the
+existing main on Millvale Road north of the pump station, which the fit was
+not made from. `src/routes/issues/drought/water-supply-plan.ts` gives each
+line's provenance and how far to trust it: road geometry where the pipe
+follows a road, pixel readings off the city's map where it does not.

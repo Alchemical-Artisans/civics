@@ -66,6 +66,13 @@
     name: string
     /** The short text drawn at its middle, if any. */
     label?: string
+    /**
+     * Drawn in dashes: something planned rather than built, the way an
+     * engineering plan draws a proposed pipe against an existing one.
+     */
+    dashed?: boolean
+    /** The run's colour, where red -- a street an ordinance names -- is wrong. */
+    colour?: string
   }
 
   interface Marker {
@@ -395,7 +402,19 @@
         <g class="street" role="img" aria-label={line.name}>
           <title>{line.name}</title>
           <path class="casing" {d} fill="none" stroke-width={live ? 12 : unit * 1.8} />
-          <path class="run" {d} fill="none" stroke-width={live ? 8 : unit * 1.2} />
+          <path
+            class="run"
+            {d}
+            fill="none"
+            style:stroke={line.colour}
+            stroke-width={live ? 8 : unit * 1.2}
+            stroke-dasharray={line.dashed
+              ? live
+                ? "14 12"
+                : `${unit * 2} ${unit * 1.8}`
+              : undefined}
+            stroke-linecap={line.dashed ? "butt" : undefined}
+          />
         </g>
       {/each}
 
