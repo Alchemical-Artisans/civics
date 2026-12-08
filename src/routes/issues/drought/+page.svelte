@@ -134,7 +134,7 @@
 </div>
 
 <p>
-  Recently, Haverhill's water supply <a
+  In September, Haverhill's water supply <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
     target="_blank"
     rel="external noopener noreferrer">entered the status Critical Drought (timestamp 29:17)</a
@@ -143,14 +143,19 @@
     href="https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/evpcyauo/26-sept-15-drought-emergency-powerpoint.pptx"
     target="_blank"
     rel="external noopener noreferrer">slide 13</a
-  >). This page provides a summary of information that's been shared and an analysis of concerns
-  that have been raised to make it easier for people to understand what's going on.
+  >) and Kenoza Lake is currently at the
+  <a
+    href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects/frequently-asked-questions#23.Howlowarethereservoirs%3F"
+    target="_blank"
+    rel="external noopener noreferrer">lowest level on record</a
+  >. This page provides a summary of information that's been shared and an analysis of concerns that
+  have been raised to make it easier for people to understand what's going on.
 </p>
 
 <p>
   This site is not affiliated with the city of Haverhill and nothing here should be regarded as an
   official statement by the city. Members of the city were consulted in the development of this
-  page, any information they provide which isn't publicly available has been made available where it
+  page; any information they provided that isn't publicly available has been made available where it
   is relevant.
 </p>
 
@@ -159,13 +164,13 @@
     href="https://ecode360.com/52046353"
     target="_blank"
     rel="external noopener noreferrer">level of Kenoza Lake</a
-  >, with
+  >. If we receive no rain,
   <a
     href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects"
     target="_blank"
     rel="external noopener noreferrer">current projections</a
-  > having the city running out of water in March of 2027. Steps taken to artificially increase this level
-  which do not either reduce demand or increase supply therefore solve the symptom rather than the problem.
+  > estimate the city will run out of water in about four months. As a result, the city is taking drastic
+  steps to avoid running out of water entirely.
 </p>
 
 <!-- Read off the headings below at build time; see `$lib/contents`. A
@@ -212,13 +217,49 @@
 </h3>
 
 <p>
-  Round Pond is also an available source of water, but is technically part of Kenoza's watershed. If
-  it were drained, it would <a
+  Round Pond is an additional source of water, but is technically part of Kenoza's watershed. If it
+  were drained, it would <a
     href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects#5.RoundPond"
     target="_blank"
     rel="external noopener noreferrer">supply the city for 18 days</a
   >. It is also currently extremely shallow, which makes it difficult to install temporary pumping
-  equipment.
+  equipment. Despite these challenges, the city is moving forward with
+  <a
+    href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-december-01-2026"
+    target="_blank"
+    rel="external noopener noreferrer">pumping several feet from this supply (timestamp 1:31:39)</a
+  >.
+</p>
+
+<h3 id="millvale-reservoir">
+  Millvale Reservoir<a
+    class="heading-anchor"
+    href="#millvale-reservoir"
+    aria-label="Link to this section">#</a
+  >
+</h3>
+
+<p>
+  The pumps connected to our bodies of water have limited capacity, so with too much rainfall the
+  reservoirs have the potential to overflow. This is particularly true of Millvale Reservoir, which
+  is <a
+    href="http://haverhillcommunitytv.org/video/haverhill-city-council-planning-development-meeting-march-30-2026"
+    target="_blank"
+    rel="external noopener noreferrer"
+    >relatively small and has a large watershed (timestamp 22:43)</a
+  >.
+</p>
+
+<p>
+  In addition, Millvale's dam is old and has several leaks. The city has plans to rehabilitate or
+  replace this dam, but
+  <a
+    href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-december-01-2026"
+    target="_blank"
+    rel="external noopener noreferrer"
+    >would have to drain the reservoir to do so (timestamp 1:33:34)</a
+  >. This is obviously not an option with our water supply so limited, so this project cannot begin
+  until we are no longer in a drought.
 </p>
 
 <h3 id="precipitation">
@@ -271,19 +312,9 @@
 <KenozaLevelChart class="mb-3 w-full sm:float-left sm:mt-1 sm:mr-6 sm:mb-2 sm:w-1/2 sm:max-w-2xl" />
 
 <p>
-  The pumps connected to these bodies of water have limited capacity, and with too much rainfall
-  they have the potential to overflow. This is particularly true of Millvale Reservoir, which is <a
-    href="http://haverhillcommunitytv.org/video/haverhill-city-council-planning-development-meeting-march-30-2026"
-    target="_blank"
-    rel="external noopener noreferrer"
-    >relatively small and has a large watershed (timestamp 22:43)</a
-  >.
-</p>
-
-<p>
-  When snow melts in the Spring, this runs into our water supply as much as possible. This helps
-  replenish Kenoza in the Spring, but if it melts too quickly it's subject to the same limitations
-  as heavy rainfall. Snowfall melted quickly this year, which <a
+  When snow melts, it runs into our water supply as much as possible. This helps replenish Kenoza in
+  the spring, but if it melts too quickly it's subject to the same limitations as heavy rainfall.
+  Snowfall melted quickly this year, which <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
     target="_blank"
     rel="external noopener noreferrer"
@@ -325,10 +356,19 @@
 
 <p>
   It should also be noted that these dams create new pools, but they probably don't limit the supply
-  all that much. The drought is a result of decreased water coming into the system, removing these
-  dams would only have a one time increase to what's in the lake. One way to think about this is
+  all that much. The drought is a result of decreased water coming into the system; removing these
+  dams would only give a one-time increase to what's in the lake. One way to think about this is
   that the water behind a beaver dam is like a full tub; if you pour a bottle of water into the tub
   then a bottle's worth of water would overflow.
+</p>
+
+<p>
+  Even with all of these reasons not to breach dams, the city is desperate enough to replenish
+  Kenoza that <a
+    href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-december-01-2026"
+    target="_blank"
+    rel="external noopener noreferrer">it's seeking approval to breach them (timestamp 1:33:20)</a
+  >.
 </p>
 
 <h3 id="new-hampshire-drawdown">
@@ -372,24 +412,24 @@
 </h2>
 
 <p>
-  Haverhill consumes approximately 6 million gallons of water a day. In dry years, this goes up
-  significantly during the summer, when we had all of that rainfall in 2023 <a
+  Haverhill consumes approximately 5.5 million gallons of water a day. In dry years, this goes up
+  significantly during the summer; when we had all of that rainfall in 2023, <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
     target="_blank"
     rel="external noopener noreferrer"
-    >we used 204 million gallons less than 2022 (timestamp 44:19)</a
+    >we used 204 million gallons less than in 2022 (timestamp 44:19)</a
   >
   (<a
     href="https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/evpcyauo/26-sept-15-drought-emergency-powerpoint.pptx"
     target="_blank"
     rel="external noopener noreferrer">slide 12</a
-  >) which was considerably more dry.
+  >, which was considerably drier.
 </p>
 
 <WaterUsageChart days={WATER_USAGE} />
 
 <h3 id="industry-commercial-use">
-  Industry/Commercial Use<a
+  Industrial/Commercial Use<a
     class="heading-anchor"
     href="#industry-commercial-use"
     aria-label="Link to this section">#</a
@@ -401,14 +441,14 @@
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
     target="_blank"
     rel="external noopener noreferrer">heavy industry use (timestamp 1:18:41)</a
-  >, in 2025
+  >; in 2025,
   <a href={Router.reference("cy25-water-usage.xlsx")}>51.06% of our total water usage</a> was from
-  that and commercial sectors. The
+  the industrial and commercial sectors. The
   <a
     href="https://www.epa.gov/sustainability/lean-water-toolkit-chapter-2"
     target="_blank"
     rel="external noopener noreferrer">nationwide average for these is 29%</a
-  >, which means our community is burdened with 1.38 million gallons per day more than other
+  >, which means our community is burdened with 1.21 million gallons per day more than other
   communities our size. It was
   <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
@@ -416,15 +456,7 @@
     rel="external noopener noreferrer"
     >implied in the September drought update that voluntary conservation has not had a significant
     impact (timestamp 1:19:14)</a
-  >
-  and
-  <a
-    href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
-    target="_blank"
-    rel="external noopener noreferrer"
-    >the council requested that tiered pricing be presented (timestamp 1:32:20)</a
-  >; the date they requested has passed with no updates, so it is unclear if any progress has been
-  made on this change.
+  >.
 </p>
 
 <p>
@@ -467,14 +499,14 @@
 
 <p>
   As you can see, reclamation systems do save a lot of water, but even with those in place they
-  still use significantly more than self service washing. In that situation, reclamation isn't
+  still use significantly more than self-service washing. In that situation, reclamation isn't
   possible because of activities like changing oil in the bays which would damage the filters. It's
-  possible that the equipment available for self service translates to significant conservation, but
+  possible that the equipment available for self-service translates to significant conservation, but
   it's difficult to compare to home washing because most sources estimating that usage are biased.
 </p>
 
 <p>
-  Another visible commercial use is golf courses, which are explicitly exempted since it is
+  Another visible commercial use is golf courses, which are explicitly exempted since watering is
   considered a core function of their business (<a
     href="https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/evpcyauo/26-sept-15-drought-emergency-powerpoint.pptx"
     target="_blank"
@@ -557,8 +589,8 @@
   hand, <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-planning-development-meeting-march-30-2026"
     target="_blank"
-    rel="external noopener noreferrer">Crystal Lake is spring fed (timestamp 19:23)</a
-  > so if it's in that watershed it's extremely likely to be influencing drought conditions.
+    rel="external noopener noreferrer">Crystal Lake is spring-fed (timestamp 19:23)</a
+  >, so if a well is in that watershed it's extremely likely to be influencing drought conditions.
 </p>
 
 <h3 id="new-apartment-buildings">
@@ -582,7 +614,7 @@
     target="_blank"
     rel="external noopener noreferrer">slides 10 and 11</a
   >). By only measuring the usage of some of those developments, though, it's difficult to see if
-  that information is comprehensive enough to fully represent the added strain this represents.
+  that information is comprehensive enough to fully represent the added strain on our supply.
 </p>
 
 <p>
@@ -592,14 +624,14 @@
     target="_blank"
     rel="external noopener noreferrer">population information from the census</a
   >
-  with general usage statistics. There were 1040 new residents added to the city in the last five years
-  (difference between highest and lowest population years, 68,416 - 67,376), and each of these use approximately
+  with general usage statistics. There were 1,040 new residents added to the city in the last five years
+  (difference between highest and lowest population years, 68,416 - 67,376), and each of these uses approximately
   <a
     href="https://www.mass.gov/info-details/public-water-supply-tools-resources-performance-standards"
     target="_blank"
     rel="external noopener noreferrer">51 gallons a day</a
-  >. This translates to 39,780 gallons (1040 * 51 gallons), which is 0.884% of our overall usage
-  (39,780 gallons / 6,000,000 gallons).
+  >. This translates to 53,040 gallons (1,040 * 51 gallons), which is 0.964% of our overall usage
+  (53,040 gallons / 5,500,000 gallons).
 </p>
 
 <PopulationChart years={POPULATION} />
@@ -630,6 +662,17 @@
     >.
   </li>
 </ul>
+
+<p>
+  Despite the limited impact, the city will be discussing
+  <a
+    href={Router.meetingItem(
+      "city-council-2026-12-08",
+      "building-permit-and-water-connection-moratoriums",
+    )}>a moratorium on building permits and water connections</a
+  >
+  on December 8th.
+</p>
 
 <h2 id="city-response">
   City Response<a class="heading-anchor" href="#city-response" aria-label="Link to this section"
@@ -720,19 +763,19 @@
   <a
     href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects#4.PermanentRadialCollectorWell%E2%80%93MerrimackRiver"
     target="_blank"
-    rel="external noopener noreferrer">April of 2027 and completed July of 2028</a
+    rel="external noopener noreferrer">April of 2027 and be completed in July of 2028</a
   >. The geologic properties beneath the river make this location
   <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-june-2-2026"
     target="_blank"
     rel="external noopener noreferrer">uniquely suited for collection (timestamp 15:11)</a
   >, but obtaining it was somewhat challenging. The owner was not willing to sell the portion of
-  land the city needed for this project, and on March 10th City Council
+  land the city needed for this project, and on March 10th, City Council
   <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-march-10-2026"
     target="_blank"
     rel="external noopener noreferrer">pushed back on the use of eminent domain (timestamp 39:00)</a
-  >. The city was then able to negotiate a more friendly taking of the full property which was
+  >. The city was then able to negotiate a friendlier taking of the full property which was
   <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-june-2-2026"
     target="_blank"
@@ -745,31 +788,14 @@
   >, when the property was originally identified and a loan order approved by the council.
 </p>
 
-<p>
-  On November 17, 2026, the <a
-    href="https://www.haverhillma.gov/news/posts/haverhill-mayor-takes-proactive-steps-to-address-water-supply-emergency/"
-    target="_blank"
-    rel="external noopener noreferrer">city announced</a
-  >
-  that, in addition to drawing from a test well they had set up as part of the radial collector well permitting
-  process (<a
-    href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects#2.TemporaryEmergencyWaterSupply%E2%80%93EastBroadwayTestWell"
-    target="_blank"
-    rel="external noopener noreferrer">limited to 600,000 gallons per day</a
-  >), they were seeking emergency approval to draw water directly from the Merrimack. This will
-  involve extensive testing and approvals, but if they are able to clear those hurdles this will be
-  pumped into Millvale Reservoir. MassDEP responded with
-  <a href={EMERGENCY_ORDER}>a strongly worded letter</a> explaining how detrimental this step would be,
-  comparing the situation to Flint, Michigan.
-</p>
-
 <!-- The City Engineering Division's "Water Supply Plan" of December 1,
      2026, redrawn over the street map rather than shown as the picture it
      is: the pipes are the point, and on our map a reader can zoom in to see
      which street a pipe runs under. `water-supply-plan.ts` has how the
      city's map was fitted to the ground and how far to trust each line.
-     Cleared below the radial collector well diagram floated at the top of
-     the section. -->
+     Between the radial collector well, whose site and pipeline it shows,
+     and drawing from the river itself; cleared below the well diagram
+     floated at the top of the section. -->
 <figure class="not-prose clear-both my-4">
   <div class="h-[28rem]">
     <ShapeMap
@@ -833,6 +859,39 @@
   </p>
 </figure>
 
+<p>
+  On November 17, 2026, the <a
+    href="https://www.haverhillma.gov/news/posts/haverhill-mayor-takes-proactive-steps-to-address-water-supply-emergency/"
+    target="_blank"
+    rel="external noopener noreferrer">city announced</a
+  >
+  that, in addition to drawing from a test well they had set up as part of the radial collector well permitting
+  process (<a
+    href="https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects#2.TemporaryEmergencyWaterSupply%E2%80%93EastBroadwayTestWell"
+    target="_blank"
+    rel="external noopener noreferrer">limited to 600,000 gallons per day</a
+  >), they were seeking emergency approval to draw water directly from the Merrimack. This will
+  involve extensive testing and approvals, but if they are able to clear those hurdles the water
+  will be pumped into Millvale Reservoir. MassDEP responded with
+  <a href={EMERGENCY_ORDER}>a strongly worded letter</a> explaining how detrimental this step would
+  be, comparing the situation to Flint, Michigan. The city's interpretation of the letter is more
+  positive, though,
+  <a
+    href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-december-01-2026"
+    target="_blank"
+    rel="external noopener noreferrer"
+    >saying it wasn't expressly forbidden and that it provides a pathway to approval (timestamp
+    1:06:50)</a
+  >.
+  <a
+    href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-december-01-2026"
+    target="_blank"
+    rel="external noopener noreferrer"
+    >This option is being explored as a last resort (timestamp 1:16:50)</a
+  >, but approval of a new water source takes time and this process needs to be started so it is an
+  option if we get to that point.
+</p>
+
 <h3 id="emergency-petition">
   Emergency Petition<a
     class="heading-anchor"
@@ -853,12 +912,12 @@
 
 <p>
   As mentioned earlier, we will soon have the ability to obtain water from Methuen. This will ensure
-  that if decreased rainfall occurs for the next couple years, demand of the city will continue to
-  be met. This will be <a
+  that if rainfall stays low for the next couple of years, the city's demand will continue to be
+  met. This will be <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
     target="_blank"
     rel="external noopener noreferrer">more expensive than using our own supply (timestamp 58:30)</a
-  >, though, although the exact impact on water rates has not been provided.
+  >, although the exact impact on water rates has not been provided.
 </p>
 
 <p>
@@ -890,7 +949,7 @@
 </h3>
 
 <p>
-  On October 6th, Haverhill approved <a
+  On October 6th, City Council approved <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-october-6-2026"
     target="_blank"
     rel="external noopener noreferrer"
@@ -916,8 +975,15 @@
     target="_blank"
     rel="external noopener noreferrer"
     >investigate tiered rates in mid-September (timestamp 1:32:20)</a
-  > during the drought update. These will hopefully curtail industry/commercial usage, but if they don't
+  >
+  during the drought update. These will hopefully curtail industry/commercial usage, but if they don't
   they will at least offset the costs associated with pulling water from Methuen or building the Radial
-  Collector Well. These could be implemented immediately once that investigation is complete, although
-  no further update has been provided on this change.
+  Collector Well. These could be implemented immediately once that investigation is complete. Unfortunately,
+  the results of that investigation have never been discussed, and
+  <a
+    href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-december-01-2026"
+    target="_blank"
+    rel="external noopener noreferrer"
+    >the only update we've received thus far is that it's "on the horizon" (timestamp 1:44:31)</a
+  >.
 </p>
