@@ -138,23 +138,19 @@
   },
   "212be8d": {
     "url": "https://www.haverhillma.gov/living-here/projects-of-public-interest/methuen-water-connection/",
-    "status": "changed",
-    "md5": "5dd36e22e0548129fc9218a45cb989f8",
+    "status": "ok",
+    "md5": "a7dc3f1e0734171b8558782fcaa45f05",
     "checked": "2026-12-07",
     "reader": 2,
-    "since": "2026-12-02",
-    "current": "a7dc3f1e0734171b8558782fcaa45f05",
-    "changed": "2026-12-07"
+    "since": "2026-12-02"
   },
   "e495c07": {
     "url": "https://www.haverhillma.gov/living-here/projects-of-public-interest/temporary-water-supply-connection-radial-collector-well/",
-    "status": "changed",
-    "md5": "8b91e59ae4224da60c390b2f414c3a2d",
+    "status": "ok",
+    "md5": "a99b3d647a1ec8d630126fc814de9392",
     "checked": "2026-12-07",
     "reader": 2,
-    "since": "2026-12-02",
-    "current": "a99b3d647a1ec8d630126fc814de9392",
-    "changed": "2026-12-07"
+    "since": "2026-12-02"
   },
   "67a5f46": {
     "url": "https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects",
