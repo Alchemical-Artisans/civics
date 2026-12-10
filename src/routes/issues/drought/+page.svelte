@@ -911,9 +911,14 @@
 </h3>
 
 <p>
-  As mentioned earlier, we will soon have the ability to obtain water from Methuen. This will ensure
-  that if rainfall stays low for the next couple of years, the city's demand will continue to be
-  met. This will be <a
+  As mentioned earlier, we will soon have the ability to obtain water from Methuen. The connection
+  will be made <a
+    href="https://www.facebook.com/share/v/1FndbVQKTS/"
+    target="_blank"
+    rel="external noopener noreferrer">along 110</a
+  >, and this will ensure that if rainfall stays low for the next couple of years, the city's demand
+  will continue to be met. This will be
+  <a
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-15-2026"
     target="_blank"
     rel="external noopener noreferrer">more expensive than using our own supply (timestamp 58:30)</a
