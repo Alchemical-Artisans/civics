@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T02:55:10.997Z",
+  "generatedAt": "2026-12-12T15:30:03.906Z",
   "rules": [
     {
       "board": "City Council",
@@ -455,8 +455,8 @@
     {
       "board": "Conservation Commission",
       "date": "2026-12-10",
-      "title": "Haverhill Conservation Commission Meeting Revised",
-      "url": "https://events.haverhillma.gov/default/Detail/2026-12-10-1915-Haverhill-Conservation-Commission-Meeting-Revised2",
+      "title": "Conservation Commission Agenda REVISED",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-10-1915-Conservation-Commission-Agenda-REVISED",
       "time": "7:15 PM"
     },
     {
@@ -467,11 +467,67 @@
       "time": "4:00 PM"
     },
     {
+      "board": "Hunking School Site Council",
+      "date": "2026-12-10",
+      "title": "Hunking Site Council",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-10-1715-Hunking-Site-Council",
+      "time": "5:15 PM"
+    },
+    {
+      "board": "School Committee",
+      "date": "2026-12-10",
+      "title": "Haverhill School Committee",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-10-1900-Haverhill-School-Committee",
+      "time": "7:00 PM"
+    },
+    {
+      "board": "Board of Assessors",
+      "date": "2026-12-15",
+      "title": "Board of Assessors Public Meeting",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-15-1000-Board-of-Assessors-Public-Meeting",
+      "time": "10:00 AM"
+    },
+    {
+      "board": "Bradford Elementary School Site Council",
+      "date": "2026-12-15",
+      "title": "Bradford Elementary School Site Council Meeting",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-15-1630-Bradford-Elementary-School-Site-Council-Meeting",
+      "time": "4:30 PM"
+    },
+    {
       "board": "City Council",
       "date": "2026-12-15",
       "title": "City Council Meeting",
       "url": "https://events.haverhillma.gov/default/Detail/2026-12-15-1900-City-Council-Meeting2",
       "time": "7:00 PM"
+    },
+    {
+      "board": "Washington Street Shoe Historic District Commission",
+      "date": "2026-12-15",
+      "title": "Washington Street Shoe Historic District Commission",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-15-1800-Washington-Street-Shoe-Historic-District-Commissio",
+      "time": "6:00 PM"
+    },
+    {
+      "board": "Zoning Board of Appeals",
+      "date": "2026-12-16",
+      "title": "Zoning Board of Appeals Mtg",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-16-1900-Zoning-Board-of-Appeals-Mtg",
+      "time": "7:00 PM"
+    },
+    {
+      "board": "Housing Authority",
+      "date": "2026-12-17",
+      "title": "Haverhill Housing Authority Meeting",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-17-1000-Haverhill-Housing-Authority-Meeting",
+      "time": "10:00 AM"
+    },
+    {
+      "board": "Library Board of Trustees",
+      "date": "2026-12-17",
+      "title": "Haverhill Public Library Board of Trustees Meeting",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-17-0930-Haverhill-Public-Library-Board-of-Trustees-Meeting",
+      "time": "9:30 AM"
     },
     {
       "board": "Housing Authority",
