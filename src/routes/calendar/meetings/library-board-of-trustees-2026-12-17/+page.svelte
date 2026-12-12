@@ -1,0 +1,44 @@
+<script lang="ts">
+  import { Router } from "$lib/router"
+</script>
+
+<h2>1. Call to Order</h2>
+
+<h2>
+  2. Minutes &ndash; <a href={Router.meeting("library-board-of-trustees-2026-11-19")}
+    >November 19, 2026</a
+  >
+</h2>
+
+<h2>3. Review reports of Standing Committees</h2>
+<ul>
+  <li>Finance Committee&ndash;Treasurer's Report November 2026</li>
+  <li>Income &amp; Expense Report &ndash;November 2026</li>
+</ul>
+
+<h2>4. Check-in and update from Cecily Craighill Davis</h2>
+
+<h2>5. Director's Report</h2>
+<ul>
+  <li>Director's Activities</li>
+  <li>Department News</li>
+  <li>Other News and Updates</li>
+</ul>
+
+<h2>6. Old Business</h2>
+<ul>
+  <li>General updates on works in progress-building project</li>
+  <li>New trustee/succession plan</li>
+</ul>
+
+<h2>7. New Business</h2>
+
+<h2>8. Adjournment</h2>
+
+<p>
+  <strong
+    >Next Meeting: <a href={Router.meeting("library-board-of-trustees-2027-01-21")}
+      >January 21, 2027</a
+    ></strong
+  >
+</p>
