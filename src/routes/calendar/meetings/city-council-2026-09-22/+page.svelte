@@ -121,7 +121,7 @@
 <ul>
   <li>
     <strong>15.1</strong>
-    <a href={Router.meetingItem(MEETING, "marijuana-overlay-consolidation")}>
+    <a href={agendaHref(MEETING, "marijuana-overlay-consolidation")}>
       Marijuana Overlay District Consolidation
     </a>
   </li>

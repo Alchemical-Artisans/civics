@@ -276,6 +276,14 @@ export const PROJECTS: Project[] = [
         number: "13.1",
         title: "Easement to National Grid for the well's electric service",
       },
+      {
+        kind: "item",
+        meeting: "city-council-2026-12-15",
+        item: "new-drinking-water-source-loan-order",
+        board: "City Council",
+        number: "16.2",
+        title: "Order to increase the borrowing back from its ten days on file",
+      },
     ],
   },
   {
@@ -546,6 +554,14 @@ export const PROJECTS: Project[] = [
         item: "battery-energy-storage-systems-ordinance-hilldale-ave",
         board: "City Council",
         number: "10.3",
+        title: "Continued public hearing, Hilldale Avenue location",
+      },
+      {
+        kind: "item",
+        meeting: "city-council-2026-12-15",
+        item: "battery-energy-storage-systems-ordinance-hilldale-ave",
+        board: "City Council",
+        number: "10.2",
         title: "Continued public hearing, Hilldale Avenue location",
       },
     ],
@@ -851,6 +867,111 @@ export const PROJECTS: Project[] = [
         board: "City Council",
         number: "15.2",
         title: "Committee's minutes and recommendation submitted",
+      },
+      {
+        kind: "item",
+        meeting: "city-council-2026-12-15",
+        item: "flock-cameras",
+        board: "City Council",
+        number: "15.1",
+        title: "Update requested; vote proposed to cover the cameras until removed",
+      },
+    ],
+  },
+  /**
+   * The temporary moratorium on battery energy storage systems, Doc. 21-L: a
+   * petition by request of the City Council, its hearing set on 17 November
+   * 2026, opened on 1 December and continued to 15 December by a 5-4 vote
+   * the City Solicitor was then asked to rule on. Registered at that third
+   * sitting. Kept apart from the BESS ordinance itself, a different
+   * document that would permit such systems where this would stop them for
+   * twenty-four months.
+   */
+  {
+    slug: "battery-energy-storage-systems-moratorium",
+    title: "Battery Energy Storage Systems Moratorium",
+    kind: "initiative",
+    entries: [
+      {
+        kind: "item",
+        meeting: "city-council-2026-11-17",
+        item: "battery-energy-storage-systems-moratorium",
+        board: "City Council",
+        number: "12.1",
+        title: "Hearing set for December 1",
+      },
+      {
+        kind: "item",
+        meeting: "city-council-2026-12-01",
+        item: "battery-energy-storage-systems-moratorium",
+        board: "City Council",
+        number: "10.2",
+        title: "Public hearing, continued to December 15",
+      },
+      // Read off the Planning Director's letter of the same day, which this
+      // packet carries.
+      {
+        kind: "date",
+        date: "2026-11-30",
+        title: "Planning Board's favorable recommendation",
+        from: {
+          meeting: "city-council-2026-12-15",
+          item: "battery-energy-storage-systems-moratorium",
+        },
+      },
+      {
+        kind: "item",
+        meeting: "city-council-2026-12-15",
+        item: "battery-energy-storage-systems-moratorium",
+        board: "City Council",
+        number: "10.1",
+        title: "Continued public hearing",
+      },
+    ],
+  },
+  /**
+   * Folding the Medical Marijuana Overlay District and the Licensed Marijuana
+   * Establishment Overlay Zone into one Marijuana Overlay District: proposed
+   * by three councilors on 22 September 2026, sent to the Planning and
+   * Development Committee as Doc. 44-a and taken up there on 9 November, and
+   * back before the Council on 15 December as the Planning Director's
+   * petition for a hearing on 26 January 2027. Registered at that third
+   * sitting.
+   */
+  {
+    slug: "marijuana-overlay-consolidation",
+    title: "Marijuana Overlay District Consolidation",
+    kind: "initiative",
+    entries: [
+      {
+        kind: "item",
+        meeting: "city-council-2026-09-22",
+        item: "marijuana-overlay-consolidation",
+        board: "City Council",
+        number: "15.1",
+        title: "Consolidation proposed; sent to Planning and Development",
+      },
+      {
+        kind: "item",
+        meeting: "planning-and-development-committee-2026-11-09",
+        item: "marijuana-overlay-consolidation",
+        board: "Planning and Development Committee",
+        number: "Doc. 44-a",
+        title: "Committee takes up the consolidation",
+      },
+      {
+        kind: "item",
+        meeting: "city-council-2026-12-15",
+        item: "marijuana-overlay-consolidation",
+        board: "City Council",
+        number: "12.1",
+        title: "Planning Director requests a hearing",
+      },
+      {
+        kind: "date",
+        date: "2027-01-26",
+        title: "City Council hearing",
+        from: { meeting: "city-council-2026-12-15", item: "marijuana-overlay-consolidation" },
       },
     ],
   },

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { Router } from "$lib/router"
   import { agendaHref } from "$lib/projects"
 
   /** This page's own directory name, which is the sitting's id. */
@@ -22,7 +21,7 @@
   </li>
   <li>
     <strong>Doc. 44-a</strong>
-    <a href={Router.meetingItem(MEETING, "marijuana-overlay-consolidation")}>
+    <a href={agendaHref(MEETING, "marijuana-overlay-consolidation")}>
       Marijuana Overlay District Consolidation
     </a>
   </li>

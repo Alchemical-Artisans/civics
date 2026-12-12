@@ -156,7 +156,7 @@
   </li>
   <li>
     <strong>10.2</strong>
-    <a href={Router.meetingItem(MEETING, "battery-energy-storage-systems-moratorium")}>
+    <a href={agendaHref(MEETING, "battery-energy-storage-systems-moratorium")}>
       Temporary Moratorium on Battery Energy Storage Systems
     </a>
   </li>
