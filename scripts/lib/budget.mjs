@@ -15,7 +15,7 @@
 import { USER_AGENT, retrying } from "./haverhill.mjs"
 
 export const BUDGET_URL =
-  "https://www.haverhillma.gov/government/budget-and-finance/financial-reports/budget-and-audit-reports/"
+  "https://www.haverhillma.gov/government/finance/budget-and-finance/financial-reports/budget-and-audit-reports/"
 
 /**
  * The fewest years that can plausibly be on the page.
@@ -75,10 +75,14 @@ function segments(region) {
  * The last rather than the first because a run can name several -- the text
  * between two links is often "FY2023 Mayor's Budget" followed by the next
  * year's label -- and it is the most recent marker that owns the links coming
- * after it. Both "FY2027" and "FY 2014" appear on the page.
+ * after it. Both "FY2027" and "FY 2014" appeared on the page until the
+ * redesign that moved it under `/government/finance/` (December 2026), which
+ * dropped the prefix: every label now reads "2027 Adopted Budget" or "2024
+ * Audit Report", the year inside the anchor. So a bare year counts too -- the
+ * content region carries no other four-digit year to be mistaken for one.
  */
 export function lastYearIn(value) {
-  const years = [...value.matchAll(/\bFY\s?(\d{4})\b/g)]
+  const years = [...value.matchAll(/\b(?:FY\s?)?((?:19|20)\d{2})\b/g)]
   return years.length ? Number(years.at(-1)[1]) : null
 }
 
@@ -106,9 +110,9 @@ const isReport = (href) => /\.pdf(\?|#|$)/i.test(href)
  * Every fiscal year on the page, newest first.
  *
  * A year with no link behind one of its two reports gets null for it, which is
- * a real state rather than an omission: the city prints "Mayor's Budget" as
- * plain text for FY2022 and FY2023, and lists no audit for a year it has not
- * finished auditing.
+ * a real state rather than an omission: the city lists no audit for a year it
+ * has not finished auditing, and until the redesign of December 2026 printed
+ * "Mayor's Budget" as plain text for FY2022 and FY2023.
  */
 export function parseBudgetListing(html) {
   const years = new Map()
@@ -134,8 +138,19 @@ export function parseBudgetListing(html) {
       continue
     }
     // First link of each kind wins, so a duplicate cannot silently replace the
-    // one the page leads with.
-    current[kind] ??= seg.href
+    // one the page leads with -- except that a path on the city's own site
+    // ("/media/...", as 2026's year label is linked) gives way to a full
+    // address, which is how every other report is linked and what the stored
+    // record has always held. A relative link alone is kept, made absolute.
+    const relative = !/^https?:/i.test(seg.href)
+    if (relative) {
+      current.relative ??= {}
+      current.relative[kind] ??= new URL(seg.href, BUDGET_URL).href
+    } else current[kind] ??= seg.href
+  }
+  for (const y of years.values()) {
+    for (const [kind, href] of Object.entries(y.relative ?? {})) y[kind] ??= href
+    delete y.relative
   }
 
   const parsed = [...years.values()].sort((a, b) => b.year - a.year)

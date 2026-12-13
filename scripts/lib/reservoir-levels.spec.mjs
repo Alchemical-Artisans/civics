@@ -90,3 +90,39 @@ describe("mergeReadings", () => {
     expect(next.record.sheets).toHaveLength(2)
   })
 })
+
+/**
+ * The sheet of 1 December 2026, which added a "Measured" date to every table
+ * row and whose Crystal Lake label for 12/1 Excel nudged off its date.
+ */
+describe("parseSheet, the sheet of 1 December 2026", () => {
+  const SECOND = bboxWords(
+    readFileSync(path.join(import.meta.dirname, "reservoir-levels.fixture-2.txt"), "utf8"),
+  )
+  const sheet = parseSheet(SECOND)
+
+  it("reads the table past its Measured column", () => {
+    expect(sheet.table["Crystal Lake"]).toEqual({
+      current: 144.8,
+      full: 151.1,
+      below: 6.3,
+      measured: "2026-12-01",
+    })
+  })
+
+  it("takes a nudged label the table vouches for", () => {
+    expect(sheet.readings).toContainEqual({
+      reservoir: "Crystal Lake",
+      date: "2026-12-01",
+      elevation: 144.8,
+    })
+  })
+
+  it("still refuses a nudged label the table does not state", () => {
+    // The chart's label only, not the table's cell, which sits far to the left.
+    const label = SECOND.map((w) =>
+      w.text === "144.8" && w.cx > 380 ? { ...w, text: "144.7" } : w,
+    )
+    expect(() => parseSheet(label)).toThrow(/does not stand over a date/)
+  })
+})

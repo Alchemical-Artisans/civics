@@ -1,13 +1,11 @@
 {
   "1131345": {
     "url": "https://www.cambridgema.gov/news/2025/12/statementontheflocksafetyalprcontracttermination",
-    "status": "changed",
-    "md5": "87734a7a7d425a0e9fccda884ec0f7d9",
+    "status": "ok",
+    "md5": "f45861d81e08edd032d0fa9e4c742f46",
     "checked": "2026-12-12",
     "since": "2026-12-02",
-    "reader": 2,
-    "current": "f45861d81e08edd032d0fa9e4c742f46",
-    "changed": "2026-12-12"
+    "reader": 2
   },
   "7252267": {
     "url": "https://san.com/cc/hackers-stole-a-flock-camera-heres-what-they-found-inside/",
@@ -268,13 +266,11 @@
   },
   "09ab3cf": {
     "url": "https://www.courtlistener.com/docket/73367327/united-states-v-kyle/",
-    "status": "changed",
-    "md5": "b56840f10b56630c22164ce4a7190a31",
+    "status": "ok",
+    "md5": "c0e57f263c04155a8cd03f31b04abc0e",
     "checked": "2026-12-12",
     "since": "2026-12-02",
-    "reader": 2,
-    "current": "c0e57f263c04155a8cd03f31b04abc0e",
-    "changed": "2026-12-12"
+    "reader": 2
   },
   "0b59db1": {
     "url": "https://www.eff.org/deeplinks/2025/09/drone-sky-could-be-tracking-your-car",

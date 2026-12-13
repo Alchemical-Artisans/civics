@@ -1,7 +1,7 @@
 # Budget pages
 
 The budget half republishes the City of Haverhill's
-[Budget and Audit Reports](https://www.haverhillma.gov/government/budget-and-finance/financial-reports/budget-and-audit-reports/)
+[Budget and Audit Reports](https://www.haverhillma.gov/government/finance/budget-and-finance/financial-reports/budget-and-audit-reports/)
 page: every Mayor's budget and audited financial statement back to FY2006. The
 city's page is a flat list of 44 PDF links with no way in but downloading a
 whole book, so this one turns the newest book into pages a section at a time.
@@ -63,9 +63,9 @@ twenty-two years, every URL — which is the only reason to trust it against a
 list that had never been verified either.
 
 A year with no link behind one of its two reports gets `null`, which is a real
-state rather than an omission: the city prints "Mayor's Budget" as plain text
-for FY2022 and FY2023, and lists no audit for a year it has not finished
-auditing.
+state rather than an omission: the city lists no audit for a year it has not
+finished auditing, and until the redesign of December 2026 printed "Mayor's
+Budget" as plain text for FY2022 and FY2023.
 
 ## Why FY2027 is transcribed rather than extracted
 

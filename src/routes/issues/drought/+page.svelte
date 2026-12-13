@@ -749,7 +749,7 @@
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-june-2-2026"
     target="_blank"
     rel="external noopener noreferrer">will cost around $26 million (timestamp 24:00)</a
-  >.
+                                                                                     >, which is expected to increase water bills by <a href="https://www.haverhillma.gov/news/posts/haverhill-mayor-shares-progress-update-on-projects-to-replenish-city-s-water-supply/">$14 per quarter</a>.
 </p>
 
 <p>

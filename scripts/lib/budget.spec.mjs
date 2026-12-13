@@ -42,6 +42,11 @@ describe("lastYearIn", () => {
     expect(lastYearIn("FY 2014 Mayor's Budget")).toBe(2014)
   })
 
+  it("reads the bare year the December 2026 redesign labels with", () => {
+    expect(lastYearIn("2027 Adopted Budget")).toBe(2027)
+    expect(lastYearIn(" 2024 Audit Report")).toBe(2024)
+  })
+
   it("takes the last marker, which owns the links that follow it", () => {
     expect(lastYearIn("FY2023 Mayor's Budget FY2022 Mayor's Budget")).toBe(2022)
   })
@@ -120,6 +125,25 @@ describe("parseBudgetListing", () => {
     expect(unclassified).toEqual([
       { year: 2026, href: cdn("capital-plan.pdf"), text: "Capital Plan" },
     ])
+  })
+
+  it("reads the redesigned page, preferring a full address to a path on the city's site", () => {
+    const { years } = parseBudgetListing(
+      page(
+        `<p><a href="/media/w/fy-2026-budget-book.pdf">2026 </a>` +
+          `<a href="${cdn("fy-2026-budget-book.pdf")}">Adopted Budget</a></p>` +
+          `<p><a href="${cdn("budgetbook05.pdf")}">2005 Adopted Budget</a> ` +
+          `<a href="/media/z/fs05.pdf"> 2005 Audit Report</a></p>${filler}`,
+      ),
+    )
+    expect(years.find((y) => y.year === 2026)).toEqual({
+      year: 2026,
+      budget: cdn("fy-2026-budget-book.pdf"),
+      audit: null,
+    })
+    expect(years.find((y) => y.year === 2005)?.audit).toBe(
+      "https://www.haverhillma.gov/media/z/fs05.pdf",
+    )
   })
 
   // Without this a redesign would quietly replace the committed data with an

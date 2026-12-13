@@ -10,7 +10,7 @@
   constant to subtract.
 -->
 <footer
-  class="flex h-10 items-center justify-center gap-4 border-t border-slate-200 px-4 text-xs text-slate-500 print:hidden"
+  class="flex h-14 items-center justify-center gap-4 border-t border-slate-200 px-4 text-xs text-slate-500 print:hidden"
 >
   <a
     class="hover:text-slate-700"
@@ -21,4 +21,6 @@
     Created by Alchemical Artisans
   </a>
   <a class="hover:text-slate-700" href="mailto:meetinghouse@alchemicalartisans.com">Contact</a>
+
+  <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'M8V12CAWFZ');kofiwidget2.draw();</script>
 </footer>

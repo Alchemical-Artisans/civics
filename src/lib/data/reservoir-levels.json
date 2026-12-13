@@ -11,6 +11,11 @@
       "url": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/jsgpsjgd/20261130_daily-levels-website-dashboard-landscape.pdf",
       "updated": "2026-11-24",
       "fetched": "2026-11-30"
+    },
+    {
+      "url": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/k3xbzkze/daily-levels-website-dashboard-12-1-26.pdf",
+      "updated": "2026-12-01",
+      "fetched": "2026-12-13"
     }
   ],
   "readings": [
@@ -27,6 +32,18 @@
       "sheet": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/jsgpsjgd/20261130_daily-levels-website-dashboard-landscape.pdf"
     },
     {
+      "reservoir": "Crystal Lake",
+      "date": "2026-11-30",
+      "elevation": 145,
+      "sheet": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/k3xbzkze/daily-levels-website-dashboard-12-1-26.pdf"
+    },
+    {
+      "reservoir": "Crystal Lake",
+      "date": "2026-12-01",
+      "elevation": 144.8,
+      "sheet": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/k3xbzkze/daily-levels-website-dashboard-12-1-26.pdf"
+    },
+    {
       "reservoir": "Kenoza Lake",
       "date": "2026-11-19",
       "elevation": 97.1,
@@ -39,6 +56,18 @@
       "sheet": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/jsgpsjgd/20261130_daily-levels-website-dashboard-landscape.pdf"
     },
     {
+      "reservoir": "Kenoza Lake",
+      "date": "2026-11-30",
+      "elevation": 97.3,
+      "sheet": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/k3xbzkze/daily-levels-website-dashboard-12-1-26.pdf"
+    },
+    {
+      "reservoir": "Kenoza Lake",
+      "date": "2026-12-01",
+      "elevation": 97.2,
+      "sheet": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/k3xbzkze/daily-levels-website-dashboard-12-1-26.pdf"
+    },
+    {
       "reservoir": "Millvale Reservoir",
       "date": "2026-11-19",
       "elevation": 38.1,
@@ -49,6 +78,18 @@
       "date": "2026-11-24",
       "elevation": 39.3,
       "sheet": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/jsgpsjgd/20261130_daily-levels-website-dashboard-landscape.pdf"
+    },
+    {
+      "reservoir": "Millvale Reservoir",
+      "date": "2026-11-30",
+      "elevation": 39.9,
+      "sheet": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/k3xbzkze/daily-levels-website-dashboard-12-1-26.pdf"
+    },
+    {
+      "reservoir": "Millvale Reservoir",
+      "date": "2026-12-01",
+      "elevation": 39.9,
+      "sheet": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/k3xbzkze/daily-levels-website-dashboard-12-1-26.pdf"
     },
     {
       "reservoir": "Round Pond",

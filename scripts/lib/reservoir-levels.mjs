@@ -158,8 +158,13 @@ export function parseSheet(words) {
     const key = [...rows.keys()].find((y) => Math.abs(y - w.y0) < 1.5) ?? w.y0
     rows.set(key, [...(rows.get(key) ?? []), w])
   }
-  for (const row of rows.values()) {
-    row.sort((a, b) => a.x0 - b.x0)
+  for (const all of rows.values()) {
+    all.sort((a, b) => a.x0 - b.x0)
+    // The sheet of 1 December 2026 added a fourth column, "Measured", a date
+    // per row ("December 1, 2026"). Its day and year are figures too, so the
+    // row is cut at the month and the date read on its own.
+    const month = all.findIndex((w) => MONTHS.includes(w.text))
+    const row = month < 0 ? all : all.slice(0, month)
     const name = row
       .filter((w) => !NUMBER.test(w.text))
       .map((w) => w.text)
@@ -168,7 +173,17 @@ export function parseSheet(words) {
     const reservoir = reservoirOf(name)
     if (!reservoir || figures.length !== 3) continue
     const [current, full, below] = figures
-    table[reservoir] = { current, full, below }
+    let measured
+    if (month >= 0) {
+      const m = all
+        .slice(month)
+        .map((w) => w.text)
+        .join(" ")
+        .match(/^([A-Z][a-z]+) (\d{1,2}), (\d{4})$/)
+      if (!m) throw new Error(`${reservoir}: the measured date does not read as one`)
+      measured = iso(Number(m[3]), MONTHS.indexOf(m[1]) + 1, Number(m[2]))
+    }
+    table[reservoir] = { current, full, below, ...(measured && { measured }) }
   }
   if (!Object.keys(table).length) throw new Error("no table of current elevations on the sheet")
 
@@ -215,10 +230,12 @@ export function parseSheet(words) {
     // word. With a single date there is nothing to fit, and a label belongs
     // to it only if it stands over it.
     let dayAt
+    let nearest
     let spacing
     if (dates.length === 1) {
       spacing = 40
       dayAt = (cx) => (Math.abs(cx - dates[0].cx) < spacing / 2 ? dates[0].day : NaN)
+      nearest = () => dates[0].day
     } else {
       const n = dates.length
       const mx = dates.reduce((s, d) => s + d.cx, 0) / n
@@ -231,11 +248,27 @@ export function parseSheet(words) {
         const exact = my + (cx - mx) * slope
         return Math.abs(exact - Math.round(exact)) < 0.3 ? Math.round(exact) : NaN
       }
+      nearest = (cx) => Math.round(my + (cx - mx) * slope)
+    }
+
+    // Excel nudges a label sideways when it would collide with its
+    // neighbour: on the sheet of 1 December 2026 Crystal Lake's 144.8 stands
+    // a third of a day right of 12/1, beside 30 November's 145.0 at nearly
+    // the same height. A label off the axis is taken only where the table,
+    // read independently, states that very figure for the nearest day --
+    // otherwise it is still a sheet a person should look at.
+    const vouched = (w) => {
+      const row = table[reservoir]
+      const day = nearest(w.cx)
+      return row && row.current === Number(w.text) && dayNumber(row.measured ?? updated) === day
+        ? day
+        : NaN
     }
 
     const byDay = new Map()
     for (const w of labels) {
-      const day = dayAt(w.cx)
+      let day = dayAt(w.cx)
+      if (Number.isNaN(day)) day = vouched(w)
       if (Number.isNaN(day))
         throw new Error(`${reservoir}: the label ${w.text} does not stand over a date on the axis`)
       byDay.set(day, [...(byDay.get(day) ?? []), Number(w.text)])
@@ -253,13 +286,16 @@ export function parseSheet(words) {
   }
 
   for (const [reservoir, row] of Object.entries(table)) {
-    const charted = readings.find((r) => r.reservoir === reservoir && r.date === updated)
+    // A row that says when it was measured is that day's reading; one that
+    // does not is the day the sheet was last updated.
+    const date = row.measured ?? updated
+    const charted = readings.find((r) => r.reservoir === reservoir && r.date === date)
     if (charted && charted.elevation !== row.current)
       throw new Error(
-        `${reservoir}: the table says ${row.current} on ${updated}, the chart ${charted.elevation}`,
+        `${reservoir}: the table says ${row.current} on ${date}, the chart ${charted.elevation}`,
       )
     // A table row with no chart reading for its day still states one.
-    if (!charted) readings.push({ reservoir, date: updated, elevation: row.current })
+    if (!charted) readings.push({ reservoir, date, elevation: row.current })
     if (Math.abs(row.full - row.current - row.below) > 0.051)
       throw new Error(`${reservoir}: ${row.full} - ${row.current} is not ${row.below}`)
   }
