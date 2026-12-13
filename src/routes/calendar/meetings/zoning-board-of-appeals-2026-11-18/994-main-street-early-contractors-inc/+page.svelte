@@ -1,8 +1,12 @@
 <script lang="ts">
+  import PermitRecord from "$lib/PermitRecord.svelte"
   import AddressMap from "$lib/AddressMap.svelte"
 </script>
 
-<h2>994 Main Street &ndash; Early Contractors, Inc (BOA-26-27) (Map 661 Block 4 Lot 5)</h2>
+<h2>
+  994 Main Street &ndash; Early Contractors, Inc (<PermitRecord number="BOA-26-27" />) (Map 661
+  Block 4 Lot 5)
+</h2>
 
 <p>
   Applicant Gordon Glass requests variance relief necessary to construct a four-unit, multifamily

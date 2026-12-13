@@ -1,8 +1,12 @@
 <script lang="ts">
+  import PermitRecord from "$lib/PermitRecord.svelte"
   import AddressMap from "$lib/AddressMap.svelte"
 </script>
 
-<h2>32 South Pine Street &ndash; RJCS Consulting, LLC (BOA-26-23) (Map 706 Block 703 Lot 26)</h2>
+<h2>
+  32 South Pine Street &ndash; RJCS Consulting, LLC (<PermitRecord number="BOA-26-23" />) (Map 706
+  Block 703 Lot 26)
+</h2>
 
 <p>
   Applicant seeks the following dimensional variances to create a new building lot (Lot 2) to

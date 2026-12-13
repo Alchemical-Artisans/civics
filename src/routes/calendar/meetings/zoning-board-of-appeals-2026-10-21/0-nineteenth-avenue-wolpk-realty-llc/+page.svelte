@@ -1,4 +1,11 @@
-<h2>0 Nineteenth Avenue &ndash; Wolpk Realty LLC (BOA-26-26) (Map 617 Block 512 Lot 13)</h2>
+<script lang="ts">
+  import PermitRecord from "$lib/PermitRecord.svelte"
+</script>
+
+<h2>
+  0 Nineteenth Avenue &ndash; Wolpk Realty LLC (<PermitRecord number="BOA-26-26" />) (Map 617 Block
+  512 Lot 13)
+</h2>
 
 <p>
   Dimensional variances for area and frontage are being sought to allow the construction of a

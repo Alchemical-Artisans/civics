@@ -1,4 +1,11 @@
-<h2>0 Grove Street &ndash; Cesar Casado (BOA-26-28) (Map 518 Block 308 Lot 8)</h2>
+<script lang="ts">
+  import PermitRecord from "$lib/PermitRecord.svelte"
+</script>
+
+<h2>
+  0 Grove Street &ndash; Cesar Casado (<PermitRecord number="BOA-26-28" />) (Map 518 Block 308 Lot
+  8)
+</h2>
 
 <p>
   Applicant Jonathan Stark-Sachs of Johnson &amp; Borentstein LLC was requested by City staff to

@@ -674,7 +674,10 @@ export const PROJECTS: Project[] = [
    * June 2026 and continued for a modified proposal, then continued again at
    * the applicant's request. The 28 July continuance falls on a sitting with
    * no page here, so it is a date read off a later item, the 25 August
-   * agenda's "Continued from July 28, 2026".
+   * agenda's "Continued from July 28, 2026". The Zoning Board of Appeals'
+   * hearing of 16 December is the variance from the owner occupancy
+   * requirement that counsel's letter of 18 August told the Council the
+   * applicants would seek; that board numbers nothing on its agenda.
    */
   {
     slug: "mariams-cottage-special-permit",
@@ -718,6 +721,14 @@ export const PROJECTS: Project[] = [
         board: "City Council",
         number: "10.1",
         title: "Continued hearing",
+      },
+      {
+        kind: "item",
+        meeting: "zoning-board-of-appeals-2026-12-16",
+        item: "421-east-broadway-maryam-salehi-ala",
+        board: "Zoning Board of Appeals",
+        number: "",
+        title: "Variance from the owner occupancy requirement",
       },
     ],
   },

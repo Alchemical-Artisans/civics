@@ -1,8 +1,12 @@
 <script lang="ts">
+  import PermitRecord from "$lib/PermitRecord.svelte"
   import AddressMap from "$lib/AddressMap.svelte"
 </script>
 
-<h2>135 Washington Street &ndash; H &amp; C Rental, LLC (BOA-26-22) (Map 500 Block 226 Lot 4)</h2>
+<h2>
+  135 Washington Street &ndash; H &amp; C Rental, LLC (<PermitRecord number="BOA-26-22" />) (Map 500
+  Block 226 Lot 4)
+</h2>
 
 <p>
   The applicant proposes a mixed-use building with ground-floor commercial space and nine

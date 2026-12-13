@@ -1,8 +1,12 @@
 <script lang="ts">
+  import PermitRecord from "$lib/PermitRecord.svelte"
   import AddressMap from "$lib/AddressMap.svelte"
 </script>
 
-<h2>746 Amesbury Road &ndash; Zachary Sindoni (BOA-26-25) (Map 400 Block 2 Lot 6A)</h2>
+<h2>
+  746 Amesbury Road &ndash; Zachary Sindoni (<PermitRecord number="BOA-26-25" />) (Map 400 Block 2
+  Lot 6A)
+</h2>
 
 <p>
   A Special Permit is requested to change the existing nonconforming use of the property, a small
