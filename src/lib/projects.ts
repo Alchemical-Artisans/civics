@@ -352,6 +352,50 @@ export const PROJECTS: Project[] = [
           item: "jgw-tilton-school-building-updates",
         },
       },
+      // The educational plan the Committee approved on 19 November is not a
+      // step here: that sitting's page is still a placeholder with no item
+      // page, and its minutes are transcribed under the 10 December item
+      // approving them rather than as a step of their own.
+      {
+        kind: "item",
+        meeting: "school-committee-2026-12-10",
+        item: "jg-whittier-school-building-project-update",
+        board: "School Committee",
+        number: "3 (D)",
+        title: "Community outreach plan and decision deadlines",
+      },
+      // The outreach plan's timeline. Only the entries it gives a day for are
+      // here; "Mid January", "Late February" and the rest name a part of a
+      // month, and an entry needs a date. Its 21 January School Building
+      // Committee meeting is a sitting with a placeholder page of its own.
+      {
+        kind: "date",
+        date: "2026-12-11",
+        through: "2027-02-12",
+        title: "Tilton community polling",
+        from: {
+          meeting: "school-committee-2026-12-10",
+          item: "jg-whittier-school-building-project-update",
+        },
+      },
+      {
+        kind: "date",
+        date: "2027-04-01",
+        title: "School Building Committee votes on preferred option",
+        from: {
+          meeting: "school-committee-2026-12-10",
+          item: "jg-whittier-school-building-project-update",
+        },
+      },
+      {
+        kind: "date",
+        date: "2027-04-22",
+        title: "PSR due to the MSBA",
+        from: {
+          meeting: "school-committee-2026-12-10",
+          item: "jg-whittier-school-building-project-update",
+        },
+      },
     ],
   },
   {
