@@ -22,5 +22,27 @@
   </a>
   <a class="hover:text-slate-700" href="mailto:meetinghouse@alchemicalartisans.com">Contact</a>
 
-  <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'M8V12CAWFZ');kofiwidget2.draw();</script>
+  <!--
+    Ko-fi's own embed (Widget_2.js) draws this with `document.writeln`, which
+    only writes in place while the page is still parsing. Svelte runs a
+    template's `<script>` again whenever it mounts the footer client-side, after
+    a navigation, and a `document.write` then replaces the entire document. All
+    the widget ever produced was this link, so it is written out here instead.
+  -->
+  <a
+    class="inline-flex items-center gap-1.5 rounded-md bg-[#72a4f2] px-3 py-1.5 font-bold text-white shadow-sm hover:opacity-85"
+    title="Support me on ko-fi.com"
+    href="https://ko-fi.com/M8V12CAWFZ"
+    target="_blank"
+    rel="external noopener noreferrer"
+  >
+    <img
+      class="h-3.5 w-5"
+      src="https://storage.ko-fi.com/cdn/cup-border.png"
+      alt=""
+      width="20"
+      height="14"
+    />
+    Support me on Ko-fi
+  </a>
 </footer>
