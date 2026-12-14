@@ -1,22 +1,22 @@
 <script lang="ts">
-  // The Month / Week / Day switch at the head of each of the calendar's three
-  // views. Plain links to real pages, the way Prev and Next are: each view is
+  // The Month / Week switch at the head of each of the calendar's two views. Plain links to real pages, the way Prev and Next are: each view is
   // its own prerendered route, so there is no state here for a script to hold.
   //
   // `date` is the day the other two views should open on -- today where the
   // page being read contains it, else the first day of what is shown -- so
-  // moving Month -> Week -> Day narrows toward the same day rather than
-  // dropping the reader somewhere unrelated.
+  // moving Month -> Week narrows toward the same day rather than dropping the
+  // reader somewhere unrelated.
+  //
+  // There was a Day view too, a page for every date since 2012. It was cut on
+  // 2026-12-13: twelve thousand near-empty pages that crawlers spent their
+  // visits on, and the week already shows a day's meetings with their links.
   import { monthKey } from "$lib/calendar"
   import { Router } from "$lib/router"
 
-  let {
-    view,
-    date,
-    months,
-  }: { view: "month" | "week" | "day"; date: string; months?: [string, string] } = $props()
+  let { view, date, months }: { view: "month" | "week"; date: string; months?: [string, string] } =
+    $props()
 
-  // A week or day at either end of the record can lie outside the months that
+  // A week at either end of the record can lie outside the months that
   // have a page; the Month link is clamped to the nearest one that does.
   const month = $derived.by(() => {
     const key = monthKey(date)
@@ -26,7 +26,6 @@
   const views = $derived([
     { name: "month", label: "Month", href: Router.calendarMonth(month) },
     { name: "week", label: "Week", href: Router.calendarWeek(date) },
-    { name: "day", label: "Day", href: Router.calendarDay(date) },
   ] as const)
 </script>
 

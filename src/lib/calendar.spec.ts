@@ -504,7 +504,7 @@ describe("documents the city has taken down", () => {
   })
 })
 
-describe("week and day views", () => {
+describe("week view", () => {
   const m = (date: string) => ({ id: "x", board: "B", date, documents: [] }) as never
 
   it("shifts days across month and year ends", () => {

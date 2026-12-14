@@ -18,25 +18,32 @@ page's data. See [Payload](#payload) for why that stopped fitting comfortably
 on one page, and [routing](#routing-one-page-per-month) for how the split
 works.
 
-## Week and day views
+## Week view
 
-The month is one of three views, switched by `CalendarViews.svelte` (Month /
-Week / Day, plain links, `aria-current` on the open one). Each is its own
+The month is one of two views, switched by `CalendarViews.svelte` (Month /
+Week, plain links, `aria-current` on the open one). The week is its own
 prerendered route with a server load, for the reason the month's is:
 
 - `/calendar/week/<sunday>` -- seven rows, a day to a row, as on the front
   page's card. Any date given to `Router.calendarWeek` is moved back to its
   Sunday.
-- `/calendar/day/<date>` -- the day's meetings, each with its documents listed.
 
-Both cover whole weeks touching the months the record spans (`daysCovered`,
-`weeksCovered`), so every row a week draws has a day page, even where the week
-hangs over either end of the range; the Month link clamps to the months that
-exist. `calendar()` is memoised because ~5,000 day loads would otherwise each
-rebuild the whole record. The links in: a day number in the month grid, the
-front page's day labels and its date range (the week), and the switcher
-anchors on today when the page being read contains it, else its first day.
-The month's filters are not carried to the week and day views.
+Weeks cover whole weeks touching the months the record spans (`daysCovered`,
+`weeksCovered`), so a week hanging over either end of the range still has a
+page; the Month link clamps to the months that exist. The links in: the front
+page's date range, and the switcher, which anchors on today when the page being
+read contains it, else its first day. The month's filters are not carried to
+the week view.
+
+**There is no page for a single day.** There was one, `/calendar/day/<date>`,
+for every date the month pages cover -- 10,906 pages, reached from every day
+number in the month grid, every row of a week and the front page's card, and
+chained to each other by Prev and Next. Most of those days had no sitting at
+all, and the ones that did repeated what the week and the meeting pages already
+show. A crawler spent its visits walking that chain, and a crawl report counted
+it as the site, so it was cut on 2026-12-13: a date is plain text everywhere the
+calendar draws one, and a day's meetings are reached from its month or its week.
+`static/robots.txt` keeps crawlers off `/calendar/week/` for the same reason.
 
 ## One entry per meeting, not per document
 

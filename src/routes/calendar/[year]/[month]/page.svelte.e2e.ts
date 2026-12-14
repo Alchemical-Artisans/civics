@@ -99,7 +99,7 @@ test.describe("meeting calendar", () => {
   test("every entry opens a meeting on this site", async ({ page }) => {
     // An entry is one sitting, not one document, so nothing in the grid leaves
     // the site any more -- the city's files are listed on the meeting page.
-    // Checked on every entry (the day numbers link to their own day page), because one going somewhere else would be easy to
+    // Checked on every entry, because one going somewhere else would be easy to
     // miss.
     const links = page.locator("table li a")
     const count = await links.count()

@@ -1337,9 +1337,11 @@ one line of `router.ts` and a rebuild, the site being fully prerendered; a
 subdomain is the intended next step and needs more than a CNAME, since a CNAME
 to a bucket serves HTTP only. See [infra/README.md](infra/README.md).
 
-What this does _not_ address is the 283 MB still in the artifact, over half of
-which is `/calendar/day` and `/calendar/week` — 12,464 files between them, a
-page per day and per week of the record. They are the next thing to look at.
+What this does _not_ address is what is still in the artifact. Over half of
+its 283 MB was `/calendar/day` and `/calendar/week`, a page per day and per
+week of the record; the 10,906 day pages were cut on 2026-12-13 -- crawlers
+spent their visits walking them, and a date is now plain text wherever the
+calendar draws one -- which leaves the week pages, 1,558 files and 29 MB.
 
 ## Quoting sources
 

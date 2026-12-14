@@ -17,7 +17,6 @@ describe("Router", () => {
 
   it("builds a week by its Sunday and a day by its date", () => {
     expect(Router.calendarWeek("2026-10-08")).toBe("/calendar/week/2026-10-04")
-    expect(Router.calendarDay("2026-10-08")).toBe("/calendar/day/2026-10-08")
   })
 
   it("resolves the bare calendar link to whatever month is current", () => {

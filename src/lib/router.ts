@@ -143,11 +143,6 @@ export class Router {
     return path(`/calendar/week/${weekOf(date)[0]}`)
   }
 
-  /** One day of the calendar. `date` is `YYYY-MM-DD`. */
-  static calendarDay(date: string): string {
-    return path(`/calendar/day/${date}`)
-  }
-
   /**
    * One sitting of one board: the page a calendar entry opens, and where a
    * write-up lives when somebody has made one. `id` is a `Meeting`'s id from

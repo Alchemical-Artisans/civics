@@ -84,7 +84,7 @@
   </div>
 
   <!-- A day to a row, as on the front page's card, whose week this is. The day
-       is a link to its own page. -->
+       is plain text: there is no page for a single day. -->
   <ul class="flex flex-col gap-1.5">
     {#each days as date, at (date)}
       <li
@@ -92,14 +92,11 @@
           ? 'bg-slate-50'
           : 'bg-white'} {date === today ? 'ring-2 ring-amber-400 ring-inset' : ''}"
       >
-        <a
-          href={Router.calendarDay(date)}
-          class="flex w-20 shrink-0 items-baseline gap-1.5 no-underline hover:underline"
-        >
+        <p class="m-0 flex w-20 shrink-0 items-baseline gap-1.5">
           <span class="text-[11px] tracking-wide text-slate-500 uppercase">{WEEKDAYS[at]}</span>
           <span class="text-base font-medium text-slate-800">{Number(date.slice(8))}</span>
           <span class="sr-only">, {date}</span>
-        </a>
+        </p>
         <ul class="flex min-w-0 flex-1 flex-wrap gap-1.5">
           {#each byDate.get(date) ?? [] as meeting (meeting.id)}
             <li class="min-w-0"><MeetingChip {meeting} /></li>

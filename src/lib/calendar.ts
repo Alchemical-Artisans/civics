@@ -701,9 +701,8 @@ export function addDays(date: string, delta: number): string {
 /**
  * Every day of every week touching the months the record spans, oldest first.
  *
- * Whole weeks rather than whole months, so the week view's seven rows each have
- * a day page to link to even where the week hangs over either end of the
- * calendar's range.
+ * Whole weeks rather than whole months, so a week hanging over either end of
+ * the calendar's range still gets a page of its own.
  */
 export function daysCovered(meetings: Meeting[]): string[] {
   const months = monthsCovered(meetings)

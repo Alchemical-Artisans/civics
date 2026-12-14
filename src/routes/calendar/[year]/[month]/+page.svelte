@@ -438,14 +438,13 @@
                   >
                 {/if}
                 {#if cell.inMonth}
-                  <a
-                    href={Router.calendarDay(cell.date)}
-                    class="rounded px-1 no-underline {cell.isToday
-                      ? 'bg-amber-400 font-semibold text-amber-950 hover:bg-amber-500'
-                      : 'hover:bg-slate-100'} hover:underline"
+                  <span
+                    class="rounded px-1 {cell.isToday
+                      ? 'bg-amber-400 font-semibold text-amber-950'
+                      : ''}"
                     ><span class="sr-only"
                       >{cell.isToday ? "Today, " : ""}{formatLongDate(cell.date)}:
-                    </span>{cell.day}</a
+                    </span>{cell.day}</span
                   >
                 {:else}
                   {cell.day}
@@ -538,9 +537,7 @@
                 ? 'border-amber-300 bg-amber-100'
                 : 'border-slate-200 bg-slate-50'}"
             >
-              <a class="no-underline hover:underline" href={Router.calendarDay(day.date)}
-                >{formatLongDate(day.date)}</a
-              >
+              <span>{formatLongDate(day.date)}</span>
               {#if isToday}
                 <span
                   class="rounded bg-amber-400 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-amber-950 uppercase"

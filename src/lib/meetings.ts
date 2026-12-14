@@ -16,7 +16,6 @@ import {
   monthKey,
   monthsCovered,
   addDays,
-  daysCovered,
   weeksCovered,
   byHourThenBoard,
   withScheduled,
@@ -458,24 +457,22 @@ export function calendarMonth(key: string): MonthCalendar | null {
   }
 }
 
-/** What a week's or a day's own page needs. */
+/** What a week's own page needs. */
 export interface RangeCalendar extends Omit<Calendar, "meetings"> {
   /** The meetings inside the range, in the order `groupByDate` gives a day. */
   meetings: Meeting[]
-  /** Sunday of the week, or the day itself. */
+  /** Sunday of the week. */
   start: string
   /** First and last `YYYY-MM` the month pages cover, for clamping a link into them. */
   months: [string, string]
-  /** The adjacent week or day, or `null` at either end of the calendar's range. */
+  /** The adjacent week, or `null` at either end of the calendar's range. */
   prev: string | null
   next: string | null
 }
 
-let allDays: string[] | undefined
 let allWeeks: string[] | undefined
 
-/** Every day and week with a page, in order; see `daysCovered`. */
-export const dayList = () => (allDays ??= daysCovered(calendar().meetings))
+/** Every week with a page, in order; see `weeksCovered`. */
 export const weekList = () => (allWeeks ??= weeksCovered(calendar().meetings))
 
 function range(
@@ -501,9 +498,4 @@ function range(
 export function calendarWeek(start: string): RangeCalendar | null {
   const end = addDays(start, 6)
   return range(weekList(), start, (d) => d >= start && d <= end)
-}
-
-/** One day. `null` outside the range the month pages cover. */
-export function calendarDay(date: string): RangeCalendar | null {
-  return range(dayList(), date, (d) => d === date)
 }
