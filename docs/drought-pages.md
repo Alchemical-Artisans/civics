@@ -483,7 +483,19 @@ changes to show). **There is no page listing the versions:**
 "Published · Updated" line labelled History and on each version page beside
 the link back. It is a `<details>`, so it opens and links before anything
 hydrates, and once live it closes on a click elsewhere or Escape. Neither page
-explains what a history is. The page's own "Published" and "Updated" lines
+explains what a history is.
+
+**A card under the byline points at the changes**, because one word in the
+byline was found hard to spot. `src/lib/UpdateNotice.svelte` remembers in
+`localStorage` the version a reader last loaded the guide at and, once there is
+a newer one, the version they had before it: "It looks like you last read the
+version of this article published on …", linking the first version after that
+one. A reader with nothing remembered is pointed at the most recent update. The
+card stays after the changes have been opened, and its close button hides it
+until the next version. It is drawn only after mount, since the served page
+cannot know what a reader has read; the rules are `src/lib/update-notice.ts`.
+
+The page's own "Published" and "Updated" lines
 and its structured data's `datePublished`/`dateModified` are read off the same
 record, so the page cannot say it was updated on a day the history does not
 show.

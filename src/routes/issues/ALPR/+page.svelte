@@ -1,6 +1,7 @@
 <script lang="ts">
   import ShareButton from "$lib/ShareButton.svelte"
   import ShareMeta from "$lib/ShareMeta.svelte"
+  import UpdateNotice from "$lib/UpdateNotice.svelte"
   import VersionMenu from "$lib/VersionMenu.svelte"
   import { formatLongDate } from "$lib/calendar"
   import { Router } from "$lib/router"
@@ -321,6 +322,8 @@
     ></span
   >
 </p>
+
+<UpdateNotice issue={data.issue} versions={data.versions} />
 
 <div class="mt-2">
   <ShareButton url={sharedUrl} text={TITLE} />

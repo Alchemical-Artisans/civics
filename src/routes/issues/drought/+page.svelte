@@ -9,6 +9,7 @@
   import ShareButton from "$lib/ShareButton.svelte"
   import ShareMeta from "$lib/ShareMeta.svelte"
   import TableOfContents from "$lib/TableOfContents.svelte"
+  import UpdateNotice from "$lib/UpdateNotice.svelte"
   import VersionMenu from "$lib/VersionMenu.svelte"
   import WaterUsageChart from "$lib/WaterUsageChart.svelte"
   import { formatLongDate } from "$lib/calendar"
@@ -113,6 +114,8 @@
   <span aria-hidden="true">·</span>
   <VersionMenu issue={data.issue} versions={data.versions} label="History" />
 </p>
+
+<UpdateNotice issue={data.issue} versions={data.versions} />
 
 <div class="mt-2 print:hidden">
   <ShareButton url={sharedUrl} text={TITLE} />
@@ -749,7 +752,11 @@
     href="http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-june-2-2026"
     target="_blank"
     rel="external noopener noreferrer">will cost around $26 million (timestamp 24:00)</a
-                                                                                     >, which is expected to increase water bills by <a href="https://www.haverhillma.gov/news/posts/haverhill-mayor-shares-progress-update-on-projects-to-replenish-city-s-water-supply/">$14 per quarter</a>.
+  >, which is expected to increase water bills by
+  <a
+    href="https://www.haverhillma.gov/news/posts/haverhill-mayor-shares-progress-update-on-projects-to-replenish-city-s-water-supply/"
+    >$14 per quarter</a
+  >.
 </p>
 
 <p>
