@@ -29,7 +29,7 @@
   // way a project page is: the card a link unfurls as is `ShareMeta`'s, and
   // the posted link is the same address. The title is the one `<svelte:head>`
   // sets below, so a card and a tab cannot name the page differently.
-  const TITLE = "Haverhill Drought Guide"
+  const TITLE = "A Comprehensive Guide to Haverhill's Drought"
   // MassDEP's emergency declaration and order of 18 November 2026, with its
   // cover letter. The city hosts it on its CDN, but a copy of ours means the
   // two paragraphs resting on it do not depend on the city keeping it there.
@@ -51,7 +51,8 @@
 
   const EMERGENCY_ORDER = Router.reference("haverhill-3128000-uao-edec-wma-2026-11-18.pdf")
   const sharedUrl = Router.absolute("/issues/drought")
-  const description = "An in-depth evidence based guide to the drought in Haverhill."
+  const description =
+    "An in-depth evidence based guide to the drought in Haverhill, assembling all information available to the public in one place. Understand why it's happening, what factors led to the drought, and what the city is doing to deal with the issue."
   // Structured data for search engines, the same facts the tab and the card
   // carry. The two dates are the page's own "Published" and "Updated" lines,
   // both from the page history (`npm run drought:snapshot`, `scripts/snapshot-issue.mjs`).
