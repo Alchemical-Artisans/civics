@@ -40,8 +40,8 @@ Council packet was taking another ~50 MB of what headroom was left.
 What remains is 283 MB over 17,464 files, and the excerpts are no longer the
 biggest thing in it: `/calendar/day` was 10,906 files and 165 MB, `/calendar/week`
 another 1,558 and 29 MB — a page per day and per week since 2012, added in
-October 2026. The day pages were removed on 2026-12-13, which took the artifact
-down to roughly 118 MB; the week pages are what is left of that pair.
+October 2026. The day pages were removed on 2026-12-13; the build measured 252 MB
+afterwards, the record having grown since, with the week pages at 37 MB.
 
 So they are gitignored, they live in a Google Cloud Storage bucket, and
 `Router.excerpt` returns an absolute URL into it. Nothing in this workflow
