@@ -1,4 +1,9 @@
-# allow crawling everything by default
+# Crawl everything except the calendar's day and week pages. They are a page
+# per day and per week of the record -- over twelve thousand of them -- each
+# repeating what the month pages and the meeting pages already carry, so a
+# crawler spends its time on them and a crawl report counts them as the site.
+# The month pages (/calendar/<year>/<month>) and meeting pages stay open.
 User-agent: *
-Disallow:
+Disallow: /calendar/day/
+Disallow: /calendar/week/
 Sitemap: https://haverhill.alchemicalartisans.com/sitemap.xml
