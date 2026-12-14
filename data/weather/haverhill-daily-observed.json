@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:30:07.386Z",
+  "generatedAt": "2026-12-14T22:25:28.919Z",
   "source": "https://data.rcc-acis.org/StnData",
   "station": {
     "sid": "USC00193505",
@@ -17,7 +17,7 @@
     "snow: Snowfall (inches)",
     "snwd: Snow depth on the ground (inches)"
   ],
-  "count": 46428,
+  "count": 46430,
   "data": [
     [
       "1899-11-01",
@@ -464298,6 +464298,26 @@
       "0.00",
       "0.0",
       "0"
+    ],
+    [
+      "2026-12-13",
+      "M",
+      "M",
+      "M",
+      "M",
+      "M",
+      "M",
+      "M"
+    ],
+    [
+      "2026-12-14",
+      "M",
+      "M",
+      "M",
+      "M",
+      "M",
+      "M",
+      "M"
     ]
   ]
 }
