@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:25:26.180Z",
+  "generatedAt": "2026-12-16T17:19:10.505Z",
   "rules": [
     {
       "board": "City Council",
@@ -375,6 +375,51 @@
         }
       ],
       "cancelled": ["2026-01-14", "2026-06-10"]
+    },
+    {
+      "board": "Zoning Board of Appeals",
+      "source": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/vriol3hd/2027-boa-meeting-schedule.pdf",
+      "year": 2027,
+      "heading": "2027 BOA MEETING SCHEDULE",
+      "sittings": [
+        {
+          "date": "2027-01-20"
+        },
+        {
+          "date": "2027-02-17"
+        },
+        {
+          "date": "2027-03-17"
+        },
+        {
+          "date": "2027-04-21"
+        },
+        {
+          "date": "2027-05-19"
+        },
+        {
+          "date": "2027-06-16"
+        },
+        {
+          "date": "2027-07-21"
+        },
+        {
+          "date": "2027-08-18"
+        },
+        {
+          "date": "2027-09-15"
+        },
+        {
+          "date": "2027-10-20"
+        },
+        {
+          "date": "2027-11-17"
+        },
+        {
+          "date": "2027-12-15"
+        }
+      ],
+      "cancelled": ["2026-02-18", "2026-09-16"]
     }
   ],
   "noticeCalendar": {
@@ -535,6 +580,13 @@
       "title": "Haverhill Housing Authority Mtg.",
       "url": "https://events.haverhillma.gov/default/Detail/2026-12-21-1000-Haverhill-Housing-Authority-Mtg",
       "time": "10:00 AM"
+    },
+    {
+      "board": "School Committee",
+      "date": "2026-12-21",
+      "title": "Haverhill School Committee",
+      "url": "https://events.haverhillma.gov/default/Detail/2026-12-21-1830-Haverhill-School-Committee",
+      "time": "6:30 PM"
     },
     {
       "board": "Consentino Middle School Site Council",

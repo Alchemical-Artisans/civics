@@ -35,6 +35,8 @@
  * sheet saying it did needs a person.
  */
 /** The few entities an address or a `pdftotext` word carries. */
+import { cityFileUrl } from "./haverhill.mjs"
+
 const decodeEntities = (s) =>
   s
     .replace(/&lt;/g, "<")
@@ -68,10 +70,16 @@ const NAMES = [
 ]
 const reservoirOf = (text) => NAMES.find(([re]) => re.test(text))?.[1]
 
-/** The PDF the status page links as the current levels, or null. */
-export function levelsPdfUrl(html) {
+/**
+ * The PDF the status page links as the current levels, or null. Absolute,
+ * since the page has linked it root-relative since December 2026.
+ */
+export function levelsPdfUrl(html, base = STATUS_PAGE) {
   const hrefs = [...html.matchAll(/href="([^"]+\.pdf)"/gi)].map((m) => decodeEntities(m[1]))
-  return hrefs.find((h) => /daily-levels/i.test(h)) ?? null
+  return cityFileUrl(
+    hrefs.find((h) => /daily-levels/i.test(h)),
+    base,
+  )
 }
 
 /** Every word of `pdftotext -bbox` output, with its box. */

@@ -21,6 +21,30 @@ const SETTINGS_KEY = "db2f2ad8-3c61-42ad-985b-bd2b0d6dc284"
 export const USER_AGENT =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
 
+/**
+ * The absolute address to store for a file a city page links.
+ *
+ * Until December 2026 every document link on haverhillma.gov was absolute, to
+ * the CDN the site is served from; on the 16th the pages started linking
+ * `/media/<key>/<name>.pdf` on the city's own host instead. Both serve the same
+ * file, but the CDN address is what every record already holds, and `docId` is
+ * a hash of `fileUrl`, so storing the new spelling would have re-keyed every
+ * document the scrape touched -- and did, for the listing, where the parser only
+ * recognised the CDN link and wrote 344 file-less copies of records it already
+ * had. So a root-relative `/media/` path is put back on the CDN; anything else
+ * relative is resolved against the page it was linked from, and an absolute link
+ * is kept exactly as printed, since re-encoding it would change its hash too.
+ */
+export const CDN_MEDIA = "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/"
+
+export function cityFileUrl(href, base = ORIGIN) {
+  if (!href) return null
+  if (/^https?:\/\//i.test(href)) return href
+  if (href.startsWith("/media/") && new URL(base).hostname === new URL(ORIGIN).hostname)
+    return CDN_MEDIA + href.slice("/media/".length)
+  return new URL(href, base).href
+}
+
 const decode = (s) =>
   s
     .replace(/&amp;/g, "&")
@@ -108,8 +132,12 @@ export function parseListing(html) {
     docs.push({
       title: stripTags(link[2]),
       pageUrl: link[1],
-      // The CDN copy is the "View" link; the /media/ one is the download.
-      fileUrl: row.match(/href="(https:\/\/media[^"]+)"/)?.[1] ?? null,
+      // The file is the "View" and "Download" links -- once the CDN copy and a
+      // /media/ one respectively, both /media/ since December 2026.
+      fileUrl: cityFileUrl(
+        row.match(/href="(https:\/\/media[^"]+)"/)?.[1] ??
+          row.match(/href="(\/media\/[^"]+)"/)?.[1],
+      ),
       category: cells[1] ? stripTags(cells[1]) : "",
       description: cells[2] ? stripTags(cells[2]) : "",
     })

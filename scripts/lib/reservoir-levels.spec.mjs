@@ -22,6 +22,14 @@ describe("levelsPdfUrl", () => {
     )
     expect(levelsPdfUrl(`<a href="/a/agenda.pdf">x</a>`)).toBeNull()
   })
+
+  it("makes the root-relative link the page has used since December 2026 absolute", () => {
+    expect(
+      levelsPdfUrl(`<a href="/media/xtvjulg1/daily-levels-website-dashboard-121526.pdf">View</a>`),
+    ).toBe(
+      "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/xtvjulg1/daily-levels-website-dashboard-121526.pdf",
+    )
+  })
 })
 
 describe("parseSheet", () => {

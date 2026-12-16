@@ -23,7 +23,7 @@
  * handful with no readable date at all -- both numbers to watch if the page is
  * ever restructured.
  */
-import { USER_AGENT, classify, parseDateFromTitle, retrying } from "./haverhill.mjs"
+import { USER_AGENT, cityFileUrl, classify, parseDateFromTitle, retrying } from "./haverhill.mjs"
 
 const ORIGIN = "https://www.haverhillma.gov"
 
@@ -85,7 +85,7 @@ export function parseArchive(html, kind) {
   const events = []
   const token = /<a[^>]+href="([^"]+\.pdf[^"]*)"[^>]*>([\s\S]*?)<\/a>|>([^<>]{3,90})</gi
   for (const m of body.matchAll(token)) {
-    if (m[1]) events.push({ link: { label: text(m[2]), url: m[1] } })
+    if (m[1]) events.push({ link: { label: text(m[2]), url: cityFileUrl(m[1]) } })
     else {
       const head = readHeading(text(m[3]))
       if (head) events.push({ head })

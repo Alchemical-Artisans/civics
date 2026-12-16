@@ -5,6 +5,7 @@ import {
   parseDateFromFilename,
   parseDateFromTitle,
   parseListing,
+  cityFileUrl,
   parseMeetingDate,
 } from "./haverhill.mjs"
 
@@ -170,6 +171,22 @@ describe("parseListing", () => {
     ])
   })
 
+  it("puts a row that links only /media/ back on the CDN, as rows were in December 2026", () => {
+    const html = `
+			<tr class="document-item">
+				<td><a href="/document-manager/media-pages/x/">11-24-2026 Conservation Commission Minutes</a></td>
+				<td> Conservation Commission Minutes </td>
+				<td></td>
+				<td><div class="download-links">
+					<a href="/media/ofobdit4/20261124_hccmeetingminutes_final.pdf" download>Download</a>
+					<a href="/media/ofobdit4/20261124_hccmeetingminutes_final.pdf" target="_blank">View</a>
+				</div></td>
+			</tr>`
+    expect(parseListing(html)[0].fileUrl).toBe(
+      "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/ofobdit4/20261124_hccmeetingminutes_final.pdf",
+    )
+  })
+
   it("decodes HTML entities in categories", () => {
     const html = `<tr class="document-item"><td><a href="/p/">t</a></td><td>Administration &amp; Finance Committee Minutes</td><td></td></tr>`
     expect(parseListing(html)[0].category).toBe("Administration & Finance Committee Minutes")
@@ -177,5 +194,34 @@ describe("parseListing", () => {
 
   it("returns nothing for markup with no rows", () => {
     expect(parseListing("<table></table>")).toEqual([])
+  })
+})
+
+describe("cityFileUrl", () => {
+  const cdn = "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/"
+
+  it("puts a root-relative /media/ path on the CDN every stored record uses", () => {
+    expect(cityFileUrl("/media/cnuoknpt/december-162026-agenda.pdf")).toBe(
+      `${cdn}cnuoknpt/december-162026-agenda.pdf`,
+    )
+  })
+
+  it("keeps an absolute link exactly as printed, since docId hashes it", () => {
+    const raw = "https://www.cityofhaverhill.com/wp-content/uploads/a%20b.pdf"
+    expect(cityFileUrl(raw)).toBe(raw)
+    expect(cityFileUrl(`${cdn}x/y.pdf`)).toBe(`${cdn}x/y.pdf`)
+  })
+
+  it("resolves any other relative link against the page", () => {
+    expect(cityFileUrl("files/a.pdf", "https://www.haverhillma.gov/government/x/")).toBe(
+      "https://www.haverhillma.gov/government/x/files/a.pdf",
+    )
+    expect(cityFileUrl("/media/a.pdf", "https://events.haverhillma.gov/default/")).toBe(
+      "https://events.haverhillma.gov/media/a.pdf",
+    )
+  })
+
+  it("is null for no link", () => {
+    expect(cityFileUrl(undefined)).toBeNull()
   })
 })

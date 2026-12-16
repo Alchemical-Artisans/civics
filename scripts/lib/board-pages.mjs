@@ -20,7 +20,7 @@
  * named `boa-...`, and `boa` is how the Board of Assessors is spelled
  * everywhere else in this data.
  */
-import { USER_AGENT, parseDateFromTitle, retrying } from "./haverhill.mjs"
+import { USER_AGENT, cityFileUrl, parseDateFromTitle, retrying } from "./haverhill.mjs"
 
 export const BOARD_PAGES = [
   {
@@ -103,7 +103,7 @@ export function parseDocumentLinks(html, page) {
       text(m[3]) ||
       text(m[0].match(/title="([^"]*)"/)?.[1] ?? "") ||
       decodeURIComponent(m[2].split("/").pop() ?? "").replace(/\.[a-z]+$/i, "")
-    const doc = documentFromLink(label, m[2], page)
+    const doc = documentFromLink(label, cityFileUrl(m[2], page.url), page)
     // The page links a few documents twice, in a section and again in an
     // archive. One file is one document.
     if (doc && !seen.has(doc.fileUrl)) {

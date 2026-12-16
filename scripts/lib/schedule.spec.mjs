@@ -278,6 +278,18 @@ describe("parseScheduleLinks", () => {
     expect(links.find((l) => l.year === 2025).url).toBe("https://cdn.test/pb-2025.pdf")
   })
 
+  it("makes a root-relative link absolute, as the Zoning Board's 2027 schedule is linked", () => {
+    const html = `<a href="/media/vriol3hd/2027-boa-meeting-schedule.pdf">2027 BOA MEETING SCHEDULE</a>`
+    const [link] = parseScheduleLinks(
+      html,
+      /^(\d{4}) BOA MEETING SCHEDULE/,
+      "https://www.haverhillma.gov/x/",
+    )
+    expect(link.url).toBe(
+      "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/vriol3hd/2027-boa-meeting-schedule.pdf",
+    )
+  })
+
   it("ignores PDFs that are not schedules", () => {
     const links = parseScheduleLinks(planningHtml, planningPage.pdf)
     expect(links.some((l) => l.url.endsWith("agenda.pdf"))).toBe(false)
@@ -285,6 +297,21 @@ describe("parseScheduleLinks", () => {
 })
 
 describe("parseScheduleText", () => {
+  it("reads the Zoning Board's 2027 sheet, a colon and one space before the date", () => {
+    const text = [
+      "                2027 - BOARD OF APPEALS - 2027",
+      "    SCHEDULE OF MEETINGS and DEADLINES",
+      "",
+      "MEETING DATE: JANUARY 20, 2027",
+      "Online Filing Deadline:                                December 16, 2026",
+      "",
+      "MEETING DATE: FEBRUARY 17, 2027",
+      "Online Filing Deadline:                                  January 13, 2027",
+    ].join("\n")
+    const { sittings } = parseScheduleText(text, 2027)
+    expect(sittings.map((s) => s.date)).toEqual(["2027-01-20", "2027-02-17"])
+  })
+
   it("reads the Meeting Date line of each block", () => {
     const { sittings } = parseScheduleText(planningText, 2026)
     expect(sittings.map((s) => s.date)).toEqual(["2026-01-14", "2026-12-09"])

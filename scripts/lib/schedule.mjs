@@ -22,7 +22,7 @@
  * Only what the page says is taken here, either way.
  */
 import { spawn } from "node:child_process"
-import { LISTING_URL, USER_AGENT, parseDateFromTitle, retrying } from "./haverhill.mjs"
+import { LISTING_URL, USER_AGENT, cityFileUrl, parseDateFromTitle, retrying } from "./haverhill.mjs"
 
 export { LISTING_URL }
 
@@ -252,12 +252,12 @@ export function parseMeetingCalendars(html, page) {
  * filtered by the caller rather than here: what counts as still worth reading
  * is a question about today, not about the page.
  */
-export function parseScheduleLinks(html, pattern) {
+export function parseScheduleLinks(html, pattern, base) {
   const out = []
   for (const m of html.matchAll(/<a[^>]+href="([^"]+\.pdf[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)) {
     const label = text(m[2])
     const year = pattern.exec(label)?.[1]
-    if (year) out.push({ year: Number(year), label, url: m[1] })
+    if (year) out.push({ year: Number(year), label, url: cityFileUrl(m[1], base) })
   }
   // The same year can be linked twice -- once in the current section and again
   // in the archive. Keep the first, which is the one the page leads with.
@@ -307,7 +307,10 @@ export function parseScheduleText(pdfText, year) {
   const sittings = []
   const cancelled = []
   for (const [i, line] of lines.entries()) {
-    const m = line.match(/^\s*Meeting Date:?\s\s+(.+?)\s*$/i)
+    // "Meeting Date      June 10, 2026" on the Planning Board's sheet, where
+    // the gap is the only separator; "MEETING DATE: JANUARY 20, 2027" on the
+    // Zoning Board's, where the colon is and one space follows it.
+    const m = line.match(/^\s*Meeting Date(?::\s*|\s\s+)(.+?)\s*$/i)
     if (!m) continue
     const date = parseCalendarDate(m[1], year)
     if (!date) continue
@@ -417,7 +420,9 @@ export async function fetchMeetingCalendars({ year = new Date().getFullYear() } 
     if (page.pdf) {
       // The dates are in a linked PDF, one per year. A schedule whose year is
       // already out has nothing left to project, so the archive is skipped.
-      for (const link of parseScheduleLinks(html, page.pdf).filter((l) => l.year >= year)) {
+      for (const link of parseScheduleLinks(html, page.pdf, page.url).filter(
+        (l) => l.year >= year,
+      )) {
         console.log(`    ${link.label}`)
         const { sittings, cancelled } = parseScheduleText(
           await pdfText(link.url, `fetch ${link.label}`),
