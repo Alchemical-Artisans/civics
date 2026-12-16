@@ -103,6 +103,11 @@ schedule.</p>
 `
 
 describe("parseCalendarDate", () => {
+  it("drops the footnote marks the License Commission's 2027 table puts before a date", () => {
+    expect(parseCalendarDate("*January 14, 2027", 2027)).toBe("2027-01-14")
+    expect(parseCalendarDate("**November 4, 2027", 2027)).toBe("2027-11-04")
+  })
+
   it("reads the long form the License Commission prints", () => {
     expect(parseCalendarDate("January 8, 2026", 2026)).toBe("2026-01-08")
     expect(parseCalendarDate("  December 3, 2026 ", 2026)).toBe("2026-12-03")

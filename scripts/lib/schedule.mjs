@@ -151,7 +151,10 @@ function iso(year, month, day) {
  * things the rest of this project's date handling avoids.
  */
 export function parseCalendarDate(text, year) {
-  const trimmed = text.trim()
+  // A leading asterisk is a footnote mark, not part of the date: the License
+  // Commission's 2027 table writes `*January 14, 2027` and `**November 4, 2027`,
+  // keyed to a note over the table saying which Thursday of the month each is.
+  const trimmed = text.trim().replace(/^\*+\s*/, "")
   const long = trimmed.match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/)
   if (long) return iso(Number(long[3]), MONTHS[long[1].toLowerCase()], Number(long[2]))
   const slashed = trimmed.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?$/)
