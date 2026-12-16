@@ -68,12 +68,13 @@ describe("fiscalYears", () => {
     expect(fiscalYears().find((y) => y.year === 2027)?.id).toBe("fy2027")
   })
 
-  // The city's page prints these two years with no link behind the words
-  // "Mayor's Budget", and lists no audit for a year it has not yet audited.
+  // The city's page lists no audit for a year it has not yet audited. It also
+  // printed "Mayor's Budget" with no link behind it for FY2022 and FY2023 until
+  // its redesign of December 2026, which links both books.
   it("records the gaps in the city's own listing", () => {
     const by = new Map(fiscalYears().map((y) => [y.year, y]))
-    expect(by.get(2023)!.budget).toBeNull()
-    expect(by.get(2022)!.budget).toBeNull()
+    expect(by.get(2023)!.budget).toContain("1-final-budget-book-all-pages-51022.pdf")
+    expect(by.get(2022)!.budget).toContain("haverhill-budgetbook22.pdf")
     expect(by.get(2027)!.audit).toBeNull()
     expect(by.get(2025)!.audit).toContain("haverhill-financials-25.pdf")
   })

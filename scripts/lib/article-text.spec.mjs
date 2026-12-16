@@ -99,9 +99,7 @@ describe("articleBlocks", () => {
 
   it("reads the ALPR guide's comparison and records", () => {
     const blocks = articleBlocks(read("src/routes/issues/ALPR/+page.svelte"))
-    expect(
-      blocks.some((b) => b.tag === "h3" && b.text === "What counts as a license plate reader"),
-    ).toBe(true)
+    expect(blocks.some((b) => b.tag === "h3" && b.text === "What it can be used for")).toBe(true)
     for (const { text } of blocks) {
       expect(text).not.toMatch(/[<>]|\{[#@:/]|\{\w+\.|\{[A-Z_]+\}/)
       expect(text).not.toMatch(/\]\(\)/)
