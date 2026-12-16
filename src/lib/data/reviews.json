@@ -1613,6 +1613,9 @@
     "settled": true,
     "gone": true
   },
+  "minutes-archive::091019-min-signed-web.pdf": {
+    "settled": true
+  },
   "minutes-archive::10.8.19. Min signed web.pdf": {
     "settled": true,
     "gone": true
@@ -1637,6 +1640,9 @@
     "settled": true,
     "gone": true
   },
+  "minutes-archive::boa-mtg-min-05142019.pdf": {
+    "settled": true
+  },
   "minutes-archive::inaugural-jan-1-2018.pdf": {
     "needsReview": false,
     "date": "2018-01-01"
@@ -1657,6 +1663,9 @@
   },
   "planning-board::doc120426.pdf": {
     "needsReview": false
+  },
+  "planning-board::pb-minutes-5-8-19.pdf": {
+    "settled": true
   },
   "planning-board::pbmnt81124.pdf": {
     "needsReview": false,
@@ -1736,6 +1745,9 @@
   "zoning-board-of-appeals::februaty-2124-boa-meeting-minutes.pdf": {
     "needsReview": false,
     "date": "2024-02-21"
+  },
+  "zoning-board-of-appeals::may-15-2019-boa-agenda.pdf": {
+    "settled": true
   },
   "zoning-board-of-appeals::minutes-july-162025.pdf": {
     "needsReview": false,

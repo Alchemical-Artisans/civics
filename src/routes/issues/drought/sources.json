@@ -168,13 +168,11 @@
   },
   "3b8caf2": {
     "url": "https://www.haverhillma.gov/living-here/waterwastewater-services/water-supply-emergency-current-status-projects/frequently-asked-questions",
-    "status": "changed",
-    "md5": "23655fcd417645429b2c595153f138e9",
+    "status": "ok",
+    "md5": "37cc36cfa6561ed531a4ed577a6405a4",
     "checked": "2026-12-16",
     "reader": 2,
-    "since": "2026-12-07",
-    "current": "37cc36cfa6561ed531a4ed577a6405a4",
-    "changed": "2026-12-16"
+    "since": "2026-12-07"
   },
   "ba795ce": {
     "url": "https://www.haverhillma.gov/living-here/waterwastewater-services/water-supplydrought-information/",

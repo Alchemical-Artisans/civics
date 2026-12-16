@@ -45,17 +45,17 @@
     "md5": "89e6c40923d1690b501a4d18c6c91de6",
     "checked": "2026-12-16",
     "since": "2026-12-02",
-    "reader": 2
+    "reader": 2,
+    "pending": "8e9316e005a1b9373fa9fac114463fd9",
+    "pendingSince": "2026-12-16"
   },
   "a4293ff": {
     "url": "https://abcnews.com/US/officer-allegedly-flock-license-plate-cameras-track-boyfriends/story?id=135418955",
     "status": "ok",
-    "md5": "bdc09cd0c13823e1f254f6d8ecbf6165",
+    "md5": "d12ff111e186893fec3d26c5008fc8cc",
     "checked": "2026-12-16",
     "since": "2026-12-02",
-    "reader": 2,
-    "pending": "d12ff111e186893fec3d26c5008fc8cc",
-    "pendingSince": "2026-12-16"
+    "reader": 2
   },
   "b6d02a5": {
     "url": "https://assets.aclu.org/live/uploads/2023/07/embargo-drones-as-first-responder-programs-final-electronic.pdf",
@@ -140,13 +140,11 @@
   },
   "6d26763": {
     "url": "https://patents.google.com/patent/US11416545B1/en",
-    "status": "changed",
-    "md5": "00f1effa7652061a9d198b1bf1153938",
+    "status": "ok",
+    "md5": "603bd07e50ff9a92b8cb32b0cebcce11",
     "checked": "2026-12-16",
     "since": "2026-12-02",
-    "reader": 2,
-    "current": "603bd07e50ff9a92b8cb32b0cebcce11",
-    "changed": "2026-12-16"
+    "reader": 2
   },
   "55b86d0": {
     "url": "https://privacysos.org/blog/mass-high-court-license-plate-reader-surveillance-can-trigger-constitutional-protections/",
@@ -223,32 +221,26 @@
   "9ca9fe9": {
     "url": "https://www.cnn.com/2024/02/05/us/colorado-aurora-settlement-stolen-vehicle-mixup",
     "status": "ok",
-    "md5": "dc7d096c8831b9b7a99d661e872a66e1",
+    "md5": "4abbce3686efd437e5dda53933b0ae7c",
     "checked": "2026-12-16",
     "since": "2026-12-02",
-    "reader": 2,
-    "pending": "4abbce3686efd437e5dda53933b0ae7c",
-    "pendingSince": "2026-12-16"
+    "reader": 2
   },
   "c9f2a11": {
     "url": "https://www.cnn.com/2026/07/26/us/flock-cameras-surveillance-abuse",
     "status": "ok",
-    "md5": "3c3626f6d9422d5faa18fb5508e819c0",
+    "md5": "7a9c0290aa409ac29577e6ca51dd0392",
     "checked": "2026-12-16",
     "since": "2026-12-02",
-    "reader": 2,
-    "pending": "7a9c0290aa409ac29577e6ca51dd0392",
-    "pendingSince": "2026-12-16"
+    "reader": 2
   },
   "d1af142": {
     "url": "https://www.cnn.com/2026/08/26/us/flock-kentucky-police-officer-arrest",
     "status": "ok",
-    "md5": "57cb49ddf643be216ceadb775d64d267",
+    "md5": "a4f37fe0833f1ba3d1c94d74c347beeb",
     "checked": "2026-12-16",
     "since": "2026-12-02",
-    "reader": 2,
-    "pending": "a4f37fe0833f1ba3d1c94d74c347beeb",
-    "pendingSince": "2026-12-16"
+    "reader": 2
   },
   "8229e30": {
     "url": "https://www.congress.gov/crs_external_products/IF/HTML/IF13068.html",

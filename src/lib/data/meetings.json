@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T17:17:01.534Z",
+  "generatedAt": "2026-12-16T17:33:11.583Z",
   "source": "https://www.haverhillma.gov/government/agendas-and-minutes/",
   "count": 3117,
   "meetings": [
@@ -11241,9 +11241,9 @@
     },
     {
       "title": "Meeting has been canceled; Cancelation – City Clerk Posting with agenda Remote Regular Meeting 111325",
-      "description": "meeting_has_been_canceled;_cancelation_â€“_city_clerk_posting_with_agenda_remote_regular_meeting_111325.pdf",
+      "description": "meeting_has_been_canceled;_cancelation_–_city_clerk_posting_with_agenda_remote_regular_meeting_111325.pdf",
       "pageUrl": "https://www.haverhill-ps.org/meeting-schedule-and-agenda-packet",
-      "fileUrl": "https://files.smartsites.parentsquare.com/10015/meeting_has_been_canceled;_cancelation_â€“_city_clerk_posting_with_agenda_remote_regular_meeting_111325.pdf",
+      "fileUrl": "https://files.smartsites.parentsquare.com/10015/meeting_has_been_canceled;_cancelation_–_city_clerk_posting_with_agenda_remote_regular_meeting_111325.pdf",
       "board": "School Committee",
       "kind": "agenda",
       "category": "School Committee Agendas",
@@ -11255,8 +11255,7 @@
       "filenameDate": null,
       "needsReview": false,
       "source": "https://www.haverhill-ps.org/meeting-schedule-and-agenda-packet",
-      "settled": true,
-      "docId": "meeting-schedule-and-agenda-packet-71cd2501"
+      "docId": "meeting-schedule-and-agenda-packet-b82dbb1e"
     },
     {
       "title": "2025-11-06 Conservation Commission Agenda (Postponed from October 30th)",
@@ -17634,9 +17633,9 @@
     },
     {
       "title": "Additional Presentations Super Report Grants, Slides on Enrollments as of 10 21 24 – SC",
-      "description": "additional_presentations_-_super_report_grants_slides_on_enrollments_as_of_10_21_24_â€“_sc.pdf",
+      "description": "additional_presentations_-_super_report_grants_slides_on_enrollments_as_of_10_21_24_–_sc.pdf",
       "pageUrl": "https://www.haverhill-ps.org/meeting-schedule-and-agenda-packet",
-      "fileUrl": "https://files.smartsites.parentsquare.com/10015/additional_presentations_-_super_report_grants_slides_on_enrollments_as_of_10_21_24_â€“_sc.pdf",
+      "fileUrl": "https://files.smartsites.parentsquare.com/10015/additional_presentations_-_super_report_grants_slides_on_enrollments_as_of_10_21_24_–_sc.pdf",
       "board": "School Committee",
       "kind": "other",
       "category": "School Committee Documents",
@@ -17648,8 +17647,7 @@
       "filenameDate": null,
       "needsReview": false,
       "source": "https://www.haverhill-ps.org/meeting-schedule-and-agenda-packet",
-      "settled": true,
-      "docId": "meeting-schedule-and-agenda-packet-5ce53700"
+      "docId": "meeting-schedule-and-agenda-packet-50070f2d"
     },
     {
       "title": "Haverhill School Committee Portfolio 102424",
@@ -44205,7 +44203,8 @@
       "dateConflict": false,
       "filenameDate": "2019-09-10",
       "needsReview": false,
-      "docId": "minutes-archive-81477712"
+      "docId": "minutes-archive-81477712",
+      "settled": true
     },
     {
       "title": "September 5, 2019",
@@ -45200,7 +45199,8 @@
       "filenameDate": "2019-05-15",
       "needsReview": false,
       "source": "https://www.haverhillma.gov/government/boards-committees-and-commissions/zoning-board-of-appeals/",
-      "docId": "zoning-board-of-appeals-8da4b5da"
+      "docId": "zoning-board-of-appeals-8da4b5da",
+      "settled": true
     },
     {
       "title": "May 15, 2019 Minutes",
@@ -45236,7 +45236,8 @@
       "dateConflict": false,
       "filenameDate": "2019-05-14",
       "needsReview": false,
-      "docId": "minutes-archive-9027e9a3"
+      "docId": "minutes-archive-9027e9a3",
+      "settled": true
     },
     {
       "title": "May 14 2019",
@@ -45326,7 +45327,8 @@
       "filenameDate": null,
       "needsReview": false,
       "source": "https://www.haverhillma.gov/government/boards-committees-and-commissions/planning-board/",
-      "docId": "planning-board-de1fe458"
+      "docId": "planning-board-de1fe458",
+      "settled": true
     },
     {
       "title": "May 7 2019",
