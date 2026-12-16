@@ -390,6 +390,9 @@
     "needsReview": false,
     "board": "Board of Assessors"
   },
+  "agenda-and-minutes-31::none": {
+    "needsReview": true
+  },
   "agenda-and-minutes-32::board-of-assessors-mtg-11102026.pdf": {
     "board": "Board of Assessors"
   },
@@ -410,6 +413,9 @@
   },
   "agenda-and-minutes-7::boa-mtg-min-10142025.pdf": {
     "board": "Board of Assessors"
+  },
+  "agenda-and-minutes-7::none": {
+    "needsReview": true
   },
   "agenda-and-minutes-8::mtg-boa-12092025.pdf": {
     "board": "Board of Assessors"
@@ -874,6 +880,9 @@
   },
   "city-council-amended-schedule-2025::citycouncilscheduleamended_2025.pdf": {
     "needsReview": false
+  },
+  "city-council-amended-schedule-2025::none": {
+    "needsReview": true
   },
   "city-council-budget-conference-meeting-june-1-2021::none": {
     "orphan": false

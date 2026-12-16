@@ -1,117 +1,117 @@
 {
-  "generatedAt": "2026-12-14T22:25:23.183Z",
+  "generatedAt": "2026-12-16T17:05:27.934Z",
   "source": "https://www.haverhillma.gov/government/finance/budget-and-finance/financial-reports/budget-and-audit-reports/",
   "count": 22,
   "years": [
     {
       "year": 2027,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/mtqjdhgd/fy-2027-budget-book-for-electronic-distribution-compressed.pdf",
+      "budget": "https://www.haverhillma.gov/media/mtqjdhgd/fy-2027-budget-book-for-electronic-distribution-compressed.pdf",
       "audit": null
     },
     {
       "year": 2026,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/wjrn44js/corrected-fy-2026-budget-book-6225.pdf",
+      "budget": "https://www.haverhillma.gov/media/wjrn44js/corrected-fy-2026-budget-book-6225.pdf",
       "audit": null
     },
     {
       "year": 2025,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/kwglg325/fy-2025-budget-for-web.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/fzcgjgfa/haverhill-financials-25.pdf"
+      "budget": "https://www.haverhillma.gov/media/kwglg325/fy-2025-budget-for-web.pdf",
+      "audit": "https://www.haverhillma.gov/media/fzcgjgfa/haverhill-financials-25.pdf"
     },
     {
       "year": 2024,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/teyfiqn2/final-fy-2024-mayors-budget-proposal.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/n1tdlbdc/haverhill-ma-319030-fs24-final.pdf"
+      "budget": "https://www.haverhillma.gov/media/teyfiqn2/final-fy-2024-mayors-budget-proposal.pdf",
+      "audit": "https://www.haverhillma.gov/media/n1tdlbdc/haverhill-ma-319030-fs24-final.pdf"
     },
     {
       "year": 2023,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/1topzsle/1-final-budget-book-all-pages-51022.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/ncwmcruh/haverhill-fy2023-financial-statements.pdf"
+      "budget": "https://www.haverhillma.gov/media/1topzsle/1-final-budget-book-all-pages-51022.pdf",
+      "audit": "https://www.haverhillma.gov/media/ncwmcruh/haverhill-fy2023-financial-statements.pdf"
     },
     {
       "year": 2022,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/jmepv2b5/haverhill-budgetbook22.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/kgmdkukz/haverhill-fy2022-financial-statements.pdf"
+      "budget": "https://www.haverhillma.gov/media/jmepv2b5/haverhill-budgetbook22.pdf",
+      "audit": "https://www.haverhillma.gov/media/kgmdkukz/haverhill-fy2022-financial-statements.pdf"
     },
     {
       "year": 2021,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/l0rdhhtc/haverhill-budgetbook21.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/yptiwre3/haverhill-fy2021-financial-statements.pdf"
+      "budget": "https://www.haverhillma.gov/media/l0rdhhtc/haverhill-budgetbook21.pdf",
+      "audit": "https://www.haverhillma.gov/media/yptiwre3/haverhill-fy2021-financial-statements.pdf"
     },
     {
       "year": 2020,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/p10hvqqx/haverhill-budgetbook20-mayor.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/gr5hkk2s/h-haverhill-2020-gasb-fs-final.pdf"
+      "budget": "https://www.haverhillma.gov/media/p10hvqqx/haverhill-budgetbook20-mayor.pdf",
+      "audit": "https://www.haverhillma.gov/media/gr5hkk2s/h-haverhill-2020-gasb-fs-final.pdf"
     },
     {
       "year": 2019,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/td0la1uv/haverhill-budgetbook19-mayor.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/hjya5zsn/haverhill-fy2019-financial-statements.pdf"
+      "budget": "https://www.haverhillma.gov/media/td0la1uv/haverhill-budgetbook19-mayor.pdf",
+      "audit": "https://www.haverhillma.gov/media/hjya5zsn/haverhill-fy2019-financial-statements.pdf"
     },
     {
       "year": 2018,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/kjzapzfk/haverhill-budgetbook18.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/qlfpogsm/haverhill-fy2018-financial-statements.pdf"
+      "budget": "https://www.haverhillma.gov/media/kjzapzfk/haverhill-budgetbook18.pdf",
+      "audit": "https://www.haverhillma.gov/media/qlfpogsm/haverhill-fy2018-financial-statements.pdf"
     },
     {
       "year": 2017,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/qcgbsksd/haverhill-budgetbook17.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/tysex00v/haverhill-fy2017-financial-statements.pdf"
+      "budget": "https://www.haverhillma.gov/media/qcgbsksd/haverhill-budgetbook17.pdf",
+      "audit": "https://www.haverhillma.gov/media/tysex00v/haverhill-fy2017-financial-statements.pdf"
     },
     {
       "year": 2016,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/w3nbpelo/haverhill-budgetbook16.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/wtwn4os5/haverhill-fy2016-financial-statements-updated.pdf"
+      "budget": "https://www.haverhillma.gov/media/w3nbpelo/haverhill-budgetbook16.pdf",
+      "audit": "https://www.haverhillma.gov/media/wtwn4os5/haverhill-fy2016-financial-statements-updated.pdf"
     },
     {
       "year": 2015,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/ooif3ny2/budget-book-2015.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/bfxiu54x/h-haverhill-2015-gasb-fs-fed-version.pdf"
+      "budget": "https://www.haverhillma.gov/media/ooif3ny2/budget-book-2015.pdf",
+      "audit": "https://www.haverhillma.gov/media/bfxiu54x/h-haverhill-2015-gasb-fs-fed-version.pdf"
     },
     {
       "year": 2014,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/nfsby04t/mayor-proposed-budget.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/scijahpg/h-haverhill-2014-gasb-fs-fed-version.pdf"
+      "budget": "https://www.haverhillma.gov/media/nfsby04t/mayor-proposed-budget.pdf",
+      "audit": "https://www.haverhillma.gov/media/scijahpg/h-haverhill-2014-gasb-fs-fed-version.pdf"
     },
     {
       "year": 2013,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/vp3djhac/budgetbook13.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/eyyhqey2/h___haverhill_2013_gasb_fs___fed_version.pdf"
+      "budget": "https://www.haverhillma.gov/media/vp3djhac/budgetbook13.pdf",
+      "audit": "https://www.haverhillma.gov/media/eyyhqey2/h___haverhill_2013_gasb_fs___fed_version.pdf"
     },
     {
       "year": 2012,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/2r2lkw4b/budgetbook12.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/tmgofmts/h___haverhill_2012_gasb_fs___fed_version.pdf"
+      "budget": "https://www.haverhillma.gov/media/2r2lkw4b/budgetbook12.pdf",
+      "audit": "https://www.haverhillma.gov/media/tmgofmts/h___haverhill_2012_gasb_fs___fed_version.pdf"
     },
     {
       "year": 2011,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/lqad3tf1/budgetbook11.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/qm4lpepk/h___haverhill_2011_gasb_fs_fed_version.pdf"
+      "budget": "https://www.haverhillma.gov/media/lqad3tf1/budgetbook11.pdf",
+      "audit": "https://www.haverhillma.gov/media/qm4lpepk/h___haverhill_2011_gasb_fs_fed_version.pdf"
     },
     {
       "year": 2010,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/prddfqxk/budgetbook10.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/jujbhyuv/h___haverhill_2010_gasb_fs_fed_version__2_.pdf"
+      "budget": "https://www.haverhillma.gov/media/prddfqxk/budgetbook10.pdf",
+      "audit": "https://www.haverhillma.gov/media/jujbhyuv/h___haverhill_2010_gasb_fs_fed_version__2_.pdf"
     },
     {
       "year": 2009,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/bzgdrack/budgetbook09.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/cqxjwzvc/h___haverhill_2009_gasb_fs_fed_version_w_cap__2_.pdf"
+      "budget": "https://www.haverhillma.gov/media/bzgdrack/budgetbook09.pdf",
+      "audit": "https://www.haverhillma.gov/media/cqxjwzvc/h___haverhill_2009_gasb_fs_fed_version_w_cap__2_.pdf"
     },
     {
       "year": 2008,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/wueboanz/budgetbook08.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/b4olkdiy/haverhill_audited_financials__fy08_.pdf"
+      "budget": "https://www.haverhillma.gov/media/wueboanz/budgetbook08.pdf",
+      "audit": "https://www.haverhillma.gov/media/b4olkdiy/haverhill_audited_financials__fy08_.pdf"
     },
     {
       "year": 2007,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/qzodmojf/budgetbook07.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/zv0bxcnq/haverhill_audited_financials__fy07_.pdf"
+      "budget": "https://www.haverhillma.gov/media/qzodmojf/budgetbook07.pdf",
+      "audit": "https://www.haverhillma.gov/media/zv0bxcnq/haverhill_audited_financials__fy07_.pdf"
     },
     {
       "year": 2006,
-      "budget": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/2i2jgoq2/budgetbook06.pdf",
-      "audit": "https://media-001-us.cdn.govstack.com/haverhillma-003-us/media/0synb51w/haverhill_audited_financials__fy06_.pdf"
+      "budget": "https://www.haverhillma.gov/media/2i2jgoq2/budgetbook06.pdf",
+      "audit": "https://www.haverhillma.gov/media/0synb51w/haverhill_audited_financials__fy06_.pdf"
     }
   ]
 }
