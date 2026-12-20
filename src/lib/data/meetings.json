@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T17:33:11.583Z",
+  "generatedAt": "2026-12-20T13:19:42.200Z",
   "source": "https://www.haverhillma.gov/government/agendas-and-minutes/",
   "count": 3117,
   "meetings": [
@@ -28887,7 +28887,7 @@
       "description": "",
       "pageUrl": "http://haverhillcommunitytv.org/video/haverhill-city-council-meeting-september-14-2022",
       "fileUrl": null,
-      "date": "2022-09-13",
+      "date": "2022-09-14",
       "board": "City Council",
       "kind": "recording",
       "category": "City Council Recordings",
@@ -44203,8 +44203,8 @@
       "dateConflict": false,
       "filenameDate": "2019-09-10",
       "needsReview": false,
-      "docId": "minutes-archive-81477712",
-      "settled": true
+      "settled": true,
+      "docId": "minutes-archive-81477712"
     },
     {
       "title": "September 5, 2019",
@@ -45199,8 +45199,8 @@
       "filenameDate": "2019-05-15",
       "needsReview": false,
       "source": "https://www.haverhillma.gov/government/boards-committees-and-commissions/zoning-board-of-appeals/",
-      "docId": "zoning-board-of-appeals-8da4b5da",
-      "settled": true
+      "settled": true,
+      "docId": "zoning-board-of-appeals-8da4b5da"
     },
     {
       "title": "May 15, 2019 Minutes",
@@ -45236,8 +45236,8 @@
       "dateConflict": false,
       "filenameDate": "2019-05-14",
       "needsReview": false,
-      "docId": "minutes-archive-9027e9a3",
-      "settled": true
+      "settled": true,
+      "docId": "minutes-archive-9027e9a3"
     },
     {
       "title": "May 14 2019",
@@ -45327,8 +45327,8 @@
       "filenameDate": null,
       "needsReview": false,
       "source": "https://www.haverhillma.gov/government/boards-committees-and-commissions/planning-board/",
-      "docId": "planning-board-de1fe458",
-      "settled": true
+      "settled": true,
+      "docId": "planning-board-de1fe458"
     },
     {
       "title": "May 7 2019",
