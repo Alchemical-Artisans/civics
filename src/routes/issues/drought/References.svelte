@@ -8,7 +8,7 @@
   // contents list, and a group heading written as `{group.heading}` there
   // would arrive as that expression rather than its words.
   //
-  // An entry with a `title` quotes it and links it, the description after;
+  // An entry with a `title` quotes it and links it, any description after;
   // one without links its description, which is all there is to say.
 </script>
 
@@ -17,8 +17,8 @@
     {#if ref.internal}
       <a href={ref.href}>{ref.description}</a>
     {:else if ref.title}
-      <Link href={ref.href}>&ldquo;{ref.title}&rdquo;</Link>
-      {ref.description}
+      <Link href={ref.href}>"{ref.title}"</Link>
+      {#if ref.description}{ref.description}{/if}
     {:else}
       <Link href={ref.href}>{ref.description}</Link>
     {/if}

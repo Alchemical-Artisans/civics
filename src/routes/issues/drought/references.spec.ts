@@ -62,6 +62,10 @@ describe("the drought guide's References", () => {
     expect(new Set(appendix.map((r) => r.href)).size).toBe(15)
   })
 
+  it("gives every entry something to link: its own title, or else our description", () => {
+    expect(entries.filter((r) => !r.title && !r.description)).toEqual([])
+  })
+
   it("lists each source once", () => {
     const all = entries.flatMap((r) => [r.href, ...(r.also ?? [])]).map(bare)
     expect(all.length).toBe(new Set(all).size)
