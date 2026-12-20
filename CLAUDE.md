@@ -724,7 +724,7 @@ name its districts. Its search box is the reader's browser asking
 OpenStreetMap's Nominatim directly -- a prerendered site has no server to
 geocode with -- on submit only, as Nominatim's usage policy asks, bounded to the
 city's box; `precinctAt` says which precinct the result is in, and
-`ShapeMap`'s `focus` prop pans and zooms to it.
+`ShapeMap`'s `focus` prop drops the pin at the reader's own zoom, panning only when it would be off screen.
 
 **`/` is the landing page** (`src/routes/+page.svelte`): the site's name, a
 slogan, and two cards side by side — the meeting calendar and the project the

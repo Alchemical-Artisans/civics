@@ -155,10 +155,12 @@
      */
     hoverLabel?: boolean
     /**
-     * A point to bring into view, centred and at street level: a place a
-     * reader searched for. Only an interactive, hydrated map can move, so on
-     * any other it does nothing -- draw a marker at the same point as well,
-     * which is what shows the place either way.
+     * A point to keep in view: a place a reader searched for. The zoom is
+     * left where the reader set it -- a search drops a pin, it does not
+     * dive to street level -- and the map pans to centre the point only
+     * when it would otherwise be off screen. Only an interactive, hydrated
+     * map can move, so on any other it does nothing; draw a marker at the
+     * same point as well, which is what shows the place either way.
      */
     focus?: LonLat | null
   } = $props()
@@ -252,16 +254,20 @@
   }
   const zoomBy = (factor: number) => zoomAt(box.w / 2, box.h / 2, factor)
 
-  // Street level is tile zoom 17. Tracks `focus` alone: a resize or a pan
-  // afterwards must not snap the view back to the last search.
-  const STREET_ZOOM = 17
+  // Tracks `focus` alone: a resize or a pan afterwards must not snap the
+  // view back to the last search.
   $effect(() => {
     const target = focus
     if (!target) return
     untrack(() => {
       if (!live) return
       const [cx, cy] = project(target, f.z)
-      view = { cx, cy, s: Math.min(maxS, Math.max(v.s, 2 ** (STREET_ZOOM - f.z))) }
+      const inView =
+        cx >= shown.x &&
+        cx <= shown.x + shown.width &&
+        cy >= shown.y &&
+        cy <= shown.y + shown.height
+      if (!inView) view = { ...v, cx, cy }
     })
   })
 
