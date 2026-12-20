@@ -72,7 +72,12 @@
       const response = await fetch(`https://nominatim.openstreetmap.org/search?${params}`)
       if (!response.ok) throw new Error(String(response.status))
       const found = (await response.json()) as { display_name: string; lat: string; lon: string }[]
-      results = found.map((r) => ({ name: r.display_name, point: [+r.lon, +r.lat] }))
+      // The query is bounded to the city's box, but a box is not the city:
+      // its corners take in Methuen and Groveland, whose streets share names
+      // with Haverhill's. Only a place inside the ward lines is kept.
+      results = found
+        .map((r): Place => ({ name: r.display_name, point: [+r.lon, +r.lat] }))
+        .filter((r) => precinctAt(r.point))
       if (results.length) choose(results[0])
       else {
         place = null
@@ -132,7 +137,12 @@
           id: p.id,
           shape: p.shape,
           name: precinctName(p.id),
-          onselect: () => (chosen = { precinct: p }),
+          onselect: () => {
+            // The panel would otherwise go on naming the searched place over
+            // a precinct it is not in.
+            place = null
+            chosen = { precinct: p }
+          },
           fill: wardColour(p.ward),
           opacity: chosen?.precinct.id === p.id ? 0.6 : 0.35,
           label: p.id,
@@ -176,8 +186,6 @@
           <dt class="text-slate-500">State House</dt>
           <dd>{districts.house}</dd>
         </dl>
-      {:else if place}
-        <p class="text-slate-600">That place is outside Haverhill's ward lines.</p>
       {/if}
 
       {#if results && results.length > 1}

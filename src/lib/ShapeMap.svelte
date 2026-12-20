@@ -235,6 +235,15 @@
    */
   const nameSize = $derived(live ? 15 / v.s : f.width / 22)
 
+  /**
+   * The white casing round a label, the same bargain again. It was a fixed
+   * `3px` in the stylesheet, which in an SVG means three of the frame's
+   * pixels: right on a static map, and on a live one zoomed to street level
+   * thirty-odd times that, a white blob swallowing the label it was meant to
+   * set off.
+   */
+  const casing = $derived(live ? 3 / v.s : 3)
+
   const zoomAt = (px: number, py: number, factor: number) => {
     const s = Math.min(maxS, Math.max(minS, v.s * factor))
     const wx = v.cx - box.w / (2 * v.s) + px / v.s
@@ -439,7 +448,7 @@
         </g>
       {/each}
 
-      <g aria-hidden="true" class="labels" font-size={unit}>
+      <g aria-hidden="true" class="labels" font-size={unit} stroke-width={casing}>
         {#each lines.filter((l) => l.label) as line (line.name)}
           {@const middle = line.points[Math.floor(line.points.length / 2)]}
           {@const [x, y] = project(middle, f.z)}
@@ -450,7 +459,7 @@
       <!-- Labels are the link's own name in shorter form, so they are hidden
          from a screen reader, which already has the long one; and they let a
          click through to the shape underneath. -->
-      <g aria-hidden="true" class="labels" font-size={unit}>
+      <g aria-hidden="true" class="labels" font-size={unit} stroke-width={casing}>
         {#each areas.filter((a) => a.label) as area (area.id)}
           {@const [x, y] = project(labelPoint(area.shape), f.z)}
           <text {x} {y} text-anchor="middle" dominant-baseline="central">{area.label}</text>
@@ -580,10 +589,18 @@
   .selectable:focus-visible {
     fill-opacity: 0.85;
   }
-  .selectable:focus-visible {
+  /* The browser's own focus ring on an SVG shape is its bounding box, a
+     rectangle round a precinct that is anything but; a click focuses the
+     shape too, so `:focus` and not just `:focus-visible`. The keyboard gets
+     the stroke below instead, held at screen pixels so it does not swell as
+     a live map zooms in. */
+  .selectable:focus {
     outline: none;
+  }
+  .selectable:focus-visible {
     stroke: #0f172a;
     stroke-width: 3;
+    vector-effect: non-scaling-stroke;
   }
   .area,
   .area path {
@@ -656,7 +673,6 @@
     font-weight: 600;
     paint-order: stroke;
     stroke: white;
-    stroke-width: 3px;
     pointer-events: none;
   }
   .marker circle {
