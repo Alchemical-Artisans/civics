@@ -48,6 +48,7 @@
     projects: within("/projects") || within("/budget"),
     issues: within("/issues"),
     calendar: within("/calendar"),
+    map: within("/map"),
   })
 
   const bar = $derived(barOf(page.data))
@@ -290,6 +291,16 @@
         aria-current={current.calendar ? "page" : undefined}
       >
         Calendar
+      </a>
+
+      <a
+        class="underline decoration-slate-300 hover:decoration-slate-900 {current.map
+          ? 'font-medium text-slate-900'
+          : 'text-slate-600'}"
+        href={Router.cityMap()}
+        aria-current={current.map ? "page" : undefined}
+      >
+        Map
       </a>
     </nav>
   </div>

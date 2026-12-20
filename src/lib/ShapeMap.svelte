@@ -105,6 +105,7 @@
     caption = "",
     interactive = true,
     hoverLabel = false,
+    focus = null,
   }: {
     /** What the map shows, as one phrase: the figure's accessible name. */
     title: string
@@ -153,6 +154,13 @@
      * anyway.
      */
     hoverLabel?: boolean
+    /**
+     * A point to bring into view, centred and at street level: a place a
+     * reader searched for. Only an interactive, hydrated map can move, so on
+     * any other it does nothing -- draw a marker at the same point as well,
+     * which is what shows the place either way.
+     */
+    focus?: LonLat | null
   } = $props()
 
   const f = $derived(frame(bounds, width, height))
@@ -234,6 +242,19 @@
     view = { cx: wx - px / s + box.w / (2 * s), cy: wy - py / s + box.h / (2 * s), s }
   }
   const zoomBy = (factor: number) => zoomAt(box.w / 2, box.h / 2, factor)
+
+  // Street level is tile zoom 17. Tracks `focus` alone: a resize or a pan
+  // afterwards must not snap the view back to the last search.
+  const STREET_ZOOM = 17
+  $effect(() => {
+    const target = focus
+    if (!target) return
+    untrack(() => {
+      if (!live) return
+      const [cx, cy] = project(target, f.z)
+      view = { cx, cy, s: Math.min(maxS, Math.max(v.s, 2 ** (STREET_ZOOM - f.z))) }
+    })
+  })
 
   // The wheel needs `preventDefault`, which a passive listener may not call.
   $effect(() => {

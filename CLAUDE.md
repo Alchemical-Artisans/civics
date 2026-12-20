@@ -717,6 +717,15 @@ its colour, being what the reader came to look at. The reader's browser fetches 
 does for `AddressMap`'s embed. Do not name an SVG class after a Tailwind utility
 (`outline` drew a rectangle round every ward).
 
+**`/map` is the city on one `ShapeMap`**, reached from "Map" in the bar: every
+ward and precinct from `$lib/wards` (the shapes and colours, moved out of the
+election's `election.ts`, which re-exports them), a precinct selecting itself to
+name its districts. Its search box is the reader's browser asking
+OpenStreetMap's Nominatim directly -- a prerendered site has no server to
+geocode with -- on submit only, as Nominatim's usage policy asks, bounded to the
+city's box; `precinctAt` says which precinct the result is in, and
+`ShapeMap`'s `focus` prop pans and zooms to it.
+
 **`/` is the landing page** (`src/routes/+page.svelte`): the site's name, a
 slogan, and two cards side by side — the meeting calendar and the project the
 city is in the middle of, today the 2026 State Election drawn as its precinct

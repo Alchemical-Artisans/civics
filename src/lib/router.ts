@@ -72,6 +72,11 @@ export class Router {
     return path("/")
   }
 
+  /** The map of the city's wards and precincts, with its place search. */
+  static cityMap(): string {
+    return path("/map")
+  }
+
   /** The drought guide, linked from the bar's Issues menu. */
   static drought(): string {
     return path("/issues/drought")
