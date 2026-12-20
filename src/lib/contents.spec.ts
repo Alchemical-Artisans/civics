@@ -25,8 +25,23 @@ describe("contents", () => {
     const entries = contents(source)
     expect(entries.length).toBe(headingCount(source))
     expect(new Set(entries.map((e) => e.id)).size).toBe(entries.length)
-    // Each heading links to itself, and to nothing else.
+    // Each heading links to itself, and to nothing else: a `<Heading>` draws
+    // that link from its own `id`, a plain one writes it out.
     for (const { id } of entries)
-      expect(source).toMatch(new RegExp(`class="heading-anchor"\\s+href="#${id}"`))
+      expect(source).toMatch(
+        new RegExp(`<Heading\\s[^>]*id="${id}"|class="heading-anchor"\\s+href="#${id}"`),
+      )
+  })
+
+  it("reads the drought guide's Heading component in order with plain headings", () => {
+    const source = `<h2 id="a">One</h2>
+      <Heading level={3} id="b">Two &amp; Three</Heading>
+      <Heading level={2} id="c">Four</Heading>`
+    expect(contents(source)).toEqual([
+      { level: 2, id: "a", title: "One" },
+      { level: 3, id: "b", title: "Two & Three" },
+      { level: 2, id: "c", title: "Four" },
+    ])
+    expect(headingCount(source)).toBe(3)
   })
 })

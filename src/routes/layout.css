@@ -128,10 +128,12 @@
  * A heading's own link, so a reader can copy the address of one section of an
  * authored page: `<h2 id="…">Title<a class="heading-anchor" href="#…">#</a></h2>`.
  *
- * Plain markup rather than a component, because the page history reads the
- * page's source and a component is invisible to it -- the heading would drop
- * out of every version. `scripts/lib/article-text.mjs` skips this link by its
- * class instead, so the history still records the heading's words alone.
+ * The drought guide writes it through its own `Heading.svelte`, which draws
+ * exactly this markup. The page history reads the page's source, where a
+ * component is otherwise invisible, so `scripts/lib/article-text.mjs` reads a
+ * `<Heading level={2}>` as the `<h2>` it draws -- and `$lib/contents` does the
+ * same for the contents list. Either way the history skips this link by its
+ * class, so it records the heading's words alone.
  *
  * Faint until the heading is pointed at, or the link itself has focus: a
  * column of `#` signs down the page would be the loudest thing on it. A
@@ -272,6 +274,33 @@
 
   main :is(ul, ol):not([class]) > li + li {
     margin-top: 0.375rem;
+  }
+}
+
+/*
+ * A table on an authored page has room between its columns, on the same terms
+ * as the list above.
+ *
+ * Preflight leaves a cell no padding, which a `prose` container puts back and
+ * an authored page has nothing to put back with: `/issues/drought`'s car wash
+ * figures came out as "Conveyor Systems65.8 gallons30.0 gallons", three
+ * columns that read as one run of text. Headers are set left, over the words
+ * they head, rather than centred over a column whose cells all start at its
+ * left edge. The last column needs no space after it, and the first none
+ * before, so the table's edges stay on the reading column's.
+ *
+ * Not inside `prose`, which has its own table rules, and `:not([class])` on
+ * the table, so one that lays itself out keeps deciding for itself.
+ */
+@layer base {
+  main table:not([class]):not(.prose *) :is(th, td) {
+    padding: 0.25rem 1.5rem 0.25rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  main table:not([class]):not(.prose *) :is(th, td):last-child {
+    padding-right: 0;
   }
 }
 

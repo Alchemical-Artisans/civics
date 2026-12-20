@@ -1,4 +1,5 @@
 import type { TimelineEntry } from "$lib/timeline"
+import { Router } from "$lib/router"
 
 /**
  * HC Media's recording of a sitting. Every meeting on this timeline links to
@@ -16,6 +17,34 @@ import type { TimelineEntry } from "$lib/timeline"
  * the two must not disagree about where a citation points.
  */
 const video = (slug: string) => `http://haverhillcommunitytv.org/video/${slug}`
+
+/** Obtained by public records request; published nowhere online, so this is our copy. */
+const deir = Router.storedReference("merrimack-river-radial-collector-well-deir-eea-15773.pdf")
+
+/**
+ * The past studies the DEIR summarises, each its own file cut out of its
+ * Appendix D, so a step links the study and not the summary of it. One
+ * constant each, because `scripts/lib/article-text.mjs` reads a timeline's
+ * links off `const name = Router.storedReference("…")` for the page history.
+ */
+const d1 = Router.storedReference(
+  "radial-collector-well-deir/appendix-d-1-improvements-to-haverhill-water-system-1971.pdf",
+)
+const d2 = Router.storedReference(
+  "radial-collector-well-deir/appendix-d-2-recommended-priorities-for-water-supply-and-distribution-improvements-1987.pdf",
+)
+const d3 = Router.storedReference(
+  "radial-collector-well-deir/appendix-d-3-water-distribution-system-capital-improvements-program-1996.pdf",
+)
+const d4 = Router.storedReference(
+  "radial-collector-well-deir/appendix-d-4-feasibility-of-reactivation-johnsons-pond-versus-merrimack-river-intake-2000.pdf",
+)
+const d5 = Router.storedReference(
+  "radial-collector-well-deir/appendix-d-5-comprehensive-water-system-master-plan-2010.pdf",
+)
+const d6 = Router.storedReference(
+  "radial-collector-well-deir/appendix-d-6-water-supply-committees-report-2011.pdf",
+)
 
 /**
  * The drought as a sequence of dated acts, for the timeline beside the page.
@@ -50,6 +79,62 @@ const video = (slug: string) => `http://haverhillcommunitytv.org/video/${slug}`
  */
 export const DROUGHT_TIMELINE: TimelineEntry[] = [
   {
+    id: "initial-plan-1971",
+    title: "Drawing from the Merrimack River initially proposed",
+    date: "1971-01-01",
+    dateLabel: "1971",
+    eyebrow: "CDM",
+    href: d1,
+  },
+  {
+    id: "merrimack-river-over-johnsons-pond-1987",
+    title: "Merrimack River determined a better water source than Jonson's Pond",
+    date: "1987-01-01",
+    dateLabel: "1987",
+    eyebrow: "Whitman & Howard, Inc",
+    href: d2,
+  },
+  {
+    id: "time-without-merrimack-limited-1996",
+    title: "City's water supply expected to become inadequate by 2015",
+    date: "1996-01-01",
+    dateLabel: "1996",
+    eyebrow: "CDM",
+    href: d3,
+  },
+  {
+    id: "johnsons-pond-infeasible-2000",
+    title: "Johnson's Pond determined infeasible",
+    date: "2000-01-01",
+    dateLabel: "2000",
+    eyebrow: "Earth Tech",
+    href: d4,
+  },
+  {
+    id: "master-plan-2010",
+    title: "Water System Master Plan recommends exploring Merrimack River",
+    date: "2010-01-01",
+    dateLabel: "2010",
+    eyebrow: "Wright-Pierce",
+    href: d5,
+  },
+  {
+    id: "water-supply-committee-formed-2011",
+    title: "Water Supply Committee makes recommendations",
+    date: "2011-01-01",
+    dateLabel: "2011",
+    eyebrow: "Mayor Fiorentini",
+    href: d6,
+  },
+  {
+    id: "initial-sites-identified-2012",
+    title: "Initial exploration identified three sites",
+    eyebrow: "Wright-Pierce",
+    date: "2012-01-01",
+    dateLabel: "2012",
+    href: `${deir}#page=26`,
+  },
+  {
     id: "loan-order-2012",
     // The year and no more: the project "dates back to 2012", and the
     // sitting that approved the loan order is older than anything the city
@@ -58,6 +143,29 @@ export const DROUGHT_TIMELINE: TimelineEntry[] = [
     dateLabel: "2012",
     eyebrow: "City Council",
     title: "Property identified and a loan order approved",
+  },
+  {
+    id: "sites-tested-2012-2014",
+    title: "Testing identified 309 East Broadway",
+    eyebrow: "Wright-Pierce",
+    date: "2014-01-01",
+    dateLabel: "2012-2014",
+    href: `${deir}#page=26`,
+  },
+  {
+    id: "loan-approved-2016",
+    title: "City Council approves loan for radial collector well",
+    date: "2016-10-11",
+    eyebrow: "City Council",
+    href: "https://whav.net/2016/10/12/council-approves-river-well-plan-rates-to-increase-50/",
+  },
+  {
+    id: "large-test-well-2016",
+    title: "10-inch test well constructed",
+    eyebrow: "Wright-Pierce",
+    date: "2016-12-31",
+    dateLabel: "Late 2016",
+    href: `${deir}#page=27`,
   },
   {
     id: "eminent-domain-deferred",

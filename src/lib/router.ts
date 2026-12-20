@@ -266,6 +266,19 @@ export class Router {
   }
 
   /**
+   * A reference too large to ride in the build, kept in the bucket under the
+   * `references/` prefix `EXCERPT_ORIGIN` set aside for it. The first is the
+   * Merrimack River radial collector well DEIR, 2.4 MB, which came to the site
+   * through a public records request and is published nowhere online -- so,
+   * as with `reference`, our copy is the only one a reader can check against.
+   * Uploaded by hand with `gcloud storage cp`; there is no sync script for
+   * this prefix, the bucket being its only copy.
+   */
+  static storedReference(file: string): string {
+    return `${EXCERPT_ORIGIN}/references/${file}`
+  }
+
+  /**
    * One fiscal year's budget book, written up here. `id` is a `FiscalYear`'s
    * id from `$lib/budget` -- `fy2027`.
    *

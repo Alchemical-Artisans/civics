@@ -21,6 +21,8 @@
  * runs it over the real page and fails if anything but words comes out.
  */
 
+import { ORIGIN } from "./excerpt-store.mjs"
+
 const ENTITIES = {
   amp: "&",
   lt: "<",
@@ -91,6 +93,10 @@ function referenceConstants(script) {
   for (const m of script.matchAll(pattern)) {
     out.set(m[1], `ref:${m[2] ?? m[3] + encodeURIComponent(m[4])}`)
   }
+  // `Router.storedReference("file")`, a reference kept in the bucket rather
+  // than the build: already an absolute address, so it is stored as one.
+  const stored = /const\s+([A-Z][A-Z0-9_]*)\s*=\s*Router\.storedReference\(\s*"([^"]+)"\s*,?\s*\)/g
+  for (const m of script.matchAll(stored)) out.set(m[1], `${ORIGIN}/references/${m[2]}`)
   return out
 }
 
@@ -170,6 +176,20 @@ export function articleBlocks(source) {
     .replace(/^\s*<script\b[^>]*>[\s\S]*?<\/script>/, "")
     .replace(/<!--[\s\S]*?-->/g, "")
   markup = expandLoops(markup, script)
+    // The drought guide's `<Heading level={2} id="…">` is a component, and a
+    // component is skipped whole below -- every section heading would drop
+    // out of the history. It draws a plain `<h2>` with its `#` link, so it is
+    // read as one, and a version written before it existed diffs cleanly
+    // against one written after.
+    .replace(
+      /<Heading\s+level=\{?([1-4])\}?[^>]*>([\s\S]*?)<\/Heading\s*>/g,
+      (whole, level, inner) => `<h${level}>${inner}</h${level}>`,
+    )
+    // Its `<Link href=…>` likewise: the citation link it draws is a plain
+    // `<a>`, and skipped as a component every link on the page would lose its
+    // address.
+    .replace(/<Link(?=[\s>])/g, "<a")
+    .replace(/<\/Link\s*>/g, "</a>")
     .replace(/(\shref\s*=\s*)\{([A-Z][A-Z0-9_]*)\}/g, (whole, lead, name) =>
       references.has(name) ? `${lead}"${references.get(name)}"` : whole,
     )
@@ -285,6 +305,19 @@ export function timelineBlocks(source) {
   }
   const video = /const video = \(slug: string\) => `([^`$]*)\$\{slug\}`/.exec(source)
   const videoBase = video ? video[1] : "http://haverhillcommunitytv.org/video/"
+  // `const deir = Router.storedReference("file")`, linked as `href: deir`: a
+  // record kept in the bucket, already an absolute address.
+  const stored = new Map(
+    [
+      ...source.matchAll(/const\s+(\w+)\s*=\s*Router\.storedReference\(\s*"([^"]+)"\s*,?\s*\)/g),
+    ].map(([, name, file]) => [name, `${ORIGIN}/references/${file}`]),
+  )
+  // Either bare, `href: deir`, or a template opening it at a page: ${deir}#page=26.
+  const storedHref = (entry) => {
+    const m = entry.match(/\bhref:\s*(?:(\w+)|`\$\{(\w+)\}(#[^`]*)`)\s*,/)
+    const base = m && stored.get(m[1] ?? m[2])
+    return base ? base + (m[3] ?? "") : null
+  }
   const field = (entry, key) => {
     const m = entry.match(new RegExp(`\\b${key}:\\s*"((?:[^"\\\\]|\\\\.)*)"`))
     return m ? m[1].replace(/\\(.)/g, "$1") : null
@@ -299,7 +332,9 @@ export function timelineBlocks(source) {
     const title = field(own, "title")
     if (!title) continue
     const slug = own.match(/\bhref:\s*video\(\s*"([^"]+)"\s*\)/)
-    const href = slug ? `${videoBase}${slug[1]}` : (recordHref(own) ?? field(own, "href"))
+    const href = slug
+      ? `${videoBase}${slug[1]}`
+      : (recordHref(own) ?? storedHref(own) ?? field(own, "href"))
     const extras = linksBlock
       ? [...linksBlock[1].matchAll(/\{[^}]*\}/g)]
           .map(([link]) => [field(link, "label"), field(link, "href")])
